@@ -25,13 +25,11 @@ current:
     links:
       - {label: GitHub, url: "https://github.com/JDDev3"}
     bio: "Joshua aims to combine his background in pharmacology, pharmacogenomics, and oncologic drug resistance to create applications to assist clinicians and researchers in identifying molecular mechanisms of drug resistance at a patient and systemic level to develop personalized therapeutic regimens and novel therapeutics to prevent, delay, and overcome oncologic drug resistance. He is currently focused on developing a drug resistance resource to help identify therapeutics and therapeutic combinations with high barriers to drug resistance. He is also interested in leveraging machine learning and artificial intelligence approaches to predict the most likely pathway of resistance based on initial patient sample data to allow clinicians to tailor regimens based on patient-specific resistance characteristics."
-  - name: Divya Priyanka Talada
-    role: Graduate Researcher
-    details: BDS; M.S. Bioinformatics, USF. Co-trained with Dr. Dorina Avram's lab
-    photo: divyapic.jpg
-    links:
-      - {label: GitHub, url: "https://github.com/Divya090597"}
-    bio: "Divya recently finished her master's degree in bioinformatics at USF and is currently receiving training in single-cell and spatial transcriptomics analysis. Her research aims to build on her knowledge of human physiology to generate a knowledge-based annotation protocol for single-cell types. Divya's goal is to pursue a career in research, particularly in fields that accelerate human progress against catastrophic diseases."
+  - name: Catherine Wu
+    role: Graduate Student Research Intern
+    details: M.S. Bioinformatics and Computational Biology, USF. Co-trained with Dr. Paulo Rodriguez
+    photo: catherinewu.jpg
+    bio: "Catherine Wu received her Bachelor of Science in Chemistry from the University of Florida and is currently pursuing a Master of Science in Bioinformatics and Computational Biology at the University of South Florida. Catherine is interested in using single-cell RNA-seq and spatial transcriptomics analysis to investigate the role of immune cells in the tumor microenvironment and specific cell-cell interactions in cancer progression. Catherine hopes to pursue a career in cancer research, specifically leveraging bioinformatics methods."
   - name: Youssef Alhamzawi
     role: Undergraduate Student
     details: University of Florida, Mathematics &amp; Computer Science
@@ -59,6 +57,7 @@ comentored:
   - 'Ryanne Mulligan (University of Florida graduate student, Dr. Jatinder Lamba''s lab) &mdash; <a href="https://www.linkedin.com/in/ryanne-mulligan/">LinkedIn</a>'
 
 alumni:
+  - 'Divya Priyanka Talada (Graduate Researcher, co-trained with Dr. Dorina Avram''s lab) &mdash; now Associate Researcher in Dr. Dorina Avram''s lab. <a href="https://github.com/Divya090597">GitHub</a>'
   - Thushara Madayanake (Staff Scientist, 2022) &mdash; now at Yale University
   - William Namm (Bio2 Intern, Fall 2021) &mdash; now a teacher at Franklin Academy Charter Schools
   - 'Gabrielle Nobles (Bio2 Intern, Jan 2022–Jun 2023) &mdash; now a PhD student at Baylor. <a href="https://scholar.google.com/citations?user=EeqJAigAAAAJ&hl=en">Google Scholar</a>'
