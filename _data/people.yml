@@ -1,4 +1,4 @@
-# Current lab members (shown as photo cards). photo = file in assets/img/people/
+# Current lab members (shown as photo cards). photo = file name in the images/ folder
 current:
   - name: Timothy I. Shaw, Ph.D.
     role: Principal Investigator
@@ -35,7 +35,7 @@ current:
   - name: Youssef Alhamzawi
     role: Undergraduate Student
     details: University of Florida, Mathematics &amp; Computer Science
-    photo: youssef_alhamzawi.jpg
+    photo: headshot-1.jpg
     links:
       - {label: GitHub, url: "https://github.com/codedbyusef"}
     bio: "Youssef is pursuing a double major in Mathematics and Computer Science with a minor in Philosophy. His current research focuses on cell death pathways in cancer, where he uses computational and statistical approaches to analyze cancer cell line data and investigate the relationships between different cell death mechanisms. He is particularly interested in applying machine learning and mathematical modeling to computational immuno-oncology, as well as using computational approaches to study structural biology and molecular mechanisms underlying cancer."

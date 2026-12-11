@@ -6,4 +6,4 @@ scholar: https://scholar.google.com/citations?user=jvSEJuYAAAAJ&hl=en
 email: timothy.shaw@moffitt.org
 markdown: kramdown
 permalink: pretty
-exclude: [README.md, images.tsv]
+exclude: [README.md]

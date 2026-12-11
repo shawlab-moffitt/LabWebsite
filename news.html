@@ -14,7 +14,7 @@ title: News
 <h4>{{ group.year }}</h4>
 <div class="photos">
   {% for p in group.photos %}
-  {% capture src %}/assets/img/news/{{ p.file }}{% endcapture %}
+  {% capture src %}/images/{{ p.file }}{% endcapture %}
   <a href="{{ src | relative_url }}"><img loading="lazy" src="{{ src | relative_url }}" alt="{{ p.alt }}"></a>
   {% endfor %}
 </div>

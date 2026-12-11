@@ -7,7 +7,7 @@ title: People
 <div class="people-grid">
   {% for p in site.data.people.current %}
   <div class="person">
-    <img src="{{ p.photo | prepend: '/assets/img/people/' | relative_url }}" alt="{{ p.name }}">
+    <img src="{{ p.photo | prepend: '/images/' | relative_url }}" alt="{{ p.name }}">
     <div class="name">{{ p.name }}</div>
     <div class="role">{{ p.role }}</div>
     {% if p.details %}<div class="details muted">{{ p.details }}</div>{% endif %}

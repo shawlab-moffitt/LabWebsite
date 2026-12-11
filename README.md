@@ -7,7 +7,7 @@ Runs entirely on GitHub (GitHub Pages). Nothing to install.
 2. Click **Add file → Upload files**, drag in everything from this folder, and click **Commit changes**.
 3. Go to **Settings → Pages**, set Source to **Deploy from a branch**, choose **main** and **/(root)**, and click Save.
 
-After a few minutes the site is live. Images are copied from the old Moffitt site automatically the first time (see the **Actions** tab).
+After a few minutes the site is live.
 
 ## Editing
 Click a file on GitHub, click the pencil icon, edit it, then commit. The site updates in about a minute.
@@ -22,4 +22,4 @@ Click a file on GitHub, click the pencil icon, edit it, then commit. The site up
 | Software | `software.html` |
 | Menu | `_data/nav.yml` |
 
-To add a photo, upload it to the matching folder in `assets/img/` and put its file name in the data file.
+All pictures live in the `images/` folder. To add one, upload it there and put its file name in the matching data file.

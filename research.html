@@ -11,20 +11,20 @@ title: Research
     <h3>Protein isoform switching as targets of CAR-T cell therapy</h3>
     <p>Leveraging systems biology analysis to identify protein isoform switching as targets of CAR-T cell therapy.</p>
   </div>
-  <img src="{{ '/assets/img/research/alternative_splicing_cartoon.jpg' | relative_url }}" alt="Alternative splicing schematic">
+  <img src="{{ '/images/alternative_splicing_cartoon.jpg' | relative_url }}" alt="Alternative splicing schematic">
 </div>
 <div class="project">
   <div>
     <h3>Hidden drivers of the immune regulatory network</h3>
     <p>Developing an analytical framework to infer hidden drivers of the immune regulatory network.</p>
   </div>
-  <img src="{{ '/assets/img/research/network_example_fig.jpg' | relative_url }}" alt="Example regulatory network">
+  <img src="{{ '/images/network_example_fig.jpg' | relative_url }}" alt="Example regulatory network">
 </div>
 
 <h2 class="section">Research Highlights</h2>
 <div class="gallery">
   {% for h in site.data.highlights %}
-  {% capture src %}/assets/img/research/{{ h.file }}{% endcapture %}
+  {% capture src %}/images/{{ h.file }}{% endcapture %}
   <figure>
     <a href="{{ h.url | default: src | relative_url }}"><img loading="lazy" src="{{ src | relative_url }}" alt="{{ h.caption }}"></a>
     <figcaption>{{ h.caption }}</figcaption>

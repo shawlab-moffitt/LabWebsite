@@ -1,4 +1,4 @@
-# Research highlight figures (assets/img/research/). url = where the figure links (optional)
+# Research highlight figures (images/ folder). url = where the figure links (optional)
 - file: shaw_et_al_natcomm_2024.png
   caption: "Shaw et al., Nature Communications 2024 — exon-level immunotherapy targets in pediatric solid and brain tumors"
   url: https://pubmed.ncbi.nlm.nih.gov/38702309/
