@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}">Shaw Lab</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+    <div class="menu" id="menu">
+      {% for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      <span class="menu-icons">
+        <a href="{{ site.github }}" title="GitHub" aria-label="GitHub">{% include icon-github.svg %}</a>
+        <a href="{{ site.scholar }}" title="Google Scholar" aria-label="Google Scholar">{% include icon-scholar.svg %}</a>
+      </span>
+    </div>
+  </nav>
+</header>
+<main class="container content">
+{{ content }}
+</main>
+<footer class="site-footer">
+  <div class="container">
+    Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL
+    &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+  </div>
+</footer>
+</body>
+</html>

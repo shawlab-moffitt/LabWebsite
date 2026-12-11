@@ -1,0 +1,76 @@
+# News items, newest first. The 8 most recent appear on the home page.
+# date: shown as-is (MM/YY). text: HTML allowed.
+- date: "12/25"
+  text: 'Several of our trainees and staff presented at the <b>ISCB Southeast Regional Conference</b> in St. Petersburg. Congratulations to Trang Ta, Alyssa Obermayer, Ashwin Neti, Sofia Rojas, Vishwa Murugappan, Rocco English, and Ada Lau.'
+- date: "11/25"
+  text: 'We received news that <b>ShinyEvents</b> was accepted for publication! The tool was highlighted as <b>BBSR Visualization of the Year</b>. Congratulations to Alyssa, Daniel, A.C., Dungtsa, and all coauthors.'
+- date: "11/25"
+  text: 'Timothy Shaw presented at <b>UF Topics in Cancer</b>. Thank you to Dr. Jatinder Lamba for hosting.'
+- date: "10/25"
+  text: '<b>New publication from our T32 team science!</b> Rebecca Hesterberg published in <i>Cancer Cell</i> on lymphoma-induced accelerated aging. Josh Davis was a key contributor supporting this work.'
+- date: "09/25"
+  text: '<b>Congratulations to Alyssa</b> on starting her PhD program in Genomics @ USF Public Health.'
+- date: "09/25"
+  text: '<b>Congratulations to Divya</b> on her new position as an Associate Researcher in Dorina Avram’s lab!'
+- date: "08/25"
+  text: 'The Shaw and Avram labs received an NIH grant titled <b>“Program Control of CD8⁺ T Cell Responses to Tumors and Tumor Memory.”</b>'
+- date: "07/25"
+  text: 'The Shaw and Manley labs received a DoD grant titled <b>“Characterizing the Role of Aberrant FGD1 Splicing in Brain and Bone Metastasis in Clear Cell Renal Cell Carcinoma.”</b>'
+- date: "05/25"
+  text: 'Josh, Alyssa, and Divya presented at the IO Retreat.'
+- date: "2025"
+  text: '<b>Congratulations to Timothy Shaw</b> for receiving the Junior Faculty Award. Many thanks to Moffitt colleagues and mentors for their guidance: A.C. Tan, Brooke Fridley, Xuefeng Wang, G. Daniel Grass, Javier Pinilla-Ibarz, Dorina Avram, Brandon Manley, and Paulo Rodriguez.'
+- date: "01/25"
+  text: '<b>New Publication!</b> Tim and Dr. Vicky Leventaki published in <i>Leukemia</i> on the genomic analysis of pediatric ALCL. This was a fruitful collaboration with colleagues from St. Jude and MD Anderson.'
+- date: "12/24"
+  text: 'Props to Ken Dao for giving a poster presentation as an undergrad at the <a href="https://www.sciencedirect.com/science/article/pii/S0006497124042800">ASH Annual Meeting 2024</a> and ORIEN 2024 titled "Inflammatory Transcriptional Signature Can Discriminate De Novo and Secondary AML." Here''s a <a href="https://x.com/MoffittNews/status/1866165969019875687">video of Ken</a> interviewed by Moffitt News. Well done!'
+- date: "11/24"
+  text: 'Props to Dr Tomas Zelenka on receiving the ACS Postdoctoral Fellowship under the guidance of Dr Dorina Avram. Tim will provide guidance on bioinformatics analysis. Congrats!'
+- date: "11/24"
+  text: 'Props to Alyssa Obermayer for giving an oral presentation at the <a href="https://meetings.cshl.edu/abstracts.aspx?meet=DATA&year=24">Biological Data Science CSHL Meeting</a> titled "Analysis of clonal heterogeneity within paired primary and metastatic tumor samples of patients with solid tumors and implications for neoantigen-based personalized cancer vaccines." Well done!'
+- date: "2024"
+  text: 'Congrats to Josh Davis and Alyssa Obermayer''s publication in <a href="https://academic.oup.com/bioinformatics/article/40/10/btae587/7808854">Bioinformatics</a> titled "BatchFLEX: feature-level equalization of X-batch." The tool can be accessed on <a href="https://shawlab-moffitt.shinyapps.io/batch_flex/">Shiny IO here</a>.'
+- date: "08/24"
+  text: 'Dr Barbara Cruz visited our lab and the Bio2 ODSi group. She''s a USF professor and a Moffitt Patient Advisor (Patient and Family Advisory Council). Her talk "Moffitt''s Total Cancer Care: A Patient''s Perspective" was inspiring to us all to work hard to facilitate translation.'
+- date: "07/24"
+  text: 'Enjoyed Topgolf with the interns from the Bio2 Department. Thanks to all from the Shaw and Soupir Labs who came out.'
+- date: "05/24"
+  text: 'New Pub! Tim and St Jude colleagues published in <a href="https://www.nature.com/articles/s41467-024-47649-y">Nature Comm</a> on utilizing exons as CAR T targets in pediatric cancers.'
+- date: "04/24"
+  text: 'Props to Alyssa Obermayer for giving an oral presentation at the <a href="https://aacrjournals.org/cancerres/article/84/6_Supplement/3886/740396">AACR Annual Meeting 2024 minisymposium</a> titled "Analysis of clonal heterogeneity within paired primary and metastatic tumor samples of patients with solid tumors and implications for neoantigen-based personalized cancer vaccines."'
+- date: "04/24"
+  text: 'Props to Dr. Joshua Davis for giving a poster presentation at the <a href="https://aacrjournals.org/cancerres/article/84/6_Supplement/7423/735213">AACR Annual Meeting 2024</a> titled "BATCH-FLEX: Feature-level equalization of x-batch in heterogeneous cancer data."'
+- date: "04/24"
+  text: 'Congrats to ChingYao (Kent) Yang on getting a job at Emory. Good luck Kent!'
+- date: "2023"
+  text: 'Congrats to Gabrielle Nobles getting accepted <b>to the Bioinformatics PhD program @ Baylor.</b> Super proud of you and good luck!'
+- date: "2023"
+  text: 'Congrats to Alyssa Obermayer for winning both the <b>best analytical tool</b> and the <b>best visualization of the year</b> at the annual BBSR awards.'
+- date: "2023"
+  text: 'Tim gave a talk @ the ORIEN Annual Meeting at Huntsman Cancer Center. Thanks to the ORIEN organizing committee for the invitation.'
+- date: "2023"
+  text: 'Tim presented at ASCO and was interviewed by <a href="https://www.onclive.com/view/dr-shaw-on-the-heterogeneity-between-paired-primary-and-metastatic-solid-tumors">OncLive</a> and <a href="https://www.linkedin.com/posts/moffittcancercenter_dr-timothy-shaw-at-asco-2023-activity-7070782659672563712-kivw/">Moffitt News</a> for their work titled "Genetic heterogeneity between paired primary &amp; metastatic solid tumors &amp; implications for neoantigen-based personalized cancer vaccines."'
+- date: "2023"
+  text: 'Congrats to <b>Alyssa Obermayer, Darwin Chang, Gabrielle Nobles, and colleagues</b> for publishing PATH-SURVEYOR in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10303868/">BMC Bioinformatics</a>. The tool is available on <a href="https://shawlab-moffitt.shinyapps.io/path_surveyor/">Shiny IO here</a>.'
+- date: "2023"
+  text: 'Props to Alyssa Obermayer for presenting at AMIA - way to go!'
+- date: "2023"
+  text: 'The Shaw lab received their first external grant from Live Like Bella to tackle pediatric AML by targeting ER stress.'
+- date: "11/22"
+  text: 'Tim Shaw and colleagues published a review paper in Frontiers in Oncology titled "Multi-omics approach to identifying isoform variants as therapeutic targets in cancer patients."'
+- date: "11/22"
+  text: 'Farewell to Dr Thushara Madayanake, you''ve been a great colleague and teacher of the bench.'
+- date: "10/22"
+  text: 'Congrats to our close collaborator Dr Paulo Rodriguez''s publication in <a href="https://www.sciencedirect.com/science/article/pii/S1535610822003804">Cancer Cell</a> titled "Ablation of the endoplasmic reticulum stress kinase PERK induces paraptosis and type I interferon to promote anti-tumor T cell responses."'
+- date: "07/22"
+  text: 'The Shaw lab received the American Cancer Society Institutional Research Grant award to tackle clear cell renal cell carcinoma by exploring genetic lesions that impact ER stress.'
+- date: "02/22"
+  text: 'Congrats to Alyssa Obermayer on the publication in <a href="https://www.mdpi.com/2079-7737/11/2/260">Biology</a> on a simple tool for expression analysis. The tool is available on <a href="https://shawlab-moffitt.shinyapps.io/drppm_easy_url_app/">Shiny IO here</a>.'
+- date: "08/21"
+  text: 'We welcome the first lab member, Alyssa Obermayer, who recently graduated from USF Masters in Bioinformatics; she joins the team as a bioinformatics analyst.'
+- date: "08/21"
+  text: 'We have our first bioinformatics interns, William Namm and Michael Golden.'
+- date: "07/21"
+  text: 'The Shaw lab received its first internal pilot grant from the Bio2 department to develop a pipeline for alternative splicing analysis.'
+- date: "03/21"
+  text: 'The Shaw lab opens doors at Moffitt.'

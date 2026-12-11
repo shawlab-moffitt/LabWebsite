@@ -1,0 +1,51 @@
+---
+layout: default
+title: People
+---
+<h1 class="page-title">The Team</h1>
+
+<div class="people-grid">
+  {% for p in site.data.people.current %}
+  <div class="person">
+    <img src="{{ p.photo | prepend: '/assets/img/people/' | relative_url }}" alt="{{ p.name }}">
+    <div class="name">{{ p.name }}</div>
+    <div class="role">{{ p.role }}</div>
+    {% if p.details %}<div class="details muted">{{ p.details }}</div>{% endif %}
+    <div class="links">
+      {% if p.email %}<a href="mailto:{{ p.email }}">Email</a>{% endif %}
+      {% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}
+    </div>
+    {% if p.bio %}<details><summary>Bio</summary><p>{{ p.bio }}</p></details>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="pi-extra">
+  <h3>Timothy I. Shaw, Ph.D. &mdash; research program</h3>
+  <p>Dr. Shaw's research program is organized around three primary aims:</p>
+  <ol>
+    <li>Leveraging multi-omics data to identify key regulators and biomarkers of immune suppression;</li>
+    <li>Identifying cancer-specific isoforms with therapeutic relevance for immunotherapy; and</li>
+    <li>Developing a web-based analytical ecosystem to accelerate discovery for both basic scientists and clinicians.</li>
+  </ol>
+  <h3 style="margin-top:1.5rem">Active grant funding</h3>
+  <ul class="small">
+    {% for g in site.data.people.grants %}<li>{{ g }}</li>{% endfor %}
+  </ul>
+</div>
+
+<h2 class="section">ODYSSEY Students</h2>
+<p style="text-align:center" class="muted small">Oncological Data Academy for Students Exploring Υγεία (Health Sciences) &mdash; <a href="{{ '/odyssey/' | relative_url }}">about the program</a></p>
+<ul class="simple-list">
+  {% for s in site.data.people.odyssey %}<li>{{ s }}</li>{% endfor %}
+</ul>
+
+<h2 class="section">Co-mentored with Collaborators</h2>
+<ul class="simple-list">
+  {% for s in site.data.people.comentored %}<li>{{ s }}</li>{% endfor %}
+</ul>
+
+<h2 class="section">Alumni</h2>
+<ul class="simple-list">
+  {% for s in site.data.people.alumni %}<li>{{ s }}</li>{% endfor %}
+</ul>

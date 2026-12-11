@@ -1,0 +1,24 @@
+---
+layout: default
+title: Publications
+---
+<h1 class="page-title">Publications</h1>
+<p class="muted small" style="text-align:center">Lab members in bold. * corresponding or co-first author. Full list on <a href="{{ site.scholar }}">Google Scholar</a>.</p>
+{% assign groups = site.data.publications | group_by: "year" %}
+<nav class="pub-filter">
+  {% for g in groups %}<a href="#y{{ g.name }}">{{ g.name }}</a>{% endfor %}
+</nav>
+{% for g in groups %}
+<h2 class="year" id="y{{ g.name }}">{{ g.name }}</h2>
+  {% for p in g.items %}
+  <div class="pub{% unless p.image %} no-img{% endunless %}">
+    <div>
+      <a class="title" href="{{ p.url }}">{{ p.title }}</a>
+      <div class="authors">{{ p.authors }}</div>
+      <div class="journal">{{ p.journal }}. {{ p.year }}</div>
+      <div class="ids">{% if p.pmid %}PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/{{ p.pmid }}/">{{ p.pmid }}</a>{% endif %}{% if p.pmid and p.doi %} &middot; {% endif %}{% if p.doi %}doi: <a href="https://doi.org/{{ p.doi }}">{{ p.doi }}</a>{% endif %}</div>
+    </div>
+    {% if p.image %}<a href="{{ p.url }}"><img loading="lazy" src="{{ p.image | relative_url }}" alt=""></a>{% endif %}
+  </div>
+  {% endfor %}
+{% endfor %}

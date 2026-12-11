@@ -1,0 +1,71 @@
+# Current lab members (shown as photo cards). photo = file in assets/img/people/
+current:
+  - name: Timothy I. Shaw, Ph.D.
+    role: Principal Investigator
+    details: Assistant Member, Department of Biostatistics and Bioinformatics
+    photo: timshaw_v2_2024.png
+    email: timothy.shaw@moffitt.org
+    links:
+      - {label: CV, url: "http://shawlab.science/shiny/ShawLabDocs/Shaw_Timothy_CV_2026.pdf"}
+      - {label: Google Scholar, url: "https://scholar.google.co.nz/citations?user=jvSEJuYAAAAJ&hl=en"}
+      - {label: GitHub, url: "https://github.com/shawlab-moffitt"}
+    bio: "Dr. Shaw’s research focuses on systems immuno-oncology, with an emphasis on developing computational methods to characterize immune interactions and their underlying regulatory networks in cancer. Through these efforts, Dr. Shaw aims to bridge translational and basic research by improving data interpretation and access to integrated clinical and molecular datasets. The overarching goal of his group is to facilitate the accelerated development of novel pharmaceutics and immunologics for patients at Moffitt Cancer Center and beyond, with a particular emphasis on improving outcomes for patients in Florida."
+  - name: Alyssa Obermayer, M.S.
+    role: Research Data Analyst
+    details: Biostatistics and Bioinformatics
+    photo: alyssaupdatedpic.jpg
+    links:
+      - {label: GitHub, url: "https://github.com/aobermayer4"}
+      - {label: Google Scholar, url: "https://scholar.google.com/citations?user=uP4ZhDUAAAAJ&hl=en"}
+    bio: "A Research Data Analyst in the Biostatistics and Bioinformatics department in the lab of Dr. Tim Shaw. Specializing in developing and maintaining R Shiny web applications for genomic and clinical data analysis. Contributes to implementing bioinformatic tools integrating genomic data with patient outcome and regression methods to identify clinically relevant predictive biomarkers. Assists in streamlining multi-omics analysis for collaboration efforts for the advancement of cancer immunology and therapeutics research."
+  - name: Joshua Davis, PharmD, PhD
+    role: Postdoctoral Fellow
+    details: T32 postdoctoral researcher in bioinformatics; PhD, Auburn University
+    photo: joshdavis.jpg
+    links:
+      - {label: GitHub, url: "https://github.com/JDDev3"}
+    bio: "Joshua aims to combine his background in pharmacology, pharmacogenomics, and oncologic drug resistance to create applications to assist clinicians and researchers in identifying molecular mechanisms of drug resistance at a patient and systemic level to develop personalized therapeutic regimens and novel therapeutics to prevent, delay, and overcome oncologic drug resistance. He is currently focused on developing a drug resistance resource to help identify therapeutics and therapeutic combinations with high barriers to drug resistance. He is also interested in leveraging machine learning and artificial intelligence approaches to predict the most likely pathway of resistance based on initial patient sample data to allow clinicians to tailor regimens based on patient-specific resistance characteristics."
+  - name: Divya Priyanka Talada
+    role: Graduate Researcher
+    details: BDS; M.S. Bioinformatics, USF. Co-trained with Dr. Dorina Avram's lab
+    photo: divyapic.jpg
+    links:
+      - {label: GitHub, url: "https://github.com/Divya090597"}
+    bio: "Divya recently finished her master's degree in bioinformatics at USF and is currently receiving training in single-cell and spatial transcriptomics analysis. Her research aims to build on her knowledge of human physiology to generate a knowledge-based annotation protocol for single-cell types. Divya's goal is to pursue a career in research, particularly in fields that accelerate human progress against catastrophic diseases."
+  - name: Youssef Alhamzawi
+    role: Undergraduate Student
+    details: University of Florida, Mathematics &amp; Computer Science
+    photo: youssef_alhamzawi.jpg
+    links:
+      - {label: GitHub, url: "https://github.com/codedbyusef"}
+    bio: "Youssef is pursuing a double major in Mathematics and Computer Science with a minor in Philosophy. His current research focuses on cell death pathways in cancer, where he uses computational and statistical approaches to analyze cancer cell line data and investigate the relationships between different cell death mechanisms. He is particularly interested in applying machine learning and mathematical modeling to computational immuno-oncology, as well as using computational approaches to study structural biology and molecular mechanisms underlying cancer."
+
+grants:
+  - '"Program control of CD8+ T cell response to tumors and tumor memory." NIH R01CA293755. MPI (Avram, Shaw). 8/13/2025–4/30/2030.'
+  - '"Characterizing the Role of Aberrant FGD1 Splicing in Brain and Bone Metastasis in Clear Cell Renal Cell Carcinoma." DoD CDMRP HT94252510691. Co-PI (Manley, Shaw). 7/15/2025–7/14/2029.'
+  - '"Targeting ER Stress in Pediatric Acute Myeloid Leukemia." FDOH-Live Like Bella. 04/01/2023–03/31/2026.'
+  - '"Developing ShinyEvents: a generalizable framework for the analysis of longitudinal molecular and clinical data." Moffitt Cancer Center. 07/01/2024–06/30/2025.'
+
+odyssey:
+  - Emerson Nedurian (Undergraduate, USF)
+  - Trang Ta (Undergraduate, USF) &mdash; joint training with Dr. Yi Luo
+  - Sofia Rojas (Undergraduate, Florida State)
+  - Kim Nguyen (Undergraduate, USF) &mdash; joint training with Dr. Martina Molgora
+  - 'Ken Dao (Premed, USF) &mdash; joint training with Dr. Eric Padron. ASH abstract: <a href="https://www.sciencedirect.com/science/article/pii/S0006497124042800">Inflammatory Transcriptional Signature Can Discriminate De Novo and Secondary AML</a>'
+  - Vishwa Murugappan (Premed, USF)
+
+comentored:
+  - 'Darwin Chang (USF/Moffitt graduate student, Dr. Paulo Rodriguez''s lab) &mdash; <a href="https://scholar.google.com/citations?user=MG8DJ9UAAAAJ&hl=en">Google Scholar</a>'
+  - 'Ryanne Mulligan (University of Florida graduate student, Dr. Jatinder Lamba''s lab) &mdash; <a href="https://www.linkedin.com/in/ryanne-mulligan/">LinkedIn</a>'
+
+alumni:
+  - Thushara Madayanake (Staff Scientist, 2022) &mdash; now at Yale University
+  - William Namm (Bio2 Intern, Fall 2021) &mdash; now a teacher at Franklin Academy Charter Schools
+  - 'Gabrielle Nobles (Bio2 Intern, Jan 2022–Jun 2023) &mdash; now a PhD student at Baylor. <a href="https://scholar.google.com/citations?user=EeqJAigAAAAJ&hl=en">Google Scholar</a>'
+  - Michael Golden (Research collaborator, Summer 2021) &mdash; now a student at the University of Central Florida
+  - Zoey Chang (Bio2 Summer Intern, 2024) &mdash; now at the University of Florida
+  - Lauren Gardner (Bio2 Intern, Tampa U, Summer 2024)
+  - Vincent Pham (Premed, USF, 2023–2024)
+  - Tomas Zelenka (Joint postdoc with Dr. Avram's lab, 2023–2025)
+  - Renuka Reddy Namala (Course Intern, USF, Spring 2025)
+  - Thac Duong (Bio2 Intern) &mdash; now Associate Research Scientist in Fabiana Perna's lab

@@ -1,0 +1,23 @@
+---
+layout: default
+title: Home
+---
+<section class="welcome">
+  <div>
+    <h1>Welcome to the Shaw Lab</h1>
+    <p class="lead">We are a computational immuno-oncology lab. Our research focuses on systems immuno-oncology: developing computational methods to characterize immune interactions and their underlying regulatory networks in cancer. We leverage multi-omics data to identify key regulators and biomarkers of immune suppression, identify cancer-specific isoforms with therapeutic relevance for immunotherapy, and build a web-based analytical ecosystem that accelerates discovery for both basic scientists and clinicians.</p>
+    <p class="lead">Through these efforts we aim to bridge translational and basic research by improving data interpretation and access to integrated clinical and molecular datasets, and to speed the development of novel pharmaceutics and immunologics for patients at Moffitt Cancer Center and beyond.</p>
+    <p>We're located in the Department of Biostatistics and Bioinformatics at <a href="https://moffitt.org/">Moffitt Cancer Center</a> in Tampa, Florida.</p>
+  </div>
+  <div class="hero-img">
+    <img src="{{ '/assets/img/home/moffitt-campus-pano-edited-sky.jpg' | relative_url }}" alt="Moffitt Cancer Center campus">
+  </div>
+</section>
+
+<h4>Recent News</h4>
+<table class="news">
+  {% for item in site.data.news limit:8 %}
+  <tr><td class="date">{{ item.date }}</td><td>{{ item.text }}</td></tr>
+  {% endfor %}
+</table>
+<p class="small"><a href="{{ '/news/' | relative_url }}">All news &rarr;</a></p>

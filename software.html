@@ -1,0 +1,180 @@
+---
+layout: default
+title: Software
+---
+<h1 class="page-title">Software &amp; Resources</h1>
+<p style="text-align:center" class="muted">Source code for our tools is on <a href="{{ site.github }}">GitHub</a>.</p>
+
+<div class="tool" id="easy">
+  <div class="tool-img"><img src="{{ '/assets/img/software/easyapp.png' | relative_url }}" alt="EASY app"></div>
+  <div>
+    <h3>EASY: Expression Analysis</h3>
+    <p>The EASY app is a Shiny web app offering a one-stop framework for RNA-seq analysis, including data exploration, differential expression, and gene set enrichment analysis. Users can perform hierarchical clustering using various distance metrics and variable gene ranking strategies, visualize gene expression through boxplots or scatter plots, and conduct differential expression analysis using LIMMA, with results displayed as volcano and MA plots. Pathway and gene set enrichment analyses (GSEA) are supported to identify enriched gene signatures, while single-sample GSEA (ssGSEA) calculates enrichment scores per sample, which can be downloaded or visualized as boxplots.</p>
+    <div class="btns">
+      <a class="btn" href="https://shawlab-moffitt.shinyapps.io/drppm_easy_url_app/">Live app</a>
+      <a class="btn" href="https://github.com/shawlab-moffitt/DRPPM-EASY-ExprAnalysisShinY">GitHub</a>
+      <a class="btn" href="http://shawlab.science/shiny/DRPPM_EASY_CCLE_Integration/">CCLE Integration example</a>
+    </div>
+    <p>The companion <b>EASY-Integration</b> tool lets users upload normalized RNA expression data, proteomic quantification, or ssGSEA scores and analyze relationships among these features. Users can compare fold changes between datasets and analyze differentially expressed genes using reciprocal GSEA or ssGSEA, visualized as a 1:1 scatter plot or a 1:n ranking of Spearman correlation rho values. The app also supports simultaneous differential expression analysis and integration of two expression matrices, such as RNA and protein expression data. The overlap between differentially expressed genes is illustrated with a Venn diagram and can be further analyzed against existing gene set databases using Fisher’s exact test, Cohen’s kappa score, and the Jaccard index.</p>
+    <h5>Reference</h5>
+    <ul class="refs"><li><b>Obermayer A</b>, Dong L, Hu Q, <b>Golden M</b>, Noble JD, Rodriguez P, Robinson TJ, Teng M, Tan AC, <b>Shaw TI*</b>. <a href="https://pubmed.ncbi.nlm.nih.gov/35205126/">DRPPM-EASY: A Web-Based Framework for Integrative Analysis of Multi-Omics Cancer Datasets.</a> <i>Biology (Basel)</i>. 2022;11(2):260.</li></ul>
+    <h5>Example publications</h5>
+    <ul class="refs">
+      <li><b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/39592809/">Comprehensive genomic analysis reveals molecular heterogeneity in pediatric ALK-positive anaplastic large cell lymphoma.</a> <i>Leukemia</i>. 2024.</li>
+      <li>Helm EY, <b>Zelenka T</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/37115913/">Bcl11b sustains multipotency and restricts effector programs of intestinal-resident memory CD8(+) T cells.</a> <i>Sci Immunol</i>. 2023.</li>
+      <li>Neault M, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/37716355/">CBFA2T3-GLIS2-dependent pediatric acute megakaryoblastic leukemia is driven by GLIS2 and sensitive to navitoclax.</a> <i>Cell Rep</i>. 2023.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tool" id="path-surveyor">
+  <div class="tool-img"><img src="{{ '/assets/img/software/path-surveyor-smaller.png' | relative_url }}" alt="PATH-SURVEYOR"></div>
+  <div>
+    <h3>PATH-SURVEYOR</h3>
+    <p>PATH-SURVEYOR's interactive mode enables real-time analysis of immune signatures and pathway scores in relation to clinical outcomes. It supports patient partitioning by pathway scores, immune cell estimates, or gene expression, followed by univariate and multivariate Cox-regression analyses. Using R packages such as survival, survminer, GSVA, and immunedeconv, the app calculates pathway scores using ssGSEA (default) or other methods. Patients are categorized into high or low pathway activity groups based on user-defined thresholds. Multivariate analyses incorporate covariates from user-provided metadata, assessing pathway–survival associations and interactions while checking assumptions like linearity and proportional hazards.</p>
+    <div class="btns">
+      <a class="btn" href="https://shawlab-moffitt.shinyapps.io/path_surveyor/">Live app</a>
+      <a class="btn" href="https://github.com/shawlab-moffitt/PATH-SURVEYOR-Suite">GitHub</a>
+    </div>
+    <p>In addition to the interactive mode, the R package provides:</p>
+    <ul>
+      <li><b>Interactive (UI) mode:</b> point-and-click pathway survival analysis, dichotomizing patients by gene expression or pathway activity, with Kaplan–Meier and Cox proportional hazards analysis, immune deconvolution, and univariate/multivariate analyses.</li>
+      <li><b>Pipeline (advanced) mode:</b> comprehensive survival analysis of pathway databases and gene features, with covariates and Benjamini–Hochberg P-value correction.</li>
+      <li><b>Pathway connectivity:</b> assesses pathway similarity and groups pathways predictive of clinical outcomes.</li>
+      <li><b>Hazard-ratio-ranked GSEA:</b> GSEA based on gene-level hazard ratio rankings from the pipeline mode.</li>
+    </ul>
+    <h5>Reference</h5>
+    <ul class="refs"><li><b>Obermayer AN, Chang D, Nobles G</b>, Teng M, Tan AC, Wang X, Chen YA, Eschrich S, Rodriguez PC, Grass GD, Meshinchi S, Tarhini A, Chen DT, <b>Shaw TI</b>. <a href="https://pubmed.ncbi.nlm.nih.gov/37380943/">PATH-SURVEYOR: pathway level survival enquiry for immuno-oncology and drug repurposing.</a> <i>BMC Bioinformatics</i>. 2023;24(1):266.</li></ul>
+    <h5>Example publications</h5>
+    <ul class="refs">
+      <li><b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/39592809/">Comprehensive genomic analysis reveals molecular heterogeneity in pediatric ALK-positive anaplastic large cell lymphoma.</a> <i>Leukemia</i>. 2024.</li>
+      <li>Mandula JK, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/36150390/">Ablation of the endoplasmic reticulum stress kinase PERK induces paraptosis and type I interferon to promote anti-tumor T cell responses.</a> <i>Cancer Cell</i>. 2022.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tool" id="batchflex">
+  <div class="tool-img"><img src="{{ '/assets/img/software/batchflexicon.png' | relative_url }}" alt="BatchFLEX"></div>
+  <div>
+    <h3>BatchFLEX: Batch Correction</h3>
+    <p>BatchFLEX is a user-friendly Shiny app for addressing batch effects in data analysis. It can be accessed via a web server, locally in R, or through a Docker container. The app guides users through four key steps:</p>
+    <ol>
+      <li><b>Data input:</b> upload a data matrix and a metafile with sample metadata.</li>
+      <li><b>Batch effect assessment:</b> detect and quantify batch effects using visual and statistical tools.</li>
+      <li><b>Batch effect removal:</b> apply correction methods tailored to different data types.</li>
+      <li><b>Comparison and evaluation:</b> compare correction methods side by side to select the best approach.</li>
+    </ol>
+    <p>Users can download the corrected data and summary statistics, with tools for downstream analyses like pathway enrichment and immune deconvolution.</p>
+    <div class="btns">
+      <a class="btn" href="https://shawlab-moffitt.shinyapps.io/batch_flex/">Live app</a>
+      <a class="btn" href="https://github.com/shawlab-moffitt/BATCHFLEX">GitHub</a>
+    </div>
+    <h5>Reference</h5>
+    <ul class="refs"><li><b>Davis JT, Obermayer AN</b>, Soupir AC, Hesterberg RS, <b>Duong T, Yang CY, Dao KP</b>, Manley BJ, Grass GD, Avram D, Rodriguez PC, Fridley BL, Yu X, Teng M, Wang X, <b>Shaw TI</b>. <a href="https://pubmed.ncbi.nlm.nih.gov/39360977/">BatchFLEX: feature-level equalization of X-batch.</a> <i>Bioinformatics</i>. 2024;40(10).</li></ul>
+  </div>
+</div>
+
+<div class="tool" id="shinyevents">
+  <div class="tool-img"><img src="{{ '/assets/img/software/shinyevents3.png' | relative_url }}" alt="ShinyEvents"></div>
+  <div>
+    <h3>ShinyEvents: Longitudinal Data Analysis</h3>
+    <p>ShinyEvents is a user-friendly tool that helps researchers analyze and visualize longitudinal data. Upload your own files to create interactive timelines of a patient’s treatments and medical events. The tool can also group patients into treatment categories, define key points in the clinical course, and produce visual summaries such as Sankey diagrams of treatment pathways and swimmer plots of each patient's journey. ShinyEvents can also estimate how long patients remain stable without disease progression and perform standard survival analyses such as Kaplan–Meier and Cox regression. By making layered, time-based data easier to work with, it helps connect treatments with real-world outcomes.</p>
+    <div class="btns">
+      <a class="btn" href="https://shawlab-moffitt.shinyapps.io/shinyevents/">Live app (research use only)</a>
+    </div>
+    <h5>Reference</h5>
+    <ul class="refs"><li><b>Obermayer A, Davis J, Talada DP</b>, et al., <b>Shaw TI</b>. <a href="https://pubmed.ncbi.nlm.nih.gov/41526666/">ShinyEvents: harmonizing longitudinal data for real-world survival estimation.</a> <i>NPJ Precis Oncol</i>. 2026.</li></ul>
+  </div>
+</div>
+
+<div class="tool" id="adios">
+  <div class="tool-img"><img src="{{ '/assets/img/software/immunotherapy.jpg' | relative_url }}" alt="Immunotherapy illustration"></div>
+  <div>
+    <h3>ADIOS Cancer</h3>
+    <p><b>ADIOS: A Directory of Immunological Studies.</b> A resource for organizing and cataloging information related to immunology research. Its purpose is to (1) develop a centralized repository for immunological research studies, (2) facilitate data sharing, collaboration, and discovery in the field of immunology, and (3) organize metadata, experimental data, or references to published studies.</p>
+    <h5>1. Pediatric CSE Miner</h5>
+    <p>Immunotherapy with T cells expressing chimeric antigen receptors (CARs) holds the promise to improve outcomes for children with solid and brain tumors. However, at present there is a limited array of targetable antigens. We posit that targets generated by alternative splicing events in cancer cells present an untapped class of CAR targets, since many of these are tumor-specific and overexpressed in malignant cells. We therefore developed Cancer-Specific Exon Miner (CSE-Miner), a pipeline for mining exon-based CAR-T targets.</p>
+    <div class="btns"><a class="btn" href="https://cseminer.stjude.org/">CSE-Miner</a></div>
+    <h5>2. Cell type annotation of immune cells (BERLIN)</h5>
+    <div class="btns"><a class="btn" href="https://github.com/shawlab-moffitt/BERLIN">GitHub</a></div>
+  </div>
+</div>
+
+<div class="tool" id="splicing">
+  <div class="tool-img"><img src="{{ '/assets/img/software/splicing.png' | relative_url }}" alt="Splicing analysis"></div>
+  <div>
+    <h3>Splicing Analysis</h3>
+    <p>We have developed many algorithms for alternative splicing analysis, including (1) annotating novel exons and alternative start sites, (2) exon quantification, and (3) quantifying splicing deficiency. In the future we plan to incorporate spliceQTL analysis.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/shawlab-moffitt/Splice-Junction-Filter-Workflow">Splice-Junction-Filter-Workflow</a>
+      <a class="btn" href="https://github.com/shawlab-moffitt/CSIdb">CSIdb</a>
+    </div>
+    <h5>Example publications</h5>
+    <ul class="refs">
+      <li><b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/38702309/">Discovery of immunotherapy targets for pediatric solid and brain tumors by exon-level expression.</a> <i>Nat Commun</i>. 2024;15(1):3732.</li>
+      <li>Wu G, Fan L, Edmonson MN, <b>Shaw T</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/29844105/">Inhibition of SF3B1 by molecules targeting the spliceosome results in massive aberrant exon skipping.</a> <i>RNA</i>. 2018.</li>
+      <li>Li Y, et al., <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27225868/">JUMPg: An Integrative Proteogenomics Pipeline Identifying Unannotated Proteins in Human Brain and Cancer Cells.</a> <i>J Proteome Res</i>. 2016.</li>
+      <li>Kwak YD, <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/34910524/">Chromatin architecture at susceptible gene loci in cerebellar Purkinje cells characterizes DNA damage-induced neurodegeneration.</a> <i>Sci Adv</i>. 2021.</li>
+      <li>Chen PC, Han X, <b>Shaw TI</b>, et al. <a href="https://doi.org/10.1038/s43587-022-00290-0">Neuronal expression of Alzheimer's disease-associated U1-70K cleavage product causes splicing dysfunction and cognitive impairment in mice.</a> <i>Nature Aging</i>. 2022.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tool" id="shiny-tools">
+  <div class="tool-img"><img src="{{ '/assets/img/software/shinysmallicon.png' | relative_url }}" alt="Shiny tools"></div>
+  <div>
+    <h3>Misc. Shiny Tools</h3>
+    <h5>Merge QC &mdash; merging matrices</h5>
+    <div class="btns"><a class="btn" href="http://shawlab-moffitt.shinyapps.io/mergeqc">Live app</a><a class="btn" href="https://github.com/shawlab-moffitt/mergeQC">GitHub</a></div>
+    <h5>Preranked Hazard Ratio GSEA</h5>
+    <p>Takes in the hazard ratio table and performs GSEA analysis.</p>
+    <div class="btns"><a class="btn" href="https://shawlab-moffitt.shinyapps.io/preranked_hazardratio_gsea/">Live app</a></div>
+    <h5>Generate and test logistic regression models</h5>
+    <div class="btns"><a class="btn" href="https://shawlab-moffitt.shinyapps.io/shinylogistic/">Model generation</a><a class="btn" href="https://shawlab-moffitt.shinyapps.io/shinyprediction/">Prediction</a></div>
+  </div>
+</div>
+
+<div class="tool" id="ikap">
+  <div class="tool-img"><img src="{{ '/assets/img/software/network.png' | relative_url }}" alt="Network"></div>
+  <div>
+    <h3>IKAP: Kinase Activity</h3>
+    <p>We have adapted a machine learning algorithm to calculate gene (kinase) activity.</p>
+    <div class="btns"><a class="btn" href="https://github.com/gatechatl/KinaseActivity">GitHub</a></div>
+    <h5>Examples of applying the algorithm</h5>
+    <ul class="refs">
+      <li>Tan H*, Yang K*, Li Y*, <b>Shaw TI*</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28285833/">Integrative Proteomics and Phosphoproteomics Profiling Reveals Dynamic Signaling Networks and Bioenergetics Pathways Underlying T Cell Activation.</a> <i>Immunity</i>. 2017;46(3):488-503.</li>
+      <li>Wang H, Diaz AK, <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/31420543/">Deep multiomics profiling of brain tumors identifies signaling networks downstream of cancer driver genes.</a> <i>Nat Commun</i>. 2019;10(1):3718.</li>
+      <li>Bai B, et al., <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/31926610/">Deep Multilayer Brain Proteomics Identifies Molecular Networks in Alzheimer’s Disease Progression.</a> <i>Neuron</i>. 2020.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tool" id="maspector">
+  <div class="tool-img"><img src="{{ '/assets/img/software/github-mark-120px-plus.png' | relative_url }}" alt="GitHub"></div>
+  <div>
+    <h3>MaSpecTOR: Metabolomics Library</h3>
+    <p>A package for metabolomics-associated analyses.</p>
+    <div class="btns"><a class="btn" href="https://github.com/gatechatl/MaSpecTOR">GitHub</a></div>
+    <h5>Projects that used the pipeline</h5>
+    <ul class="refs">
+      <li>Wang X, Cho JH, Poudel S, Li Y, Jones DR, <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/32408578/">JUMPm: A Tool for Large-Scale Identification of Metabolites in Untargeted Metabolomics.</a> <i>Metabolites</i>. 2020;10(5):190.</li>
+      <li>Xie B, Wang Y, Jones DR, et al., <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/29883117/">Isotope Labeling-Assisted Evaluation of Hydrophilic and Hydrophobic Liquid Chromatograph-Mass Spectrometry for Metabolomics Profiling.</a> <i>Anal Chem</i>. 2018.</li>
+      <li>Wang X, Jones DR, <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/29790753/">Target-Decoy-Based False Discovery Rate Estimation for Large-Scale Metabolite Identification.</a> <i>J Proteome Res</i>. 2018.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tool" id="drppm">
+  <div class="tool-img"><img src="{{ '/assets/img/software/drppm.png' | relative_url }}" alt="DRPPM"></div>
+  <div>
+    <h3>DRPPM: Data Wrangling</h3>
+    <p>DRPPM is a library of scripts for analyzing DNA/RNA/proteome/post-translational modification data, capable of data wrangling for genomics, transcriptomics, and proteomics.</p>
+    <div class="btns"><a class="btn" href="https://github.com/gatechatl/DRPPM">GitHub</a><a class="btn" href="https://github.com/gatechatl/DRPPM_Example_Input_Output">Examples</a></div>
+    <h5>Projects that used the pipeline</h5>
+    <ul class="refs">
+      <li><b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/33664368/">Integrative network analysis reveals USP7 haploinsufficiency inhibits E-protein activity in pediatric T-lineage acute lymphoblastic leukemia (T-ALL).</a> <i>Sci Rep</i>. 2021;11(1):5154.</li>
+      <li>Joo JH, Wang B, et al., <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27203176/">The Noncanonical Role of ULK/ATG1 in ER-to-Golgi Trafficking Is Essential for Cellular Homeostasis.</a> <i>Mol Cell</i>. 2016.</li>
+      <li>Lee KH, Zhang P, Kim HJ, et al., <b>Shaw TI</b>, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27768896/">C9orf72 Dipeptide Repeats Impair the Assembly, Dynamics, and Function of Membrane-Less Organelles.</a> <i>Cell</i>. 2016.</li>
+    </ul>
+  </div>
+</div>

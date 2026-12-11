@@ -1,0 +1,37 @@
+# Lab photos shown on the News page, grouped by year.
+- year: "2025"
+  photos:
+    - {file: grouplunch.jpg, alt: "Group lunch"}
+    - {file: groupbowling2.jpg, alt: "Group bowling"}
+    - {file: alyssajoshtim_moffittsymposium.jpg, alt: "Alyssa, Josh and Tim at the Moffitt symposium"}
+    - {file: divyaalyssatim_io_retreat.jpg, alt: "Divya, Alyssa and Tim at the IO Retreat"}
+    - {file: ash_meeting.jpg, alt: "ASH meeting"}
+    - {file: ashwin_iscb.jpg, alt: "Ashwin at ISCB"}
+    - {file: sofia_iscb.jpg, alt: "Sofia at ISCB"}
+    - {file: rocco_iscb.jpg, alt: "Rocco at ISCB"}
+    - {file: vishwaiscb.jpg, alt: "Vishwa at ISCB"}
+    - {file: ada_iscb.jpg, alt: "Ada at ISCB"}
+    - {file: alyssaiscb.jpg, alt: "Alyssa at ISCB"}
+    - {file: trangiscb.jpg, alt: "Trang at ISCB"}
+    - {file: thacmoffittsymposium2.jpg, alt: "Thac at the Moffitt symposium"}
+    - {file: vishwastevenmoffittsymposium.jpg, alt: "Vishwa and Steven at the Moffitt symposium"}
+    - {file: jatindertim4.png, alt: "Jatinder and Tim"}
+    - {file: alyssashinyevents3.png, alt: "Alyssa presenting ShinyEvents"}
+- year: "2024"
+  photos:
+    - {file: topgolfsummer24_group2.jpg, alt: "Topgolf summer 2024"}
+    - {file: topgolfsummer24_group1.jpg, alt: "Topgolf summer 2024"}
+    - {file: kendaopresentation.jpg, alt: "Ken Dao presentation"}
+    - {file: visitfrombarbaracruz2.png, alt: "Visit from Dr Barbara Cruz"}
+    - {file: boat1.jpg, alt: "Lab outing"}
+- year: "2023"
+  photos:
+    - {file: orien_presentation_2023.jpg, alt: "ORIEN presentation 2023"}
+    - {file: alyssagabbytim.jpg, alt: "Alyssa, Gabby and Tim"}
+    - {file: alyssaaward_2023.jpg, alt: "Alyssa's BBSR award 2023"}
+    - {file: alyssaamiapresentation2023.png, alt: "Alyssa presenting at AMIA 2023"}
+    - {file: thairuby.jpg, alt: "Lab dinner"}
+- year: "2021–2022"
+  photos:
+    - {file: 2021setup.png, alt: "Lab setup 2021"}
+    - {file: thushara.jpg, alt: "Thushara"}

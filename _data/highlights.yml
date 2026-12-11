@@ -1,0 +1,17 @@
+# Research highlight figures (assets/img/research/). url = where the figure links (optional)
+- file: shaw_et_al_natcomm_2024.png
+  caption: "Shaw et al., Nature Communications 2024 — exon-level immunotherapy targets in pediatric solid and brain tumors"
+  url: https://pubmed.ncbi.nlm.nih.gov/38702309/
+- file: shaw_et_al_leukemia_2025.png
+  caption: "Shaw et al., Leukemia — genomic heterogeneity in pediatric ALK+ ALCL"
+  url: https://pubmed.ncbi.nlm.nih.gov/39592809/
+- file: bmc_bioinfo_pathsurveyor.png
+  caption: "PATH-SURVEYOR, BMC Bioinformatics 2023"
+  url: https://pubmed.ncbi.nlm.nih.gov/37380943/
+- file: bioinformatics_batchflex.png
+  caption: "BatchFLEX, Bioinformatics 2024"
+  url: https://pubmed.ncbi.nlm.nih.gov/39360977/
+- file: screen-shot-2021-03-26-at-111643-am.png
+  caption: "Research highlight"
+- file: screen-shot-2021-03-26-at-111700-am.png
+  caption: "Research highlight"

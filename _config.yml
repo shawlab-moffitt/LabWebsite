@@ -1,0 +1,9 @@
+title: Shaw Lab
+description: Computational Immuno-Oncology Lab at Moffitt Cancer Center
+# GitHub Pages fills in the site address automatically, whatever the repo is named.
+github: https://github.com/shawlab-moffitt
+scholar: https://scholar.google.com/citations?user=jvSEJuYAAAAJ&hl=en
+email: timothy.shaw@moffitt.org
+markdown: kramdown
+permalink: pretty
+exclude: [README.md, images.tsv]

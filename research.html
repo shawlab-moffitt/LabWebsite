@@ -1,0 +1,33 @@
+---
+layout: default
+title: Research
+---
+<h1 class="page-title">Our Research</h1>
+<p class="lead">We develop computational methods to characterize immune interactions and their regulatory networks in cancer, with three focus areas: multi-omics discovery of regulators and biomarkers of immune suppression; cancer-specific isoforms as targets for immunotherapy such as CAR-T cells; and an open, web-based analytical ecosystem for basic scientists and clinicians (see <a href="{{ '/software/' | relative_url }}">Software</a>).</p>
+
+<h2 class="section">Current Projects</h2>
+<div class="project">
+  <div>
+    <h3>Protein isoform switching as targets of CAR-T cell therapy</h3>
+    <p>Leveraging systems biology analysis to identify protein isoform switching as targets of CAR-T cell therapy.</p>
+  </div>
+  <img src="{{ '/assets/img/research/alternative_splicing_cartoon.jpg' | relative_url }}" alt="Alternative splicing schematic">
+</div>
+<div class="project">
+  <div>
+    <h3>Hidden drivers of the immune regulatory network</h3>
+    <p>Developing an analytical framework to infer hidden drivers of the immune regulatory network.</p>
+  </div>
+  <img src="{{ '/assets/img/research/network_example_fig.jpg' | relative_url }}" alt="Example regulatory network">
+</div>
+
+<h2 class="section">Research Highlights</h2>
+<div class="gallery">
+  {% for h in site.data.highlights %}
+  {% capture src %}/assets/img/research/{{ h.file }}{% endcapture %}
+  <figure>
+    <a href="{{ h.url | default: src | relative_url }}"><img loading="lazy" src="{{ src | relative_url }}" alt="{{ h.caption }}"></a>
+    <figcaption>{{ h.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>

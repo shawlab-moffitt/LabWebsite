@@ -1,0 +1,21 @@
+---
+layout: default
+title: News
+---
+<h1 class="page-title">News and Milestones</h1>
+<table class="news">
+  {% for item in site.data.news %}
+  <tr><td class="date">{{ item.date }}</td><td>{{ item.text }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2 class="section">Lab Photos</h2>
+{% for group in site.data.photos %}
+<h4>{{ group.year }}</h4>
+<div class="photos">
+  {% for p in group.photos %}
+  {% capture src %}/assets/img/news/{{ p.file }}{% endcapture %}
+  <a href="{{ src | relative_url }}"><img loading="lazy" src="{{ src | relative_url }}" alt="{{ p.alt }}"></a>
+  {% endfor %}
+</div>
+{% endfor %}
