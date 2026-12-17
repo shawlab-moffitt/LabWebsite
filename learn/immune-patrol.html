@@ -4,23 +4,34 @@ title: Immune Patrol
 learn: true
 ---
 <h1 class="page-title">Immune Patrol</h1>
-<p style="text-align:center" class="muted"><b>Game 2 · Immunology.</b> You control the T cells. Tap or click cancer cells to send a T cell after them, and leave healthy cells alone.</p>
-<div class="lg" id="game" data-next="{{ '/learn/sorter/' | relative_url }}">
+<p style="text-align:center" class="muted"><b>Game 2 · Immunology.</b> Guide T cells into a tumor, beat the PD-1 brake, and test a hypothesis about reprogramming macrophages.</p>
+<div class="lg" id="game" data-next="{{ '/learn/t-cell-fitness/' | relative_url }}" data-research="{{ '/research/' | relative_url }}">
   <div class="lg-stage">
-    <canvas id="cvs" aria-label="Immune Patrol game area"></canvas>
-    <div class="lg-hud"><span id="hudScore"></span><span id="hudTime"></span><span id="hudTumor"></span></div>
+    <canvas id="cvs" aria-label="Immune Patrol game area. Tap or drag to place a chemokine signal that guides T cells."></canvas>
+    <div class="lg-hud"><span id="hudTime"></span><span id="hudT"></span><span id="hudTumor"></span></div>
     <div class="lg-overlay" id="overlay"><div class="box">
-      <h3 id="ovTitle">Your immune system on patrol</h3>
-      <p id="ovText"><b>T cells</b> are white blood cells that search the body for cells that look wrong. Cancer cells display mutated proteins (<b style="color:#d64541">red flags</b>) that T cells can recognize.<br><br>Tap a cancer cell to send a T cell from the blood vessel. You have 60 seconds. Don't let the tumor reach 30 cells!</p>
-      <button class="lg-btn primary" id="start">Start patrol</button>
+      <h3 id="ovTitle">Lead the immune attack</h3>
+      <p id="ovText"><b>T cells</b> are immune cells that can kill cancer cells, but first they have to <b>find</b> the tumor. They follow chemical trails called <b>chemokines</b>.<br><br><b>Tap or drag on the tissue</b> to place a chemokine signal, and steer your T cells into the tumor. The game has 3 steps and lasts 90 seconds.</p>
+      <button class="lg-btn primary" id="start">Start</button>
     </div></div>
   </div>
-  <div class="lg-legend"><span style="--c:#f3b8c6">Healthy cell</span><span style="--c:#9b7fd9">Cancer cell with antigens</span><span style="--c:#4aa3df">Your T cell</span><span style="--c:#f1c40f">PD-L1 shield</span></div>
-  <div class="lg-controls"><button class="lg-btn" id="drug" disabled>Checkpoint inhibitor (3)</button></div>
+  <div class="lg-legend">
+    <span style="--c:#9b7fd9">Cancer cell</span>
+    <span style="--c:#4aa3df">T cell (with PD-1)</span>
+    <span style="--c:#b8bcc8">Switched-off T cell</span>
+    <span style="--c:#f1c40f">PD-L1</span>
+    <span style="--c:#e59866">Tumor-helping macrophage</span>
+    <span style="--c:#58d68d">Tumor-fighting macrophage</span>
+    <span style="--c:#3a41b8">Your chemokine signal</span>
+  </div>
+  <div class="lg-controls">
+    <button class="lg-btn" id="pd1" disabled>Anti-PD-1 drug (3)</button>
+    <button class="lg-btn" id="er" disabled>ER stress inhibitor</button>
+  </div>
   <div class="lg-panel" id="panel"></div>
   <div id="quizWrap" hidden><h4 style="margin-top:1.5rem">Quick quiz</h4><div class="lg-panel lg-quiz" id="quiz"></div></div>
-  <div class="lg-next"><a href="{{ '/learn/cancer/' | relative_url }}">&larr; What is cancer?</a><a href="{{ '/learn/sorter/' | relative_url }}">Next: Cell Sorter &rarr;</a></div>
-  <p class="lg-note">A simplified model for teaching. Real immune responses involve many more cell types and signals.</p>
+  <div class="lg-next"><a href="{{ '/learn/cancer/' | relative_url }}">&larr; What is cancer?</a><a href="{{ '/learn/t-cell-fitness/' | relative_url }}">Next: T Cell Fitness &rarr;</a></div>
+  <p class="lg-note">A simplified model for teaching. Reprogramming macrophages by blocking ER stress is presented here as a research hypothesis, not an established treatment.</p>
 </div>
 <script src="{{ '/assets/js/learn-kit.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/game-immune.js' | relative_url }}"></script>

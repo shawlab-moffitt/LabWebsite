@@ -1,0 +1,34 @@
+---
+layout: default
+title: T Cell Fitness
+learn: true
+---
+<h1 class="page-title">T Cell Fitness</h1>
+<p style="text-align:center" class="muted"><b>Game 3 · Engineering better T cells.</b> Why do T cells get tired, and can gene editing keep them fighting? Run the experiment and find out.</p>
+<div class="lg" id="game" data-next="{{ '/learn/sorter/' | relative_url }}" data-research="{{ '/research/' | relative_url }}">
+  <div class="lg-stage">
+    <canvas id="cvs" aria-label="Side-by-side simulation of unedited and BCL11B-deleted T cells fighting a tumor"></canvas>
+    <div class="lg-overlay" id="overlay"><div class="box">
+      <h3>Can we build a fitter T cell?</h3>
+      <p>T cells that fight a tumor for a long time get worn out. This is called <b>exhaustion</b>. A small group of <b>stem-like</b> T cells can keep the fight going by renewing themselves and producing fresh fighters.</p>
+      <p>First, watch ordinary T cells. Then use <b>CRISPR</b> to delete the gene <b>BCL11B</b> and compare.</p>
+      <button class="lg-btn primary" id="start">Start experiment 1</button>
+    </div></div>
+  </div>
+  <div class="lg-legend">
+    <span style="--c:#85c1e9">Stem-like T cell (reserve)</span>
+    <span style="--c:#2e86c1">Effector T cell (killer)</span>
+    <span style="--c:#c3c7d1">Exhausted T cell</span>
+    <span style="--c:#9b7fd9">Cancer cell</span>
+  </div>
+  <div class="lg-panel" id="hud" style="font-size:.85rem;min-height:0"></div>
+  <div class="lg-stage" style="margin-top:.75rem;background:#fff"><canvas id="chart" aria-label="Tumor size over time for each experiment"></canvas></div>
+  <div class="lg-legend"><span style="--c:#c0392b">Unedited T cells</span><span style="--c:#1e8449">BCL11B-deleted T cells</span></div>
+  <div class="lg-panel" id="panel"></div>
+  <div class="lg-controls" id="controls"></div>
+  <div class="lg-panel lg-quiz" id="quiz" hidden></div>
+  <div class="lg-next"><a href="{{ '/learn/immune-patrol/' | relative_url }}">&larr; Immune Patrol</a><a href="{{ '/learn/sorter/' | relative_url }}">Next: Cell Sorter &rarr;</a></div>
+  <p class="lg-note">A simplified model for teaching. The numbers are illustrative, and editing BCL11B to improve T cell fitness is an active area of research.</p>
+</div>
+<script src="{{ '/assets/js/learn-kit.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/game-fitness.js' | relative_url }}"></script>
