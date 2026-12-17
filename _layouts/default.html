@@ -17,7 +17,7 @@
     <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var n=document.getElementById('menu');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
     <div class="menu" id="menu">
       {% for item in site.data.nav %}
-      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title }}</a>
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.url contains item.url %} class="active"{% endif %}>{{ item.title }}</a>
       {% endfor %}
       <span class="menu-icons">
         <a href="{{ site.github }}" title="GitHub" aria-label="GitHub">{% include icon-github.svg %}</a>

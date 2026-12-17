@@ -123,7 +123,7 @@
     panel.innerHTML = '<h4>' + s.title + '</h4>' + s.text;
     controls.innerHTML = '';
     if (s.btn) addBtn(s.btn, true, function () { s.act(); step++; showStep(); });
-    addBtn('Restart', false, function () { reset(); step = 0; showStep(); });
+    addBtn('Restart', false, function () { reset(); step = 0; var q = document.getElementById('quiz'); q.hidden = true; q.innerHTML = ''; showStep(); });
     if (step === 3) { step = 4; offerQuiz(); }
   }
   function addBtn(label, primary, fn, id) {

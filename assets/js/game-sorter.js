@@ -140,7 +140,7 @@
     btn('Take the 3-question quiz', true, function () { var q = document.getElementById('quiz'); q.hidden = false; runQuiz(q); q.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     btn('Start over', false, restart);
   }
-  function restart() { stage = 0; task = 0; named = {}; colorGene = null; genesEl.hidden = true; legend.innerHTML = ''; build(); showStage(); }
+  function restart() { var q = document.getElementById('quiz'); q.hidden = true; q.innerHTML = ''; stage = 0; task = 0; named = {}; colorGene = null; genesEl.hidden = true; legend.innerHTML = ''; build(); showStage(); }
 
   function tap(e) {
     if (stage !== 3 || task >= TASKS.length) return;
