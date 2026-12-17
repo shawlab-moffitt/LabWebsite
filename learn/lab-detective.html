@@ -1,0 +1,324 @@
+---
+layout: default
+title: Lab Detective
+learn: true
+description: A short game for students about the Shaw Lab's research
+---
+<h1 class="page-title">Lab Detective</h1>
+<p style="text-align:center" class="muted"><b>Game 4 · Advanced.</b> A 5-minute game about the questions our lab works on. Each round shows data like the data we analyze. Make a call, then see why.</p>
+
+<div class="game" id="game">
+  <div class="g-top">
+    <div class="g-round" id="gRound"></div>
+    <div class="g-score">Score <b id="gScore">0</b> / <span id="gTotal">0</span></div>
+  </div>
+  <div class="g-bar"><div id="gProgress"></div></div>
+  <div class="g-card" id="gCard"></div>
+</div>
+
+<p class="muted small" style="text-align:center;margin-top:1.5rem">The data in this game are simplified examples made for teaching, not real measurements.</p>
+<div class="lg-next" style="max-width:760px;margin-left:auto;margin-right:auto"><a href="{{ '/learn/sorter/' | relative_url }}">&larr; Cell Sorter</a><a href="{{ '/learn/' | relative_url }}">All games</a></div>
+
+<style>
+.game { max-width: 760px; margin: 1.5rem auto 0; }
+.g-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: .95rem; }
+.g-round { font-weight: 600; color: var(--brand); }
+.g-bar { height: 6px; background: var(--line); border-radius: 3px; margin: .5rem 0 1.25rem; overflow: hidden; }
+.g-bar div { height: 100%; width: 0; background: var(--brand); transition: width .3s; }
+.g-card { border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.g-card h3 { font-family: var(--display); font-weight: 500; font-size: 1.45rem; margin: 0 0 .5rem; }
+.g-card .g-q { font-weight: 600; color: var(--heading); margin: 1rem 0 .75rem; }
+.g-intro p { margin-bottom: .75rem; }
+.g-opts { display: grid; gap: .6rem; }
+.g-opt { text-align: left; font: inherit; font-size: 1rem; padding: .8rem 1rem; border: 1px solid #d5d8e2; border-radius: 6px; background: #fff; cursor: pointer; color: var(--text); }
+.g-opt:hover:not(:disabled) { border-color: var(--brand); background: #f6f7fd; }
+.g-opt:disabled { cursor: default; }
+.g-opt.right { border-color: #2e8b57; background: #eef8f2; color: #1d5c39; font-weight: 600; }
+.g-opt.wrong { border-color: #c0392b; background: #fcefed; color: #8e2a1f; }
+.g-feedback { margin-top: 1rem; padding: 1rem; border-radius: 6px; background: var(--bg-soft); font-size: .95rem; display: none; }
+.g-feedback.show { display: block; }
+.g-feedback .verdict { font-weight: 700; margin-bottom: .35rem; }
+.g-feedback .verdict.ok { color: #2e8b57; } .g-feedback .verdict.no { color: #c0392b; }
+.g-feedback a { font-weight: 600; }
+.g-next { margin-top: 1rem; font: inherit; font-weight: 600; padding: .7rem 1.4rem; border: 0; border-radius: 6px; background: var(--brand); color: #fff; cursor: pointer; display: none; }
+.g-next.show { display: inline-block; }
+.g-start { font: inherit; font-weight: 600; padding: .8rem 1.6rem; border: 0; border-radius: 6px; background: var(--brand); color: #fff; cursor: pointer; margin-top: .5rem; }
+.g-chart { width: 100%; height: auto; display: block; margin: .25rem 0; }
+.g-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; margin-top: .25rem; }
+.g-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; background: var(--c); vertical-align: -1px; }
+.g-key i.sh { font-style: normal; color: #7a7a7a; }
+.g-legend b { font-weight: 600; margin-right: .2rem; }
+.g-tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.g-end { text-align: center; }
+.g-end .big { font-family: var(--display); font-size: 3rem; color: var(--brand); margin: .25rem 0; }
+.g-end ul { text-align: left; display: inline-block; margin: .5rem 0 1rem; }
+@media (max-width: 640px) { .g-card { padding: 1.1rem; } .g-card h3 { font-size: 1.25rem; } }
+</style>
+
+<script>
+var LAB_RESEARCH_URL = "{{ '/research/' | relative_url }}", LAB_SOFTWARE_URL = "{{ '/software/' | relative_url }}";
+{% raw %}
+(function () {
+  var BRAND = '#3a41b8', RED = '#c0392b', GREY = '#9aa0ae', TEAL = '#1f9e89', ORANGE = '#e08e2b';
+  var researchUrl = LAB_RESEARCH_URL, softwareUrl = LAB_SOFTWARE_URL;
+  var pubmed = function (id) { return 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/'; };
+
+  /* ---------- chart helpers (plain SVG) ---------- */
+  function svg(w, h, inner) { return '<svg class="g-chart" viewBox="0 0 ' + w + ' ' + h + '" role="img">' + inner + '</svg>'; }
+  function fs() { return window.innerWidth < 640 ? 1.55 : 1; }
+  function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + ((o.size || 12) * fs()) + '" fill="' + (o.fill || '#4a4a4a') + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.weight ? ' font-weight="' + o.weight + '"' : '') + '>' + s + '</text>'; }
+
+  // bar chart of expression across tissues (tumor bar highlighted)
+  function expressionChart(values) {
+    var labels = ['Tumor', 'Brain', 'Heart', 'Lung', 'Liver', 'Kidney', 'Blood'];
+    var W = 560, H = 230 + 14 * (fs() - 1) * 2, L = 44 + 20 * (fs() - 1), B = 190, T = 14, bw = 52, gap = (W - L - 10 - bw * 7) / 6, out = '';
+    for (var g = 0; g <= 100; g += 25) {
+      var gy = B - (B - T) * g / 100;
+      out += '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + gy + '" y2="' + gy + '" stroke="#ececf2"/>' + txt(L - 6, gy + 4, g, { anchor: 'end', size: 11, fill: '#7a7a7a' });
+    }
+    values.forEach(function (v, i) {
+      var x = L + 4 + i * (bw + gap), h = (B - T) * v / 100;
+      out += '<rect x="' + x + '" y="' + (B - h) + '" width="' + bw + '" height="' + h + '" rx="3" fill="' + (i === 0 ? RED : GREY) + '"/>';
+      out += txt(x + bw / 2, B + 17 * fs(), labels[i], { size: 12, weight: i === 0 ? 700 : 400 });
+    });
+    out += '<text x="12" y="' + ((B + T) / 2) + '" font-size="' + (11 * fs()) + '" fill="#7a7a7a" transform="rotate(-90 12 ' + ((B + T) / 2) + ')" text-anchor="middle">Expression</text>';
+    return svg(W, H, out) + '<div class="g-legend"><span style="--c:' + RED + '">Tumor</span><span style="--c:' + GREY + '">Normal tissues</span></div>';
+  }
+
+  // Kaplan–Meier style step curves for high vs low pathway score
+  function survivalChart(high, low) {
+    var W = 560, H = 250 + 30 * (fs() - 1), L = 46 + 22 * (fs() - 1), R = 14, T = 12, B = 205;
+    function path(pts, color) {
+      var d = 'M' + L + ' ' + T, px = L;
+      pts.forEach(function (p) {
+        var x = L + (W - L - R) * p[0] / 60, y = T + (B - T) * (1 - p[1]);
+        d += ' H' + x + ' V' + y; px = x;
+      });
+      d += ' H' + (W - R);
+      return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.6"/>';
+    }
+    var out = '';
+    [0, .25, .5, .75, 1].forEach(function (g) {
+      var y = T + (B - T) * (1 - g);
+      out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" stroke="#ececf2"/>' + txt(L - 6, y + 4, Math.round(g * 100) + '%', { anchor: 'end', size: 11, fill: '#7a7a7a' });
+    });
+    [0, 12, 24, 36, 48, 60].forEach(function (m) { var x = L + (W - L - R) * m / 60; out += txt(x, B + 16 * fs(), m, { size: 11, fill: '#7a7a7a' }); });
+    out += txt((L + W - R) / 2, B + 36 * fs(), 'Months after diagnosis', { size: 12 });
+    out += '<text x="12" y="' + ((B + T) / 2) + '" font-size="' + (11 * fs()) + '" fill="#7a7a7a" transform="rotate(-90 12 ' + ((B + T) / 2) + ')" text-anchor="middle">Patients alive</text>';
+    out += path(low, TEAL) + path(high, ORANGE);
+    return svg(W, H, out) + '<div class="g-legend"><span style="--c:' + ORANGE + '">High pathway score</span><span style="--c:' + TEAL + '">Low pathway score</span></div>';
+  }
+  function curve(steps) { // steps: list of survival values at evenly spaced events
+    var pts = [], n = steps.length;
+    steps.forEach(function (s, i) { pts.push([3 + i * 55 / n, s]); });
+    return pts;
+  }
+
+  // PCA-style scatter: two groups of samples
+  function rand(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function pcaChart(clusters, seed) {
+    // clusters: [{cx, cy, color, shape, n}]
+    var r = rand(seed), W = 560, H = 260, L = 30, T = 10, Bt = 225, out = '';
+    out += '<rect x="' + L + '" y="' + T + '" width="' + (W - L - 10) + '" height="' + (Bt - T) + '" fill="none" stroke="#e3e5ec"/>';
+    clusters.forEach(function (c) {
+      for (var i = 0; i < c.n; i++) {
+        var x = L + (W - L - 10) * (c.cx + (r() - .5) * .22), y = T + (Bt - T) * (c.cy + (r() - .5) * .3);
+        out += c.shape === 'tri'
+          ? '<path d="M' + x + ' ' + (y - 7) + ' L' + (x + 6.5) + ' ' + (y + 5) + ' L' + (x - 6.5) + ' ' + (y + 5) + 'Z" fill="' + c.color + '" fill-opacity=".85"/>'
+          : '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + c.color + '" fill-opacity=".85"/>';
+      }
+    });
+    out += txt((L + W) / 2, Bt + 22 * fs(), 'PC1', { size: 12 });
+    out += '<text x="14" y="' + ((Bt + T) / 2) + '" font-size="' + (12 * fs()) + '" fill="#4a4a4a" transform="rotate(-90 14 ' + ((Bt + T) / 2) + ')" text-anchor="middle">PC2</text>';
+    return svg(W, H, out);
+  }
+  var pcaLegend = '<div class="g-legend g-key"><b>Shape = lab:</b> <i class="sh">&#9679;</i> Lab A &nbsp; <i class="sh">&#9650;</i> Lab B</div>' +
+                  '<div class="g-legend"><b>Color = sample:</b><span style="--c:' + BRAND + '">Tumor</span><span style="--c:' + ORANGE + '">Normal</span></div>';
+
+  /* ---------- rounds & questions ---------- */
+  var rounds = [
+    {
+      name: 'Round 1 · CAR-T Target Hunter',
+      intro: '<p><b>CAR-T cells</b> are a patient\'s own T cells, engineered to recognize one molecule on the surface of cancer cells and kill any cell that carries it.</p><p>A great target is <b>high in the tumor</b> and <b>absent from healthy organs</b>. Otherwise the CAR-T cells attack normal tissue too ("on-target, off-tumor" toxicity).</p><p>Our lab hunts for these targets at the level of individual <b>exons</b>: tumors often splice genes differently, creating pieces of protein that healthy cells never make.</p>',
+      questions: [
+        {
+          title: 'Candidate: Gene A (whole gene)',
+          chart: function () { return expressionChart([92, 8, 85, 20, 15, 10, 5]); },
+          q: 'Is Gene A a good CAR-T target?',
+          options: ['Yes, it is very high in the tumor', 'No, it is too risky'],
+          answer: 1,
+          why: 'Gene A is high in the tumor, but it is also high in the <b>heart</b>. CAR-T cells would attack heart tissue, which could be life-threatening. High tumor expression alone is not enough.'
+        },
+        {
+          title: 'Candidate: Gene B, exon 7b (a tumor-specific splice variant)',
+          chart: function () { return expressionChart([88, 3, 2, 4, 2, 3, 1]); },
+          q: 'Is exon 7b of Gene B a good CAR-T target?',
+          options: ['Yes, it is a promising target', 'No, it is too risky'],
+          answer: 0,
+          why: 'This exon is made almost only by the tumor. Healthy tissues make Gene B too, but they skip exon 7b. Looking exon by exon, instead of gene by gene, is how our lab found new candidate targets for pediatric solid and brain tumors. <a href="' + pubmed('38702309') + '">Read the study</a>'
+        },
+        {
+          title: 'Candidate: Gene C (whole gene)',
+          chart: function () { return expressionChart([9, 2, 1, 3, 2, 1, 1]); },
+          q: 'Is Gene C a good CAR-T target?',
+          options: ['Yes, it is safe because normal tissues don\'t express it', 'No, it is not a useful target'],
+          answer: 1,
+          why: 'Gene C is safe for normal tissue, but it is barely expressed in the tumor either. With so few molecules on the cancer cells, CAR-T cells would have little to recognize. A useful target needs to be both specific <i>and</i> abundant.'
+        },
+        {
+          title: 'Candidate: Gene D, extra domain (alternative splicing)',
+          chart: function () { return expressionChart([76, 6, 4, 9, 3, 5, 2]); },
+          q: 'Which statement is correct?',
+          options: ['The tumor makes a version of Gene D that most normal tissues don\'t', 'Gene D is dangerous because every tissue expresses some of it', 'Splicing changes only RNA, so it cannot create a CAR-T target'],
+          answer: 0,
+          why: 'Alternative splicing can add an extra piece (domain) to a protein, and some of these extra pieces appear mainly in tumors. A real example is a splice variant of <b>fibronectin</b>, which our collaborators targeted with CAR-T cells. Small traces in normal tissue are expected and are weighed against the strong tumor signal. <a href="' + pubmed('33355188') + '">Read the study</a>'
+        }
+      ]
+    },
+    {
+      name: 'Round 2 · Survival Detective',
+      intro: '<p>Patients can be split into two groups by how active a biological <b>pathway</b> is in their tumor (a "pathway score"), for example an immune-response pathway.</p><p>A <b>survival curve</b> then shows what share of each group is still alive over time. If one curve stays higher, that group tends to live longer.</p><p>Our <a href="' + softwareUrl + '#path-surveyor">PATH-SURVEYOR</a> app runs this kind of test across thousands of pathways to find ones linked to patient outcome.</p>',
+      questions: [
+        {
+          title: 'Pathway 1: T-cell activation',
+          chart: function () { return survivalChart(curve([.97, .94, .92, .9, .87, .85, .83, .8, .78]), curve([.92, .82, .72, .63, .55, .48, .42, .37, .33])); },
+          q: 'What does this plot suggest?',
+          options: ['High T-cell activation is linked to longer survival', 'High T-cell activation is linked to shorter survival', 'No difference between the groups'],
+          answer: 0,
+          why: 'The orange curve (high score) stays well above the teal curve, so more of those patients are alive at every time point. In many cancers, tumors with active T cells respond better, which is why immunotherapy tries to boost them.'
+        },
+        {
+          title: 'Pathway 2: Immune suppression signal',
+          chart: function () { return survivalChart(curve([.9, .78, .66, .56, .47, .4, .34, .29, .25]), curve([.97, .93, .9, .86, .82, .79, .76, .73, .7])); },
+          q: 'What does this plot suggest?',
+          options: ['High immune suppression is linked to longer survival', 'High immune suppression is linked to shorter survival', 'No difference between the groups'],
+          answer: 1,
+          why: 'Here the high-score group (orange) drops faster. Tumors that shut down the immune response are harder for the body, and for immunotherapy, to control. Finding the regulators behind this suppression is one of our lab\'s main aims.'
+        },
+        {
+          title: 'Pathway 3: A housekeeping pathway',
+          chart: function () { return survivalChart(curve([.95, .88, .8, .73, .66, .6, .55, .51, .47]), curve([.94, .87, .8, .74, .67, .61, .55, .5, .47])); },
+          q: 'What does this plot suggest?',
+          options: ['High scores are linked to longer survival', 'High scores are linked to shorter survival', 'No clear difference between the groups'],
+          answer: 2,
+          why: 'The two curves overlap almost completely, so this pathway does not separate patients by outcome. Most pathways look like this, which is why we test many and correct for multiple testing before trusting a "hit".'
+        }
+      ]
+    },
+    {
+      name: 'Round 3 · Batch or Biology?',
+      intro: '<p>Big studies combine samples measured in different labs, on different days or with different kits. Each group is a <b>batch</b>, and batches can leave technical fingerprints in the data.</p><p>A <b>PCA plot</b> squeezes thousands of genes into two axes so similar samples sit close together. If samples group by batch instead of by biology, the batch effect must be corrected first. Our <a href="' + softwareUrl + '#batchflex">BatchFLEX</a> app helps with this.</p><p>In these plots, the <b>shape</b> of each dot shows which lab measured it (the batch), and its <b>color</b> shows tumor or normal.</p>',
+      questions: [
+        {
+          title: 'Dataset 1',
+          chart: function () {
+            return pcaChart([
+              { cx: .25, cy: .3, color: BRAND, shape: 'circle', n: 9 }, { cx: .25, cy: .7, color: ORANGE, shape: 'circle', n: 9 },
+              { cx: .75, cy: .3, color: BRAND, shape: 'tri', n: 9 }, { cx: .75, cy: .7, color: ORANGE, shape: 'tri', n: 9 }
+            ], 7) + pcaLegend;
+          },
+          q: 'What drives the biggest separation along PC1 (left vs right)?',
+          options: ['Biology: tumor vs normal', 'Batch: which lab measured the samples'],
+          answer: 1,
+          why: 'Left vs right splits circles from triangles, which is the lab, not the biology. Without correction, a "tumor vs normal" analysis could mostly pick up lab differences. Batch correction would pull the two labs together so the tumor/normal signal stands out.'
+        },
+        {
+          title: 'Dataset 2 (after batch correction)',
+          chart: function () {
+            return pcaChart([
+              { cx: .27, cy: .45, color: BRAND, shape: 'circle', n: 9 }, { cx: .3, cy: .55, color: BRAND, shape: 'tri', n: 9 },
+              { cx: .72, cy: .45, color: ORANGE, shape: 'circle', n: 9 }, { cx: .7, cy: .55, color: ORANGE, shape: 'tri', n: 9 }
+            ], 11) + pcaLegend;
+          },
+          q: 'Is this data ready to compare tumor vs normal?',
+          options: ['Yes, samples now group by biology', 'No, samples still group by lab'],
+          answer: 0,
+          why: 'Circles and triangles are now mixed together, while blue (tumor) and orange (normal) sit on opposite sides. The main signal is biological, so a fair tumor vs normal comparison is possible.'
+        }
+      ]
+    }
+  ];
+
+  /* ---------- game engine ---------- */
+  var card = document.getElementById('gCard'), roundEl = document.getElementById('gRound'),
+      scoreEl = document.getElementById('gScore'), totalEl = document.getElementById('gTotal'), prog = document.getElementById('gProgress');
+  var total = rounds.reduce(function (a, r) { return a + r.questions.length; }, 0);
+  var score = 0, done = 0, ri = 0, qi = -1;
+  totalEl.textContent = total;
+
+  function setProgress() { prog.style.width = (100 * done / total) + '%'; scoreEl.textContent = score; }
+
+  function showStart() {
+    roundEl.textContent = 'Welcome';
+    card.innerHTML = '<div class="g-intro"><h3>How does a computational immuno-oncology lab think?</h3>' +
+      '<p>You\'ll play three short rounds based on our research:</p><ol><li><b>CAR-T Target Hunter</b>: pick safe targets for engineered immune cells.</li><li><b>Survival Detective</b>: read survival curves to link pathways to patient outcomes.</li><li><b>Batch or Biology?</b>: spot technical noise hiding in big datasets.</li></ol>' +
+      '<button class="g-start" id="gGo">Start</button></div>';
+    document.getElementById('gGo').onclick = function () { ri = 0; qi = -1; showIntro(); };
+  }
+
+  function showIntro() {
+    var r = rounds[ri];
+    roundEl.textContent = r.name;
+    card.innerHTML = '<span class="g-tag">New round</span><h3>' + r.name.split('· ')[1] + '</h3><div class="g-intro">' + r.intro + '</div><button class="g-start" id="gGo">Let\'s go</button>';
+    document.getElementById('gGo').onclick = function () { qi = 0; showQuestion(); };
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function showQuestion() {
+    var r = rounds[ri], q = r.questions[qi];
+    roundEl.textContent = r.name + ' · ' + (qi + 1) + '/' + r.questions.length;
+    var html = '<h3>' + q.title + '</h3>' + q.chart() + '<div class="g-q">' + q.q + '</div><div class="g-opts">';
+    q.options.forEach(function (o, i) { html += '<button class="g-opt" data-i="' + i + '">' + o + '</button>'; });
+    html += '</div><div class="g-feedback" id="gFb"></div><button class="g-next" id="gNext">Next</button>';
+    card.innerHTML = html;
+    Array.prototype.forEach.call(card.querySelectorAll('.g-opt'), function (b) {
+      b.onclick = function () { answer(parseInt(b.getAttribute('data-i'), 10)); };
+    });
+    document.getElementById('gNext').onclick = next;
+  }
+
+  function answer(i) {
+    var q = rounds[ri].questions[qi], ok = i === q.answer, btns = card.querySelectorAll('.g-opt');
+    Array.prototype.forEach.call(btns, function (b, j) {
+      b.disabled = true;
+      if (j === q.answer) b.classList.add('right'); else if (j === i) b.classList.add('wrong');
+    });
+    if (ok) score++;
+    done++; setProgress();
+    var fb = document.getElementById('gFb');
+    fb.innerHTML = '<div class="verdict ' + (ok ? 'ok">Correct!' : 'no">Not quite.') + '</div>' + q.why;
+    fb.classList.add('show');
+    var nb = document.getElementById('gNext');
+    var last = ri === rounds.length - 1 && qi === rounds[ri].questions.length - 1;
+    nb.textContent = last ? 'See my score' : (qi === rounds[ri].questions.length - 1 ? 'Next round' : 'Next');
+    nb.classList.add('show');
+    nb.focus({ preventScroll: true });
+  }
+
+  function next() {
+    qi++;
+    if (qi < rounds[ri].questions.length) { showQuestion(); return; }
+    ri++;
+    if (ri < rounds.length) { showIntro(); return; }
+    showEnd();
+  }
+
+  function showEnd() {
+    roundEl.textContent = 'Finished';
+    var msg = score === total ? 'Perfect! You think like a computational immunologist.' :
+              score >= total * .7 ? 'Great work. You have the core ideas down.' : 'Good start. Play again to lock in the ideas.';
+    card.innerHTML = '<div class="g-end"><span class="g-tag">Your score</span><div class="big">' + score + ' / ' + total + '</div><p>' + msg + '</p>' +
+      '<p><b>What you practiced:</b></p><ul>' +
+      '<li>Choosing CAR-T targets that are <b>tumor-specific</b>, often via alternative splicing</li>' +
+      '<li>Reading <b>survival curves</b> to connect pathways to patient outcome</li>' +
+      '<li>Spotting <b>batch effects</b> before drawing biological conclusions</li></ul>' +
+      '<p>Want to learn more? See our <a href="' + researchUrl + '">research</a> and <a href="' + softwareUrl + '">tools</a>.</p>' +
+      '<button class="g-start" id="gAgain">Play again</button></div>';
+    document.getElementById('gAgain').onclick = function () { score = 0; done = 0; setProgress(); ri = 0; qi = -1; showIntro(); };
+  }
+
+  setProgress();
+  showStart();
+})();
+{% endraw %}
+</script>

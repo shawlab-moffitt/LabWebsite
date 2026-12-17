@@ -21,5 +21,7 @@ Click a file on GitHub, click the pencil icon, edit it, then commit. The site up
 | Research figures | `_data/highlights.yml` |
 | Software | `software.html` |
 | Menu | `_data/nav.yml` |
+| Learn tab: game menu | `learn.html` |
+| Learn games (text and questions) | `learn/*.html` pages + `assets/js/game-*.js` |
 
 All pictures live in the `images/` folder. To add one, upload it there and put its file name in the matching data file.

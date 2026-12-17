@@ -1,0 +1,50 @@
+/* Shared styles for the Learn games */
+.learn-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.lh-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; color: var(--text); background: #fff; transition: box-shadow .2s, transform .2s; }
+.lh-card:hover { box-shadow: 0 6px 20px rgba(58, 65, 184, .12); transform: translateY(-2px); color: var(--text); }
+.lh-card svg { width: 100%; height: 120px; margin-bottom: .75rem; }
+.lh-step { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); }
+.lh-card h3 { font-family: var(--display); font-weight: 500; font-size: 1.3rem; margin: .2rem 0 .4rem; }
+.lh-card p { font-size: .92rem; margin: 0 0 .75rem; flex: 1; }
+.lh-meta { font-size: .8rem; color: var(--muted); }
+.lh-card.advanced { background: var(--bg-soft); }
+
+.lg { max-width: 820px; margin: 0 auto; }
+.lg-stage { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fbfbfe; touch-action: manipulation; }
+.lg-stage canvas { display: block; width: 100%; }
+.lg-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; gap: .5rem; padding: .5rem .75rem; font-size: .85rem; font-weight: 600; color: var(--heading); pointer-events: none; }
+.lg-hud span { background: rgba(255,255,255,.85); border-radius: 999px; padding: .15rem .6rem; }
+.lg-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(251,251,254,.92); padding: 1rem; text-align: center; }
+.lg-overlay[hidden] { display: none; }
+.lg-overlay .box { max-width: 520px; }
+.lg-overlay h3 { font-family: var(--display); font-weight: 500; font-size: 1.5rem; margin: 0 0 .5rem; }
+.lg-overlay p { margin: 0 0 .75rem; }
+.lg-panel { margin-top: 1rem; border-radius: 10px; background: var(--bg-soft); padding: 1rem 1.25rem; min-height: 4.5rem; }
+.lg-panel h4 { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 600; }
+.lg-panel p { margin: 0 0 .5rem; font-size: .95rem; }
+.lg-panel p:last-child { margin-bottom: 0; }
+.lg-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.lg-btn { font: inherit; font-size: .95rem; font-weight: 600; padding: .6rem 1.1rem; border-radius: 6px; border: 1px solid var(--brand); background: #fff; color: var(--brand); cursor: pointer; }
+.lg-btn:hover:not(:disabled) { background: #f1f2fc; }
+.lg-btn.primary { background: var(--brand); color: #fff; }
+.lg-btn.primary:hover:not(:disabled) { background: #2f35a0; }
+.lg-btn.on { background: #c0392b; border-color: #c0392b; color: #fff; }
+.lg-btn:disabled { opacity: .45; cursor: default; }
+.lg-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .85rem; margin-top: .6rem; }
+.lg-legend span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: .35rem; background: var(--c); vertical-align: -1px; }
+.lg-quiz { margin-top: 1rem; }
+.lg-quiz .q { font-weight: 600; color: var(--heading); margin: .25rem 0 .6rem; }
+.lg-quiz .opts { display: grid; gap: .5rem; }
+.lg-quiz .opt { text-align: left; font: inherit; padding: .7rem .9rem; border-radius: 6px; border: 1px solid #d5d8e2; background: #fff; cursor: pointer; color: var(--text); }
+.lg-quiz .opt:hover:not(:disabled) { border-color: var(--brand); }
+.lg-quiz .opt.right { border-color: #2e8b57; background: #eef8f2; color: #1d5c39; font-weight: 600; }
+.lg-quiz .opt.wrong { border-color: #c0392b; background: #fcefed; color: #8e2a1f; }
+.lg-quiz .why { margin-top: .6rem; font-size: .93rem; }
+.lg-next { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; font-weight: 600; }
+.lg-note { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .lg-panel { padding: .85rem 1rem; }
+  .lg-btn { flex: 1 1 auto; padding: .7rem .8rem; }
+  .lg-overlay h3 { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .lh-card { transition: none; } }

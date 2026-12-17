@@ -1,0 +1,26 @@
+---
+layout: default
+title: What is cancer?
+learn: true
+---
+<h1 class="page-title">What is cancer?</h1>
+<p style="text-align:center" class="muted"><b>Game 1 · Cancer basics.</b> Watch a healthy tissue, then add mutations one at a time and see what changes.</p>
+<div class="lg" id="game" data-next="{{ '/learn/immune-patrol/' | relative_url }}">
+  <div class="lg-stage">
+    <canvas id="cvs" aria-label="Animated tissue of cells"></canvas>
+    <div class="lg-hud"><span id="hudNormal"></span><span id="hudMutant"></span><span id="hudYears"></span></div>
+    <div class="lg-overlay" id="overlay"><div class="box">
+      <h3>Meet a healthy tissue</h3>
+      <p>Your body is made of trillions of cells. They divide to replace worn-out cells, then stop. Cancer starts when that control breaks down.</p>
+      <button class="lg-btn primary" id="start">Start the simulation</button>
+    </div></div>
+  </div>
+  <div class="lg-legend"><span style="--c:#f3b8c6">Healthy cell</span><span style="--c:#8a6bd1">Mutant cell</span><span style="--c:#3a41b8">Cell we follow (blue ring)</span></div>
+  <div class="lg-panel" id="panel"><p>Press <b>Start</b> to begin.</p></div>
+  <div class="lg-controls" id="controls"></div>
+  <div class="lg-panel lg-quiz" id="quiz" hidden></div>
+  <div class="lg-next"><a href="{{ '/learn/' | relative_url }}">&larr; All games</a><a href="{{ '/learn/immune-patrol/' | relative_url }}">Next: Immune Patrol &rarr;</a></div>
+  <p class="lg-note">A simplified model for teaching. Real tumors usually take years and many more mutations to develop.</p>
+</div>
+<script src="{{ '/assets/js/learn-kit.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/game-cancer.js' | relative_url }}"></script>

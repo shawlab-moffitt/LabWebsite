@@ -1,0 +1,26 @@
+---
+layout: default
+title: Immune Patrol
+learn: true
+---
+<h1 class="page-title">Immune Patrol</h1>
+<p style="text-align:center" class="muted"><b>Game 2 · Immunology.</b> You control the T cells. Tap or click cancer cells to send a T cell after them, and leave healthy cells alone.</p>
+<div class="lg" id="game" data-next="{{ '/learn/sorter/' | relative_url }}">
+  <div class="lg-stage">
+    <canvas id="cvs" aria-label="Immune Patrol game area"></canvas>
+    <div class="lg-hud"><span id="hudScore"></span><span id="hudTime"></span><span id="hudTumor"></span></div>
+    <div class="lg-overlay" id="overlay"><div class="box">
+      <h3 id="ovTitle">Your immune system on patrol</h3>
+      <p id="ovText"><b>T cells</b> are white blood cells that search the body for cells that look wrong. Cancer cells display mutated proteins (<b style="color:#d64541">red flags</b>) that T cells can recognize.<br><br>Tap a cancer cell to send a T cell from the blood vessel. You have 60 seconds. Don't let the tumor reach 30 cells!</p>
+      <button class="lg-btn primary" id="start">Start patrol</button>
+    </div></div>
+  </div>
+  <div class="lg-legend"><span style="--c:#f3b8c6">Healthy cell</span><span style="--c:#9b7fd9">Cancer cell with antigens</span><span style="--c:#4aa3df">Your T cell</span><span style="--c:#f1c40f">PD-L1 shield</span></div>
+  <div class="lg-controls"><button class="lg-btn" id="drug" disabled>Checkpoint inhibitor (3)</button></div>
+  <div class="lg-panel" id="panel"></div>
+  <div id="quizWrap" hidden><h4 style="margin-top:1.5rem">Quick quiz</h4><div class="lg-panel lg-quiz" id="quiz"></div></div>
+  <div class="lg-next"><a href="{{ '/learn/cancer/' | relative_url }}">&larr; What is cancer?</a><a href="{{ '/learn/sorter/' | relative_url }}">Next: Cell Sorter &rarr;</a></div>
+  <p class="lg-note">A simplified model for teaching. Real immune responses involve many more cell types and signals.</p>
+</div>
+<script src="{{ '/assets/js/learn-kit.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/game-immune.js' | relative_url }}"></script>

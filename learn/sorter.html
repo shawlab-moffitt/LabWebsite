@@ -1,0 +1,26 @@
+---
+layout: default
+title: Cell Sorter
+learn: true
+---
+<h1 class="page-title">Cell Sorter</h1>
+<p style="text-align:center" class="muted"><b>Game 3 · Computational immunology.</b> Turn a messy tumor sample into a map of its cells, the way our lab analyzes single-cell data.</p>
+<div class="lg" id="game" data-next="{{ '/learn/lab-detective/' | relative_url }}">
+  <div class="lg-stage">
+    <canvas id="cvs" aria-label="Map of cells from a tumor sample"></canvas>
+    <div class="lg-overlay" id="overlay"><div class="box">
+      <h3>What's inside a tumor?</h3>
+      <p>A tumor isn't just cancer cells. It's a whole neighborhood, including immune cells that are trying to fight it. Let's find out who's there.</p>
+      <button class="lg-btn primary" id="start">Begin</button>
+    </div></div>
+  </div>
+  <div id="legend" style="font-size:.88rem;margin-top:.6rem"></div>
+  <div class="lg-panel" id="genes" hidden></div>
+  <div class="lg-panel" id="panel"></div>
+  <div class="lg-controls" id="controls"></div>
+  <div class="lg-panel lg-quiz" id="quiz" hidden></div>
+  <div class="lg-next"><a href="{{ '/learn/immune-patrol/' | relative_url }}">&larr; Immune Patrol</a><a href="{{ '/learn/lab-detective/' | relative_url }}">Next: Lab Detective &rarr;</a></div>
+  <p class="lg-note">Simulated cells for teaching. Real experiments measure thousands of cells and genes.</p>
+</div>
+<script src="{{ '/assets/js/learn-kit.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/game-sorter.js' | relative_url }}"></script>
