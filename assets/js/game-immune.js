@@ -1,4 +1,4 @@
-/* Game 2 — Immune Patrol.
+/* Game 4 — Immune Patrol.
    The player guides T cells to a tumor with a chemokine signal, then deals with two ways tumors fight back:
    PD-L1 switching T cells off through PD-1, and tumor-helping macrophages (with ER-stress-inhibitor reprogramming as a hypothesis). */
 (function () {

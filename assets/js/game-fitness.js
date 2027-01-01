@@ -1,4 +1,4 @@
-/* Game 3 — T Cell Fitness. A side-by-side experiment: unedited T cells vs T cells with BCL11B deleted.
+/* Game 5 — T Cell Fitness. A side-by-side experiment: unedited T cells vs T cells with BCL11B deleted.
    Teaches stemness (a self-renewing reserve), effector function, exhaustion, and gene editing to improve T cell fitness. */
 (function () {
   var K = window.LearnKit;

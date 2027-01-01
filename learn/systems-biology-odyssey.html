@@ -1,0 +1,447 @@
+---
+title: Systems Biology Odyssey
+description: Follow one tumor from DNA to the whole patient and solve a puzzle at each level of omics data
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Systems Biology Odyssey | {% endraw %}{{ site.title }}{% raw %}</title>
+<meta name="description" content="Follow one tumor from DNA to the whole patient and solve a puzzle at each level of omics data">
+<meta name="claude:search" content="An animated educational game about the layers of omics data. The player follows one fictional lung tumor through an animated cylinder with eleven levels, from DNA, RNA, proteins and metabolites to single cells, spatial data, organs and the whole patient, and solves a small hands-on puzzle at each level. Deep teal and coral, with a small cell mascot. Also a multi-omics tutorial or bioinformatics learning game.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--deep:light-dark(#0c4145,#072a2d);--on:#eefaf6;--bg:light-dark(#ffffff,#0b1f21);--ink:light-dark(#12292c,#e6f4f1);--soft:light-dark(#48636a,#a5c1c0);--mint:light-dark(#dcf1ea,#14383a);--teal:light-dark(#1f7a75,#67c7b9);--hot:#ff6f52;--hotink:light-dark(#b8351a,#ff9a83);--blue:light-dark(#2d63b0,#8ab6f5);--line:light-dark(#b9d2cd,#2c5555);--gold:light-dark(#d99400,#f3be4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.big{font-family:Lexend,"Trebuchet MS",sans-serif}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button{font-size:16px;font-weight:500;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);border-color:var(--hot);color:#2a0b04;font-weight:700;padding:10px 20px}.go:hover{border-color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+{% endraw %}
+<style>
+.sh{background:#fff;color:#4a4a4a;box-shadow:0 2px 0 0 #f5f5f5;position:relative;z-index:10;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}.sh nav{max-width:1152px;margin:0 auto;padding:0 24px;display:flex;align-items:center;min-height:64px;flex-wrap:wrap}
+.sh a{color:#4a4a4a;text-decoration:none;padding:.5rem .75rem}.sh .menu a:hover,.sh .menu .active{color:#3273dc;background:#fafafa}.sh .brand{font:400 2rem Quicksand,system-ui,sans-serif;text-transform:uppercase;color:#3a41b8;letter-spacing:.02em;margin-right:1.5rem;padding:0;white-space:nowrap}
+.sh .menu{display:flex;align-items:center;flex:1;flex-wrap:wrap}.sh .burger{display:none;margin-left:auto;background:none;border:0;border-radius:0;width:44px;height:44px;padding:0}.sh .burger span{display:block;height:1px;width:18px;background:#4a4a4a;margin:4px auto}
+.sf{background:#fff;color:#7a7a7a;border-top:1px solid #ededed;padding:24px;text-align:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.sf a{color:#3273dc;text-decoration:none}.sf .gn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1152px;margin:0 auto 20px;font-size:16px;font-weight:600}
+@media(max-width:1023px){.sh .burger{display:block}.sh .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:.5rem 0 1rem}.sh .menu.open{display:flex}}
+</style>
+<div class="sh"><nav aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}">Shaw Lab</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var o=document.getElementById('site-menu').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <div class="menu" id="site-menu">{% for item in site.data.nav %}<a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} class="active"{% endif %}>{{ item.title }}</a>{% endfor %}</div>
+</nav></div>
+{% raw %}
+
+<style>
+#hero{background:var(--deep);color:var(--on);padding-bottom:0}
+#hero .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}
+#hero .top>div{flex:1 1 420px}#hero p{margin:10px 0 0;font-size:18px;color:#c9e6df}
+#cyl{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+#cyl .disc{cursor:pointer}#cyl .disc:hover ellipse{stroke:#fff}
+#nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;padding:6px 0 0}
+#nav button{background:none;border:0;border-radius:10px 10px 0 0;color:#c9e6df;padding:8px 2px 10px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px}
+#nav button:hover{background:#ffffff1f}
+#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.45}.pips i.on{background:var(--hot);border-color:var(--hot);opacity:1}
+#omi{pointer-events:none}
+#omi .body{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+#omi .lid{animation:blink 5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.axis{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#a9d0c8;padding-top:2px}
+@media(max-width:900px){#nav{display:flex;overflow-x:auto;scrollbar-width:thin}#nav button{flex:0 0 86px}}
+</style>
+<header id="hero" class="band"><div class="in">
+  <div class="top">
+    <div><h1>Systems Biology Odyssey</h1>
+    <p>Ride with Omi through one lung tumor, from its DNA to the whole patient. Every level measures something the last one could not see.</p></div>
+    <button class="go" id="start">Start at DNA</button>
+  </div>
+  <svg id="cyl" viewBox="0 0 1240 372" role="img" aria-label="A cylinder that widens from the molecular scale on the left to the human system on the right. Eleven discs mark the biological levels, and a spiral on each disc runs inward from basic research to real-world practice."></svg>
+  <div class="axis"><span>Molecular scale</span><span>Human system</span></div>
+  <nav id="nav" aria-label="Levels"></nav>
+</div></header>
+
+<style>
+#stage{padding-top:clamp(20px,3vw,36px)}
+#stage .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+#kind{color:var(--teal);font-weight:700;margin:0 0 4px}
+#lead{font-size:18px}
+dl{margin:18px 0 0;display:grid;gap:12px}dt{font-family:Lexend,sans-serif;font-weight:700;font-size:15px;color:var(--teal)}dd{margin:0}
+#board{background:var(--mint);border-radius:22px;padding:clamp(14px,2vw,24px)}
+#task{font-family:Lexend,sans-serif;font-weight:500;font-size:18px;line-height:1.4;margin:0 0 14px}
+#say{min-height:52px;margin:14px 0 0;display:flex;gap:10px;align-items:flex-start;max-width:none}
+#say svg{flex:none;width:40px;height:40px}#say span{padding-top:7px}
+#after{margin-top:12px;border-top:2px solid var(--line);padding-top:14px}
+#after p{max-width:none}#after .row{display:flex;flex-wrap:wrap;gap:10px}
+#board.won{box-shadow:inset 0 0 0 3px var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pick{background:var(--teal)!important;border-color:var(--teal)!important;color:var(--bg)!important}
+.gene.pick,.mut.pick,.two .pick,.tis .pick,#wires .pick{background:var(--bg)!important;color:var(--ink)!important;box-shadow:0 0 0 2px var(--teal)}
+.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#g svg{display:block;width:100%;max-width:600px;height:auto;margin:auto}
+#g svg text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink)}
+label{font-weight:700;display:block}input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
+@media(max-width:860px){#stage .in{grid-template-columns:minmax(0,1fr)}}
+/* games */
+#pile{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+#pile button{padding:4px 0;border-radius:8px;border-color:transparent;display:grid;gap:3px;background:var(--bg)}
+#pile button:hover{border-color:var(--hot)}
+#pile b,#pile i{display:block;font:700 15px/23px Lexend,sans-serif;text-align:center}
+#pile b{border-bottom:2px solid var(--line);padding-bottom:4px;margin-bottom:3px}
+#pile i{animation:fall .5s both}@keyframes fall{from{transform:translateY(-60px);opacity:0}}
+#pile .A{color:var(--teal)}#pile .C{color:var(--blue)}#pile .G{color:var(--gold)}#pile .T{color:var(--hotink)}
+#pile .hit{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 18%,var(--bg))}
+.gene{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:8px}
+.gene .bars{display:grid;gap:4px}.bar{height:15px;border-radius:0 8px 8px 0;transition:width .15s;background:var(--blue)}.bar.t{background:var(--hot)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-bottom:10px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;background:var(--c)}
+.spec{position:relative;height:92px;margin:22px 8px 0;border-bottom:2px solid var(--ink)}
+.spec em{position:absolute;top:-20px;left:-8px;font-style:normal;font-size:15px;font-weight:700}
+.pk{position:absolute;bottom:0;width:4px;margin-left:-2px;border-radius:3px 3px 0 0;background:var(--blue);animation:grow .6s both;transform-origin:bottom}.t .pk{background:var(--hot)}
+@keyframes grow{from{transform:scaleY(0)}}
+.pk u{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;text-decoration:none}
+.pep{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;margin-top:18px}.pep button{padding:0;font-size:18px;font-weight:700}
+.pep small{display:block;font:13px/1 "Atkinson Hyperlegible",sans-serif;opacity:.75}
+.meter{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.tr{position:relative;height:22px;background:var(--bg);border-radius:8px}.tr i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--hot)}.tr b{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--ink);border-radius:2px}
+.mut{display:grid;grid-template-columns:minmax(0,1fr) repeat(6,minmax(0,28px));gap:4px;align-items:center;margin-bottom:6px;width:100%;text-align:left}
+.mut i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin:auto}.mut i.on{background:var(--hot);border-color:var(--hot)}
+.chrom{display:grid;grid-template-columns:78px 108px minmax(0,1fr);gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px;font-size:15px}
+.chrom .fib{display:flex;align-items:center;height:22px;border-bottom:0;position:relative;background:linear-gradient(var(--soft),var(--soft)) center/100% 2px no-repeat}
+.chrom .fib i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--blue);margin-right:0;transition:margin .5s}
+.chrom[aria-pressed=true] .fib i{background:var(--hot)}.chrom[aria-pressed=true] .fib i:nth-child(3){margin-right:34px}
+.chrom[aria-pressed=false] .fib{padding-left:9px}.chrom span:last-child{font:14px/1.3 "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.sets button{font-size:15px;padding:8px 6px}
+#wires{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(60px,14vw,130px)}
+#wires>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;overflow:visible}
+#wires button{display:flex;align-items:center;gap:8px;text-align:left;line-height:1.25;font-size:15px;padding:8px}#wires button svg{width:30px;height:30px;flex:none;margin:0}
+#wires button small{display:block;font:13px/1.3 "Atkinson Hyperlegible",sans-serif}
+#wires .L{justify-content:space-between}
+.wire{stroke:var(--hot);stroke-width:4;fill:none;stroke-dasharray:10 8;animation:run 1s linear infinite}@keyframes run{to{stroke-dashoffset:-18}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{padding:6px;text-align:center}.two canvas{width:100%;display:block;aspect-ratio:1}
+.frag{display:flex;justify-content:center;gap:0;padding:16px 0 8px}
+.cpg{display:inline-flex;align-items:center}.cpg i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);margin-right:7px;background:var(--bg)}.cpg i:last-child{margin:0}.cpg i.m{background:var(--ink)}
+.frag .cpg{animation:swim .8s both;background:linear-gradient(var(--hot),var(--hot)) center/100% 4px no-repeat;padding:0 14px}@keyframes swim{from{transform:translateX(-160px);opacity:0}}
+.tis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tis button{display:grid;gap:6px;justify-items:center;padding:10px 4px}.tis .cpg i{width:15px;height:15px;margin-right:5px}
+.ring4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.card{background:var(--bg);border-radius:14px;padding:14px;margin:0 0 12px;max-width:none}
+</style>
+<main id="stage" class="band"><div class="in">
+  <section aria-labeledby="ttl">
+    <p id="kind"></p><h2 id="ttl" tabindex="-1"></h2><p id="lead"></p>
+    <dl><div><dt>How it is measured</dt><dd id="assay"></dd></div><div><dt>What the data look like</dt><dd id="data"></dd></div></dl><p style="margin-top:18px"><a id="tl" style="color:var(--teal);font-weight:700"></a></p>
+  </section>
+  <section id="board" aria-label="Puzzle">
+    <p id="task"></p><div id="g"></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="after" hidden><h3>What this level cannot tell you</h3><p id="blind"></p><div class="row"><button class="go" id="next"></button><button id="again">Play this level again</button></div></div>
+  </section>
+</div></main>
+
+<style>
+#file{background:var(--deep);color:var(--on)}
+#file p{color:#c9e6df}#score{font-size:18px}
+#notes{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:2px 28px}
+#notes li{border-top:1px solid #ffffff3d;padding:10px 0;color:#a9d0c8}#notes li.on{color:#fff}#notes b{font-family:Lexend,sans-serif;display:block;color:inherit}#notes li.on b{color:#ffab98}
+</style>
+<section id="file" class="band"><div class="in"><h2>The patient's file</h2><p>The patient is invented and the numbers in the puzzles are simplified, but the biology behind each finding is real.</p><p id="score" class="big"></p><ol id="notes"></ol></div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{color:var(--teal);font-family:Lexend,sans-serif;font-weight:700}
+tbody td:first-child{font-weight:700}details{margin-top:24px}summary{cursor:pointer;font-family:Lexend,sans-serif;font-weight:500;min-height:44px;padding:10px 0}details img{max-width:100%;height:auto;border-radius:12px;background:#fff}
+@media(max-width:700px){table{font-size:15px}thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0}td:first-child{font-size:17px}td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--teal);font-weight:700}}
+</style>
+<section class="band"><div class="in"><h2>All the layers at a glance</h2>
+<table><thead><tr><th>Level</th><th>Data layer</th><th>Asks</th><th>Common assays</th></tr></thead><tbody id="tab"></tbody></table>
+<details><summary>See the original cylinder figure</summary><img src="{% endraw %}{{ '/images/omics-cylinder-figure.png' | relative_url }}{% raw %}" width="1488" height="816" loading="lazy" alt="The multiscale cancer knowledge cylinder: eleven biological levels from DNA to human system, each with rings for basic research, translational research, clinical trials and real-world practice."></details>
+<p style="margin-top:20px;font-size:15px;color:var(--soft)">Trial figures in the last level: Soria and colleagues, <a style="color:var(--blue)" href="https://pubmed.ncbi.nlm.nih.gov/29151359/">New England Journal of Medicine, 2018 (FLAURA)</a>.</p>
+</div></section>
+
+{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/' | relative_url }}">&larr; All games</a><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">Next: Systems Biology Tech Lab &rarr;</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+{% raw %}
+<script>
+{
+const $=s=>document.querySelector(s),N='http://www.w3.org/2000/svg';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const face='<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#ff6f52"/><circle cx="6" cy="8" r="9" fill="#d94b31"/><ellipse cx="-7" cy="-4" rx="4" ry="5.5" fill="#fff"/><ellipse cx="7" cy="-4" rx="4" ry="5.5" fill="#fff"/><circle cx="-6" cy="-3" r="2.2" fill="#12292c"/><circle cx="8" cy="-3" r="2.2" fill="#12292c"/><path d="M-6 6q6 6 12 0" stroke="#12292c" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+
+/* ---------- levels ---------- */
+const L=[
+{n:'DNA',k:'Genomics',t:'Find the one wrong letter',ask:'What is written in the genome?',as:'Whole-genome, exome or panel sequencing',
+ lead:'DNA is the instruction book in every cell. Sequencers read it as millions of short overlapping fragments. Stack them on the reference and a mutation shows up as a column that keeps disagreeing.',
+ data:'A list of variants: position, old letter, new letter, and the share of reads carrying it.',
+ task:'The top row is the reference. The ten rows below are reads from the tumor. Tap the column with a real mutation.',
+ note:'EGFR L858R: one letter changed, T to G.',blind:'A gene can be mutated and still be silent. DNA shows what could happen, not what the cell is using. For that you need RNA.',g:dna},
+{n:'RNA',k:'Transcriptomics',t:'Count fairly before you compare',ask:'Which genes are being used?',as:'Bulk RNA-seq, single-cell RNA-seq',
+ lead:'A cell copies the genes it is using into RNA. RNA-seq counts those copies. But if one sample was simply sequenced more deeply, every gene looks higher, so counts must be scaled first.',
+ data:'A table of genes by samples, filled with counts.',
+ task:'The tumor was sequenced more deeply. Slide until the steady genes ACTB and TBP match, then select the two genes that really changed.',
+ note:'DUSP6 is up, a sign of growth signaling. CAV1, normally high in healthy lung, is down.',blind:'RNA is a request, not a delivery. Protein amounts often differ from RNA, and RNA cannot show whether a protein is switched on.',g:rna},
+{n:'Protein',k:'Proteomics',t:'Weigh a peptide to find the switch',ask:'Which proteins are present and active?',as:'Mass spectrometry, phosphoproteomics, RPPA',
+ lead:'Proteins do the work. Many are switched on by a phosphate group, which adds about 80 daltons. A mass spectrometer breaks a peptide into growing pieces and weighs each one, so extra weight reveals where the phosphate sits.',
+ data:'Protein amounts per sample, plus modification sites such as phosphotyrosines.',
+ task:'Peak 1 is the first amino acid, peak 2 the first two, and so on. Find where the tumor peaks start to shift right, then tap the amino acid carrying the phosphate.',
+ note:'EGFR is phosphorylated at Y1197: the receptor is switched on.',blind:'An active signal should change what the cell does. Seeing whether its chemistry has changed means measuring the small molecules.',g:prot},
+{n:'Metabolite',k:'Metabolomics',t:'Follow the sugar',ask:'What chemistry is running?',as:'LC-MS, GC-MS, NMR, isotope tracing',
+ lead:'Metabolites are the fuel and building blocks of the cell: sugars, amino acids, lipids. Many tumors take up a lot of glucose and turn much of it into lactate, even when oxygen is available.',
+ data:'Peak areas for hundreds of small molecules. Isotope tracing adds how much came from a labeled nutrient.',
+ task:'The patient\'s tumor cells were fed labeled glucose. Adjust both valves until your bars reach the target lines, then check.',
+ note:'High glucose uptake, with most of it leaving as lactate.',blind:'Everything so far was averaged over the sample. A tumor is a family of cells with different histories, so next you go cell by cell.',g:metab},
+{n:'Lineage',k:'Single-cell genomics and lineage tracing',t:'Rebuild the family tree',ask:'Which cell came from which?',as:'Single-cell DNA-seq, barcoding, mitochondrial variants',
+ lead:'When a cell divides, its daughters inherit its mutations. So a mutation found in every cell is old, and one found in a single cell is recent. That is enough to redraw the tree.',
+ data:'A grid of cells by mutations, turned into a tree of clones.',
+ task:'Each dot is one cell carrying the mutation. Tap the mutations from oldest to newest.',
+ note:'EGFR came first and sits in every cell: a good target. Later branches differ.',blind:'Two sister cells can share the same DNA and still become different kinds of cell. That choice is written on top of the DNA.',g:lineage},
+{n:'Cell fate',k:'Epigenomics',t:'Open the right genes',ask:'What kind of cell is it?',as:'ATAC-seq, DNA methylation, CUT&RUN, single-cell multiome',
+ lead:'All your cells carry nearly the same DNA. What makes a lung cell is which stretches are unpacked and readable. Open chromatin steers a cell toward one identity, like a ball rolling into a valley.',
+ data:'Peaks of open chromatin along the genome, or methylation levels at each site.',
+ task:'Tap genes to open or close them, then release the cell. First goal: an alveolar type 2 cell, the surfactant maker.',
+ note:'The tumor looks like an alveolar type 2 cell, but it can switch to a neuroendocrine identity.',blind:'Identity says what a cell is. It does not say what the cell is busy doing right now.',g:fate},
+{n:'Programs',k:'Functional genomics and pathways',t:'Spot the team effort',ask:'Which gene teams are switched on?',as:'Gene set enrichment, Perturb-seq, CRISPR screens',
+ lead:'One gene moving is a hint. A whole team moving together is a program. Rank every gene from most raised to most lowered, then walk down the list: step up for a team member, step down for the rest.',
+ data:'An enrichment score for each gene set in each sample or cell.',
+ task:'Tap a gene set to watch its walk down the ranked list. Then choose the one that is switched on in the tumor.',
+ note:'The MAPK growth program is on. The surfactant program is fading.',blind:'You now know what tumor cells are doing, but not who is telling them to do it.',g:gsea},
+{n:'Cell talk',k:'Interactomics',t:'Match every signal to its receiver',ask:'Which cells are signaling to which?',as:'Ligand-receptor inference, CITE-seq, proximity labeling',
+ lead:'Cells talk with molecules. A ligand on one cell fits a receptor on another, like a key in a lock. If one cell type makes the key and another carries the lock, they may be in conversation.',
+ data:'A network: sender cell, ligand, receptor, receiver cell, score.',
+ task:'Tap a ligand on the left, then the receptor with the same shape on the right.',
+ note:'The tumor calls for blood vessels and shows PD-L1, a brake on T cells.',blind:'These links are predictions from expression. A key and a lock only matter if the two cells are close enough to touch or share a signal.',g:talk},
+{n:'Space',k:'Spatial transcriptomics',t:'Put the cells back where they were',ask:'Where is everything?',as:'Visium, Xenium, MERFISH, CODEX, imaging mass cytometry',
+ lead:'Most single-cell methods dissolve the tissue first and lose its map. Spatial methods measure molecules in place, so you can see neighborhoods, borders and barriers.',
+ data:'Expression per spot or cell, plus x and y coordinates on a tissue image.',
+ task:'Tumors A and B contain exactly the same number of each cell type. Restore their positions, then tap the tumor where T cells are kept out.',
+ note:'T cells are present but stuck behind a wall of fibroblasts.',blind:'One slide is a tiny window onto one site. The disease may be elsewhere in the body too.',g:space},
+{n:'Organ',k:'Organ-level profiling and liquid biopsy',t:'Read messages in the blood',ask:'Which organs are involved?',as:'Cell-free DNA methylation, CT, PET, MRI, radiomics',
+ lead:'Dying cells spill short pieces of DNA into the blood. Each tissue has its own methylation pattern, so a fragment carries a return address.',
+ data:'Tissue fractions from blood, and image features from scans.',
+ task:'Match each blood fragment to the tissue it came from. Filled dots are methylated. Later fragments may contain one reading error.',
+ note:'Unexpected liver DNA in the blood. A scan then finds a small liver metastasis.',blind:'An organ is still only part of a person. Age, other illnesses, treatment and time decide what the findings mean.',g:organ},
+{n:'Human',k:'Multi-omics integration and clinical data',t:'Ask the right layer',ask:'What does it mean for this person?',as:'Health records, wearables, trials, multi-omics models',
+ lead:'No layer wins on its own. Integration means knowing which layer can answer which question, and lining them all up along the patient\'s timeline.',
+ data:'One patient, many tables, linked by time.',
+ task:'At each moment in the patient\'s care, choose the layer that answers the question.',
+ note:'Five questions, five different layers, one patient.',blind:'One patient is a story. To change care for everyone, a finding has to travel inward through the rings of evidence.',g:human},
+{n:'Evidence',k:'The rings of the cylinder',t:'Bring a discovery to the center',ask:'How sure are we, and who benefits?',as:'Experiments, biomarker studies, trials, registries',
+ lead:'Look at the cylinder end-on. Every level has four rings. A discovery starts at the rim as basic research and spirals inward through translation and trials to everyday care.',
+ data:'Studies of different kinds, each answering a different question.',
+ task:'Here are four real steps in the EGFR story, shuffled. Tap the ring where each belongs.',
+ note:'EGFR went from cell biology to routine testing.',blind:'Real-world results raise new questions, and those go back to the rim as basic research. The spiral starts again.',g:rings}];
+
+/* ---------- state ---------- */
+let S={cur:0,s:{}};
+try{const o=JSON.parse(localStorage.getItem('omics-quest'));if(o&&o.s)S=o}catch(e){}
+let misses=0,token=0,won=false;
+const save=()=>{try{localStorage.setItem('omics-quest',JSON.stringify(S))}catch(e){}};
+const live=t=>t===token;
+const later=(f,ms)=>{const t=token;setTimeout(()=>live(t)&&f(),calm?0:ms)};
+const loop=f=>{const t=token,s=performance.now();const k=n=>{if(!live(t))return;if(f((n-s)/1000)!==false&&!calm)requestAnimationFrame(k)};requestAnimationFrame(k)};
+const shuf=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const say=m=>$('#say').innerHTML=face+'<span>'+m+'</span>';
+const miss=(m,el)=>{if(won)return;misses++;say(m);if(el){el.classList.remove('bad');void el.getBoundingClientRect();el.classList.add('bad')}};
+const win=m=>{if(won)return;won=true;const p=Math.max(1,3-misses);S.s[S.cur]=Math.max(S.s[S.cur]||0,p);save();say(m);$('#board').classList.add('won');
+ $('#after').hidden=false;const end=S.cur===L.length-1;$('#next').textContent=end?'See the patient\'s file':'Travel to '+L[S.cur+1].n;paint()};
+
+/* ---------- cylinder ---------- */
+const X=i=>62+i*104,R=i=>74+i*8.6,CY=186,A=.42,fr=[1,.735,.49,.245],col=['#dfe9ea','#abc4d3','#7db3b0','#3f8581'];
+const spiral=i=>{let d='';for(let j=0;j<=60;j++){const u=j/60,a=-Math.PI/2-u*Math.PI*3.5,r=R(i)*(.97-.85*u);d+=(j?'L':'M')+(X(i)+Math.cos(a)*r*A).toFixed(1)+' '+(CY+Math.sin(a)*r).toFixed(1)}return d};
+const ell=(i,f,x)=>`<ellipse cx="${X(i)}" cy="${CY}" rx="${(R(i)*f*A).toFixed(1)}" ry="${(R(i)*f).toFixed(1)}" ${x}/>`;
+{let h='';
+ fr.forEach((f,j)=>{const a=R(0)*f,b=R(10)*f;h+=`<path d="M${X(0)} ${CY-a}L${X(10)} ${CY-b}L${X(10)} ${CY+b}L${X(0)} ${CY+a}A${a*A} ${a} 0 0 1 ${X(0)} ${CY-a}Z" fill="${col[j]}" fill-opacity="${[.12,.16,.22,.35][j]}" stroke="${col[j]}" stroke-opacity=".6"/>`});
+ for(let i=0;i<11;i++){h+=`<g class="disc" data-i="${i}">`+fr.map((f,j)=>ell(i,f,`class="r${j}" fill="${col[j]}" fill-opacity="${i===10?1:0}" stroke="${col[j]}" stroke-opacity="${j?.35:.8}" stroke-width="${j?1:1.5}" ${i%2&&!j?'stroke-dasharray="6 5"':''}`)).join('')
+  +`<path class="sp" d="${spiral(i)}" pathLength="1" fill="none" stroke="${i===10?'#2d63b0':'#8ab6f5'}" stroke-width="3" stroke-linecap="round"/></g>`;
+  if(i<10)h+=`<path d="M${X(i)+8} ${CY+8}Q${X(i)+78} ${CY-10} ${X(i+1)} ${CY-R(i+1)*.97}" fill="none" stroke="#8ab6f5" stroke-opacity=".75" stroke-width="2" stroke-dasharray="7 7"/>`}
+ h+='<path id="ride" fill="none"/><g id="omi"><g class="body"><circle r="21" fill="#ff6f52"/><path d="M-8 19A21 21 0 0 0 19-8Q14 12-8 19Z" fill="#d94b31"/><circle cx="-9" cy="-12" r="4" fill="#ffb3a2"/><g class="lid"><ellipse cx="-6" cy="-3" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-3" rx="4.5" ry="6" fill="#fff"/><circle cx="-5" cy="-2" r="2.4" fill="#12292c"/><circle cx="9" cy="-2" r="2.4" fill="#12292c"/></g><path d="M-4 8q5 5 10 0" stroke="#12292c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>';
+ $('#cyl').innerHTML=h}
+let ride=0;
+const omiAt=(x,y)=>$('#omi').setAttribute('transform',`translate(${x} ${y}) scale(${innerWidth<600?2:1})`);
+/* Omi spirals into the disc, drawing its path; coming from the previous level it takes the dashed bridge first */
+const travel=(from,to)=>{const id=++ride,i=Math.min(to,10),p=$('#ride'),sp=$(`.disc[data-i="${i}"] .sp`);
+ const bridge=from===to-1&&to<11?`M${X(i-1)} ${CY+4}Q${X(i-1)+78} ${CY-10} ${X(i)} ${CY-R(i)*.97}`+spiral(i).slice(1).replace(/^[^L]*/,''):spiral(i);
+ p.setAttribute('d',bridge);const len=p.getTotalLength(),pre=bridge===spiral(i)?0:.22,T=calm?1:3200;let t0;
+ const step=n=>{if(id!==ride)return;t0??=n;let u=calm?1:Math.min(1,(n-t0)/T);const e=u<.5?2*u*u:1-2*(1-u)**2,q=p.getPointAtLength(len*e);omiAt(q.x,q.y);
+  sp.setAttribute('stroke-dasharray','1 1');sp.setAttribute('stroke-dashoffset',Math.max(0,1-Math.max(0,e-pre)/(1-pre)));if(u<1)requestAnimationFrame(step);else sp.removeAttribute('stroke-dasharray')};
+ document.querySelectorAll('.sp').forEach(s=>s.removeAttribute('stroke-dasharray'));requestAnimationFrame(step)};
+
+const pips=n=>`<span class="pips" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
+function paint(){
+ const keep=document.activeElement?.dataset?.nav,sl=$('#nav').scrollLeft;
+ $('#nav').innerHTML=L.map((l,i)=>`<button data-nav="${i}" aria-current="${i===S.cur}" aria-label="${l.n}, ${S.s[i]||0} of 3 points">${l.n}${pips(S.s[i]||0)}</button>`).join('');
+ $('#nav').scrollLeft=sl;if(keep)$(`[data-nav="${keep}"]`).focus({preventScroll:true});
+ document.querySelectorAll('.disc').forEach((d,i)=>{const on=S.s[i],me=Math.min(S.cur,10)===i;d.querySelectorAll('ellipse').forEach((e,j)=>{e.setAttribute('fill-opacity',i===10?1:on?[.25,.4,.55,.9][j]:0);if(!j){e.setAttribute('stroke',me?'#ff6f52':col[0]);e.setAttribute('stroke-width',me?4:1.5)}})});
+ const n=Object.keys(S.s).length,p=Object.values(S.s).reduce((a,b)=>a+b,0);
+ $('#score').textContent=n?`${n} of ${L.length} levels solved, ${p} of ${L.length*3} points${n===L.length?(p>=30?'. Multi-omics master.':'. Full file complete.'):''}`:'Solve a level to add its finding here.';
+ $('#notes').innerHTML=L.map((l,i)=>`<li class="${S.s[i]?'on':''}"><b>${l.n}</b>${S.s[i]?l.note:'Not solved yet'}</li>`).join('');
+ $('#start').textContent=n===L.length?'Start again from zero':n?'Continue at '+L[S.cur].n:'Start at DNA'}
+function open(i,scroll){const from=S.cur;S.cur=i;token++;misses=0;won=false;save();const l=L[i];
+ $('#kind').textContent=l.k;$('#ttl').textContent=l.t;$('#lead').textContent=l.lead;$('#assay').textContent=l.as+'.';$('#data').textContent=l.data;$('#task').textContent=l.task;$('#blind').textContent=l.blind;
+ $('#tl').href='../systems-biology-tech-lab/#level-'+(i+1);$('#tl').textContent=i<11?'See the technology behind this level':'Design a study in the tech lab';$('#after').hidden=true;$('#board').classList.remove('won');say('Three points if you get it first time. Each slip costs one.');
+ const g=$('#g').cloneNode(false);$('#g').replaceWith(g);l.g(g);paint();travel(from,i);
+ const b=$(`[data-nav="${i}"]`),nv=$('#nav');nv.scrollLeft=b.offsetLeft-nv.offsetLeft-nv.clientWidth/2+43;
+ if(scroll){(scroll==='hero'?$('#hero'):$('#stage')).scrollIntoView({behavior:calm?'auto':'smooth'});$('#ttl').focus({preventScroll:true})}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.nav)};
+$('#cyl').onclick=e=>{const d=e.target.closest('.disc');if(d)open(+d.dataset.i)};
+$('#start').onclick=()=>{if(Object.keys(S.s).length===L.length){S.s={};open(0,1)}else open(S.cur,1)};
+$('#again').onclick=()=>open(S.cur,1);
+$('#next').onclick=()=>{if(S.cur===L.length-1)$('#file').scrollIntoView({behavior:calm?'auto':'smooth'});else open(S.cur+1,innerWidth>860?'hero':1)};
+$('#tab').innerHTML=L.slice(0,11).map(l=>`<tr><td>${l.n}</td><td data-l="Data layer">${l.k}</td><td data-l="Asks">${l.ask}</td><td data-l="Assays">${l.as}</td></tr>`).join('');
+
+/* ---------- 1 DNA ---------- */
+function dna(g){const ref='TTTGGGCTGGCC',alt=[0,2,3,6,9];
+ const at=(r,c)=>c===7&&alt.includes(r)?'G':r===4&&c===2?'A':r===7&&c===10?'T':ref[c];
+ g.innerHTML='<div id="pile">'+[...ref].map((b,c)=>`<button data-c="${c}" aria-label="Column ${c+1}, reference ${b}, reads ${[...Array(10)].map((_,r)=>at(r,c)).join(' ')}"><b class="${b}">${b}</b>${[...Array(10)].map((_,r)=>`<i class="${at(r,c)}" style="animation-delay:${r*110+c*12}ms">${at(r,c)}</i>`).join('')}</button>`).join('')+'</div>';
+ g.onclick=e=>{const b=e.target.closest('button');if(!b||won)return;const c=+b.dataset.c;
+  if(c===7){b.classList.add('hit');win('Yes. Five of ten reads say G instead of T, so about half the copies carry it. The codon CTG becomes CGG, and leucine 858 of EGFR becomes arginine.')}
+  else miss(c===2||c===10?'Only one read disagrees there. A single odd letter is usually a sequencing error. Look for one that repeats.':'Every read matches the reference in that column. Look for letters that differ from the top row.',b)}}
+
+/* ---------- 2 RNA ---------- */
+function rna(g){const G=[['ACTB',200,400],['TBP',60,120],['EGFR',90,180],['DUSP6',40,240],['CAV1',150,160]],sel=new Set;let k=1;
+ g.innerHTML='<div class="key"><span style="--c:var(--blue)">Healthy lung</span><span style="--c:var(--hot)">Tumor</span></div>'+G.map(x=>`<button class="gene" aria-pressed="false" data-n="${x[0]}"><span>${x[0]}</span><span class="bars"><span class="bar"></span><span class="bar t"></span></span></button>`).join('')+'<label for="dep">Divide tumor counts by <output id="dv">1.0</output></label><input type="range" id="dep" min="1" max="3" step="0.1" value="1"><button class="go" id="ck">Check</button>';
+ const draw=()=>g.querySelectorAll('.gene').forEach((b,i)=>{const m=Math.max(G[i][1],G[i][2]),q=b.querySelectorAll('.bar');q[0].style.width=G[i][1]/m*100+'%';q[1].style.width=G[i][2]/k/m*100+'%'});draw();
+ g.querySelector('#dep').oninput=e=>{if(won)return;k=+e.target.value;g.querySelector('#dv').textContent=k.toFixed(1);draw()};
+ g.onclick=e=>{const b=e.target.closest('.gene');if(won)return;if(b){const n=b.dataset.n;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('pick',sel.has(n));b.setAttribute('aria-pressed',sel.has(n))}
+  else if(e.target.id==='ck'){if(Math.abs(k-2)>.11)miss('ACTB and TBP should be equally long in both samples. Keep sliding until their two bars match.',e.target);
+   else if(sel.size!==2)say('The scaling is right. Now select exactly two genes whose bars still differ.');
+   else if(sel.has('DUSP6')&&sel.has('CAV1'))win('Right. DUSP6 is three times higher and CAV1 is about half. EGFR only looked doubled because the tumor was read twice as deeply, and the same effect was hiding the fall in CAV1.');
+   else miss('Compare the two bars of each gene now that the depth is fair. Genes with equal bars did not change.',e.target)}}}
+
+/* ---------- 3 protein ---------- */
+function prot(g){const M={G:57.02,S:87.03,T:101.05,A:71.04,E:129.04,N:114.04,Y:163.06,L:113.08,R:156.1},P=[...'GSTAENAEYLR'];
+ const b=ph=>{let s=1;return P.slice(0,10).map((a,i)=>s+=M[a]+(ph&&i===8?79.97:0))},H=[38,62,48,70,55,80,58,74,66,50];
+ const row=(ph,t)=>`<div class="spec ${ph?'t':''}"><em>${t}</em>${b(ph).map((m,i)=>`<span class="pk" style="left:${m/1240*100}%;height:${H[i]*.85}%;animation-delay:${i*90}ms"><u>${i+1}</u></span>`).join('')}</div>`;
+ g.innerHTML=row(0,'Plain peptide')+'<div style="height:14px"></div>'+row(1,'Peptide from the tumor')+'<p style="margin:6px 0 0;font-size:15px">Heavier pieces sit further right.</p><div class="pep">'+P.map((a,i)=>`<button data-i="${i}" aria-label="Amino acid ${i+1}, ${a}">${a}<small>${i+1}</small></button>`).join('')+'</div>';
+ g.onclick=e=>{const x=e.target.closest('.pep button');if(!x)return;const i=+x.dataset.i;
+  if(i===8){x.classList.add('pick');win('Exactly. Peaks 1 to 8 line up, and from peak 9 on everything is 80 daltons heavier. The phosphate is on the tyrosine, Y, which is position 1197 of EGFR.')}
+  else miss(i<8?`Peak ${i+1} sits in the same place in both rows, so the piece ending there carries no extra weight yet.`:'By that point the extra weight is already there. Find the first peak that moved.',x)}}
+
+/* ---------- 4 metabolites ---------- */
+function metab(g){let u=3,s=.3;
+ g.innerHTML='<svg viewBox="0 0 360 190" aria-hidden="true"><g fill="none" stroke="var(--bg)" stroke-width="26" stroke-linecap="round"><path d="M20 95H170"/><path d="M170 95C220 95 215 38 270 38H335"/><path d="M170 95C220 95 215 152 270 152H335"/></g><g id="dots"></g><g font-size="15" font-weight="700"><text x="12" y="74">Glucose</text><text x="128" y="74">Pyruvate</text><text x="268" y="18">Lactate</text><text x="222" y="184">Citrate (TCA cycle)</text></g></svg>'
+ +'<label for="up">Glucose uptake: <output id="uo"></output></label><input type="range" id="up" min="1" max="10" value="3"><label for="sp">Pyruvate sent to lactate: <output id="so"></output></label><input type="range" id="sp" min="0" max="100" step="5" value="30">'
+ +[['Labeled lactate',64],['Labeled citrate',16]].map(m=>`<div class="meter"><span>${m[0]}</span><div class="tr"><i></i><b style="left:${m[1]}%"></b></div></div>`).join('')+'<button class="go" id="ck" style="margin-top:8px">Check</button>';
+ const bars=g.querySelectorAll('.tr i'),val=()=>[u*10*s,u*10*(1-s)];
+ const draw=()=>{g.querySelector('#uo').textContent=u+' of 10';g.querySelector('#so').textContent=Math.round(s*100)+'%';val().forEach((v,i)=>bars[i].style.width=v+'%')};draw();
+ g.querySelector('#up').oninput=e=>{u=+e.target.value;draw()};g.querySelector('#sp').oninput=e=>{s=e.target.value/100;draw()};
+ const D=[],G=g.querySelector('#dots');for(let i=0;i<40;i++){const c=document.createElementNS(N,'circle');c.setAttribute('r',5);G.append(c);D.push({c,p:i/40,o:i,w:Math.random(),j:Math.random()*12-6})}
+ let was=0;loop(t=>{const dt=Math.min(.05,t-was);was=t;D.forEach(d=>{d.p+=dt*(.12+u*.03);if(d.p>1){d.p-=1;d.w=Math.random()}const on=d.o%10<u,up=d.w<s;let x,y=95;
+   if(d.p<.45)x=20+d.p/.45*150;else{const q=(d.p-.45)/.55;x=170+q*165;const z=Math.min(1,q/.6),e=z*z*(3-2*z);y=95+(up?-57:57)*e}
+   d.c.setAttribute('cx',x);d.c.setAttribute('cy',y+d.j);d.c.setAttribute('fill',d.p<.45?'var(--gold)':up?'var(--hot)':'var(--blue)');d.c.setAttribute('opacity',on?1:0)})});
+ g.querySelector('#ck').onclick=e=>{const [a,b]=val();if(Math.abs(a-64)<=4&&Math.abs(b-16)<=4)win('That fits. Uptake is high and about 80% of the pyruvate leaves as lactate. Without the label you would see only how much lactate there is, not where it came from.');
+  else miss(a+b<76?'Together the two products need more carbon than you are letting in. Open the uptake valve.':a+b>84?'Too much glucose is coming in. Lower the uptake.':'The total is right. Now change the split between lactate and citrate.',e.target)}}
+
+/* ---------- 5 lineage ---------- */
+function lineage(g){const O=['EGFR','TP53','RBM10','PIK3CA'],n=[6,5,3,1];let k=0;
+ const order=[2,0,3,1];
+ g.innerHTML=`<div class="mut" style="padding:0 14px;font-size:15px"><span>Mutation</span>${[1,2,3,4,5,6].map(c=>`<span style="text-align:center">${c}</span>`).join('')}</div>`+order.map(o=>`<button class="mut" data-o="${o}" aria-label="${O[o]}, found in ${n[o]} of 6 cells"><span>${O[o]}</span>${[0,1,2,3,4,5].map(c=>`<i class="${c<n[o]?'on':''}"></i>`).join('')}</button>`).join('')+'<svg viewBox="0 0 360 200" id="tree" role="img" aria-label="Family tree of the six cells"></svg>';
+ const xs=[40,130,205,275],yc=c=>18+c*32,draw=()=>{let h='';const y0=yc(5);
+  const nodeY=j=>j===0?170:[0,140,90,40][j];
+  h+=`<circle cx="12" cy="185" r="8" fill="var(--soft)"/><path d="M12 185L${xs[0]} ${nodeY(0)}" stroke="var(--soft)" stroke-width="5"/>`;
+  for(let j=0;j<k;j++){const last=j===3;if(j)h+=`<path d="M${xs[j-1]} ${nodeY(j-1)}L${xs[j]} ${nodeY(j)}" stroke="var(--teal)" stroke-width="7" stroke-linecap="round"/>`;
+   const hi=n[j],lo=last?0:n[j+1];for(let c=lo;c<hi;c++){const show=j<k-1||last;if(show){h+=`<path d="M${xs[j]} ${nodeY(j)}L322 ${yc(c)}" stroke="var(--teal)" stroke-width="3"/><circle cx="332" cy="${yc(c)}" r="13" fill="var(--hot)"/><text x="332" y="${yc(c)+5}" text-anchor="middle" font-size="14" font-weight="700" style="fill:#2a0b04">${c+1}</text>`}}}
+  for(let j=0;j<k;j++)h+=`<circle cx="${xs[j]}" cy="${nodeY(j)}" r="8" fill="var(--teal)"/><text x="${xs[j]-6}" y="${nodeY(j)-14}" text-anchor="${j?'end':'start'}" font-size="14" font-weight="700">${O[j]}</text>`;
+  g.querySelector('#tree').innerHTML=h};draw();
+ g.onclick=e=>{const b=e.target.closest('.mut[data-o]');if(!b||won||b.classList.contains('pick'))return;const o=+b.dataset.o;
+  if(o===k){k++;b.classList.add('pick');draw();if(k===4)win('Tree complete. EGFR is on the trunk, so hitting it reaches every cell. A drug aimed at the PIK3CA mutation would reach only cell 1.');else say(['','Oldest first: every cell inherited EGFR. What came next?','Cell 6 split off before TP53 appeared. Keep going.','One left, found in a single cell.'][k])}
+  else miss(`${O[o]} is in ${n[o]} of 6 cells. Is there an unused mutation shared by more of them? That one must be older.`,b)}}
+
+/* ---------- 6 cell fate ---------- */
+function fate(g){const G=[['NKX2-1','lung lineage',0],['SFTPC','surfactant, type 2 cell',0],['AGER','flat gas-exchange, type 1 cell',1],['ASCL1','neuroendocrine cell',0],['CD3E','T cell',0]],o=G.map(x=>!!x[2]);let st=0;
+ const V=[70,180,290],nm=['Type 1','Type 2','Neuroendocrine'];
+ g.innerHTML='<svg viewBox="0 0 360 170" aria-hidden="true"><path d="M0 60C60 60 90 40 180 40S300 60 360 60V170H0Z" fill="var(--teal)" opacity=".22"/><path d="M0 95C20 95 40 132 70 132S115 90 125 90 155 132 180 132 225 90 235 90 260 132 290 132 340 95 360 95V170H0Z" fill="var(--teal)" opacity=".75"/>'+V.map((x,i)=>`<text x="${Math.min(x,288)}" y="160" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--bg)">${nm[i]}</text>`).join('')+'<g id="ball" transform="translate(180 26)"><circle r="14" fill="var(--hot)"/><circle cx="3" cy="3" r="6" fill="#b8351a"/></g></svg><div id="cg"></div><button class="go" id="roll">Release the cell</button>';
+ const draw=()=>g.querySelector('#cg').innerHTML=G.map((x,i)=>`<button class="chrom" data-i="${i}" aria-pressed="${o[i]}"><span>${x[0]}</span><span class="fib"><i></i><i></i><i></i><i></i></span><span>${o[i]?'open':'closed'}: ${x[1]}</span></button>`).join('');draw();
+ const ball=g.querySelector('#ball'),roll=(x,y,then)=>{const x0=180;loop(t=>{const u=calm?1:Math.min(1,t/1.3),e=u*u*(3-2*u),py=26+(y-26)*e-Math.sin(u*Math.PI)*8;ball.setAttribute('transform',`translate(${x0+(x-x0)*e} ${py}) rotate(${(x-x0)*e*3})`);if(u>=1){then();return false}})};
+ let busy=0;
+ g.onclick=e=>{if(busy||won)return;const b=e.target.closest('.chrom');if(b){const i=+b.dataset.i;o[i]=!o[i];b.setAttribute('aria-pressed',o[i]);b.lastChild.textContent=(o[i]?'open':'closed')+': '+G[i][1];return}
+  if(e.target.id!=='roll')return;const id=[o[2],o[1],o[3]],c=id.filter(Boolean).length,ok=o[0]&&!o[4]&&c===1,f=ok?id.indexOf(true):-1,goal=st?2:1;busy=1;
+  if(f<0)roll(180,40,()=>{busy=0;miss(!o[0]?'The cell stays on the ridge. It needs its lung lineage gene open first.':o[4]?'The T cell gene is open. A lung cell keeps that one packed away.':c?'Two identities are open at once, so the cell cannot settle. Close one.':'No identity gene is open, so the cell has nowhere to roll.',e.target)});
+  else roll(V[f],118,()=>{busy=0;if(f!==goal)miss(`It settled as a ${['type 1','type 2','neuroendocrine'][f]} cell. The goal is ${st?'neuroendocrine':'type 2'}.`,e.target);
+   else if(!st){st=1;say('That is the identity this tumor started from. Second goal: under treatment, some lung tumors escape by changing identity. Turn this one neuroendocrine.');later(()=>ball.setAttribute('transform','translate(180 26)'),1200)}
+   else win('You changed what the cell is without touching a letter of its DNA here. In real patients this shift, called small-cell transformation, usually also involves loss of RB1 and TP53.')})}}
+
+/* ---------- 7 programs ---------- */
+function gsea(g){const T=60,Q={'MAPK growth signals':[0,1,3,4,6,8,11,14,19,33],'Interferon response':[4,10,16,21,28,33,39,46,51,57],'Surfactant production':[22,38,44,47,50,52,54,56,58,59]};let cur=null;const seen=new Set;
+ g.innerHTML='<div class="sets">'+Object.keys(Q).map(k=>`<button data-k="${k}">${k}</button>`).join('')+'</div><svg viewBox="0 0 360 200" role="img" aria-label="Running enrichment score"><rect x="10" y="10" width="340" height="140" rx="8" fill="var(--bg)"/><path d="M10 80H350" stroke="var(--line)" stroke-width="2"/><path id="ln" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round"/><g id="tk"></g><text x="10" y="196" font-size="14">Most raised</text><text x="350" y="196" font-size="14" text-anchor="end">Most lowered</text></svg><button class="go" id="ck" style="margin-top:10px">This one is switched on</button>';
+ g.onclick=e=>{if(won)return;const b=e.target.closest('[data-k]');
+  if(b){cur=b.dataset.k;seen.add(cur);g.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('pick',x===b));const h=Q[cur];let s=0;const pt=[[10,80]];for(let i=0;i<T;i++){s+=h.includes(i)?1/h.length:-1/(T-h.length);pt.push([10+(i+1)/T*340,80-s*64])}
+   g.querySelector('#tk').innerHTML=[...Array(T)].map((_,i)=>`<rect x="${10+i/T*340+.8}" y="156" width="4.2" height="22" rx="1.5" fill="${h.includes(i)?'var(--hot)':'var(--line)'}"/>`).join('');
+   const me=cur;loop(t=>{if(cur!==me)return false;const n=calm?T:Math.min(T,Math.floor(t*40));g.querySelector('#ln').setAttribute('d','M'+pt.slice(0,n+1).join('L'));if(n>=T)return false})}
+  else if(e.target.id==='ck'){if(!cur)say('Tap a gene set first and watch its walk.');else if(cur[0]==='M')win('Yes. Its members crowd at the top, so the line climbs early and high. That fits the active EGFR you found: EGFR feeds the MAPK pathway.');
+   else miss(cur[0]==='S'?'That is a strong signal, but its genes gather at the lowered end. The program is switching off, not on.':'Its genes are scattered evenly, so the line just wanders near zero. That is what no enrichment looks like.',e.target)}}}
+
+/* ---------- 8 cell talk ---------- */
+function talk(g){const sh=['<circle cx="15" cy="15" r="11"/>','<path d="M15 3L27 26H3Z"/>','<rect x="4" y="4" width="22" height="22" rx="2"/>','<path d="M15 2L27 9V21L15 28 3 21V9Z"/>'];
+ const W=[['PD-L1','Tumor cell','PD-1','T cell','PD-L1 tells the T cell to stand down. Drugs that block this pair release the brake.'],['VEGFA','Tumor cell','VEGFR2','Vessel cell','VEGFA asks for new blood vessels.'],['CXCL9','Macrophage','CXCR3','T cell','CXCL9 invites T cells in.'],['CSF1','Tumor cell','CSF1R','Macrophage','CSF1 recruits and feeds macrophages.']];
+ const l=shuf([0,1,2,3]),r=shuf([0,1,2,3]);let a=null,done=0;const ico=(i,f)=>`<svg viewBox="0 0 30 30" aria-hidden="true" fill="${f?'var(--hot)':'none'}" stroke="${f?'none':'var(--teal)'}" stroke-width="4">${sh[i]}</svg>`;
+ g.innerHTML='<div id="wires"><svg aria-hidden="true"></svg>'+l.map((x,j)=>`<button class="L" data-l="${x}"><span>${W[x][0]}<small>${W[x][1]}</small></span>${ico(x,1)}</button><button class="R" data-r="${r[j]}">${ico(r[j],0)}<span>${W[r[j]][2]}<small>${W[r[j]][3]}</small></span></button>`).join('')+'</div>';
+ const box=g.firstChild,ok=[],draw=()=>{const o=box.getBoundingClientRect();box.firstChild.innerHTML=ok.map(i=>{const p=box.querySelector(`[data-l="${i}"]`).getBoundingClientRect(),q=box.querySelector(`[data-r="${i}"]`).getBoundingClientRect(),x=p.right-o.left,y=p.top+p.height/2-o.top,X2=q.left-o.left,Y=q.top+q.height/2-o.top,m=(x+X2)/2;return`<path class="wire" d="M${x} ${y}C${m} ${y} ${m} ${Y} ${X2} ${Y}"/>`}).join('')};
+ const ro=new ResizeObserver(draw);ro.observe(box);
+ g.onclick=e=>{const b=e.target.closest('button');if(!b||won||b.classList.contains('pick'))return;
+  if(b.dataset.l){a=b;box.querySelectorAll('.L').forEach(x=>{if(!x.classList.contains('pick'))x.style.borderColor=x===b?'var(--hot)':''});say(`${W[b.dataset.l][0]} is looking for its receptor.`)}
+  else if(!a)say('Pick a ligand on the left first.');
+  else if(b.dataset.r===a.dataset.l){const i=+b.dataset.r;ok.push(i);a.classList.add('pick');b.classList.add('pick');a=null;draw();done++;done===4?win(W[i][4]+' Four conversations mapped. The tumor sends three of the four signals.'):say(W[i][4])}
+  else miss('Those shapes do not fit, so no signal passes. Compare the outline of the receptor.',b)}}
+
+/* ---------- 9 space ---------- */
+function space(g){const c=['--hot','--gold','--blue','--soft'],num=[70,34,30,16];let back=false,t0=null;
+ g.innerHTML='<div class="key">'+['Tumor','Fibroblast','T cell','Other'].map((n,i)=>`<span style="--c:var(${c[i]})">${n}: ${num[i]}</span>`).join('')+'</div><div class="two">'+['A','B'].map(x=>`<button data-s="${x}">Tumor ${x}<canvas width="300" height="300" aria-label="Cells of tumor ${x}"></canvas></button>`).join('')+'</div><button class="go" id="rs" style="margin-top:12px">Restore positions</button>';
+ const flip=Math.random()<.5,P=[];for(let i=0;i<150;i++){const r=Math.sqrt((i+.5)/150)*138,a=i*2.39996;P.push([150+r*Math.cos(a),150+r*Math.sin(a)])}
+ const mk=ex=>{const inner=shuf([...Array(70).fill(0),...Array(30).fill(2)]),t=ex?[...Array(70).fill(0),...Array(34).fill(1),...shuf([...Array(30).fill(2),...Array(16).fill(3)])]:[...inner,...Array(34).fill(1),...Array(16).fill(3)];const m=shuf(P);return P.map((p,i)=>({x:p[0],y:p[1],a:m[i][0],b:m[i][1],t:t[i],w:Math.random()*6}))};
+ const T=[mk(!flip),mk(flip)],cv=[...g.querySelectorAll('canvas')].map(x=>x.getContext('2d'));
+ loop(t=>{if(back&&t0===null)t0=t;const u=back?(calm?1:Math.min(1,(t-t0)/1.8)):0,e=u*u*(3-2*u),pal=c.map(v=>{const d=g.querySelector('.key').children[c.indexOf(v)];return getComputedStyle(d,'::before').backgroundColor});
+  T.forEach((cells,k)=>{const q=cv[k];q.clearRect(0,0,300,300);cells.forEach(d=>{const j=(1-e)*3,x=d.a+(d.x-d.a)*e+Math.sin(t*2+d.w)*j,y=d.b+(d.y-d.b)*e+Math.cos(t*2+d.w)*j;q.fillStyle=pal[d.t];q.beginPath();q.arc(x,y,9,0,7);q.fill()})});if(calm)later(()=>{},0)});
+ const redraw=()=>{if(!calm)return;T.forEach((cells,k)=>{const q=cv[k];q.clearRect(0,0,300,300);cells.forEach(d=>{q.fillStyle=getComputedStyle(g.querySelector('.key').children[d.t],'::before').backgroundColor;q.beginPath();q.arc(d.x,d.y,9,0,7);q.fill()})})};
+ g.onclick=e=>{if(won)return;if(e.target.id==='rs'){back=true;e.target.hidden=true;redraw();say('Now you have a map. In which tumor are the T cells kept away from the tumor cells?');return}
+  const b=e.target.closest('[data-s]');if(!b)return;if(!back){say('With positions lost, the two look the same. Restore them first.');return}
+  const ex=(b.dataset.s==='A')!==flip;if(ex){b.classList.add('pick');win('Right. The T cells pile up outside a band of fibroblasts: an immune-excluded tumor. Counting cells alone would have called these two tumors identical.')}else miss('Here the T cells are mixed in with tumor cells, so this one is inflamed. The other is the one you want.',b)}}
+
+/* ---------- 10 organ ---------- */
+function organ(g){const R={'Blood cells':'101100',Lung:'011010',Liver:'110001',Colon:'000111'},F=[['Blood cells','101100'],['Lung','011010'],['Blood cells','100100'],['Liver','110001'],['Liver','110011']];let k=0;
+ const dots=s=>`<span class="cpg">${[...s].map(c=>`<i class="${+c?'m':''}"></i>`).join('')}</span>`,say2=['Most cell-free DNA comes from blood cells, so this is expected.','Lung DNA: the tumor itself is shedding.','One dot was off, but blood cells are still the closest match.','Liver. Healthy livers shed a little too, so look for more.'];
+ const draw=()=>g.innerHTML=`<p style="margin:0"><b>Fragment ${k+1} of 5</b></p><div class="frag">${dots(F[k][1])}</div><p style="margin:10px 0 6px">Reference patterns</p><div class="tis">${Object.keys(R).map(t=>`<button data-t="${t}" aria-label="${t}, pattern ${R[t]}">${t}${dots(R[t])}</button>`).join('')}</div>`;draw();
+ g.onclick=e=>{const b=e.target.closest('[data-t]');if(!b||won)return;if(b.dataset.t===F[k][0]){if(k===4){b.classList.add('pick');win('Two liver fragments out of five is far above normal. It is a warning, not a diagnosis, so the team orders a scan.')}else{say(say2[k]);k++;draw()}}
+  else miss('Compare dot by dot. The best match differs in one place at most.',b)}}
+
+/* ---------- 11 human ---------- */
+function human(g){const Q=[['Diagnosis','Which targeted drug could fit this tumor?','DNA',['Metabolite','Space','Organ'],'The EGFR L858R mutation points to an EGFR inhibitor.'],
+ ['Before treatment','Is the EGFR receptor actually switched on?','Protein',['DNA','RNA','Lineage'],'Only the phosphate on the protein shows that.'],
+ ['Week 8','The tumor is shrinking. Can we track it without another biopsy?','Organ',['Space','Cell fate','Lineage'],'Cell-free DNA from a blood sample, alongside scans.'],
+ ['Month 6','T cell numbers look normal. Why might immunotherapy still struggle?','Space',['DNA','Metabolite','RNA'],'The T cells are outside the wall. Numbers alone hide that.'],
+ ['Relapse','No new EGFR mutation, but the cells look different under the microscope. What changed?','Cell fate',['DNA','Metabolite','Organ'],'The cells switched identity, and that is written in their chromatin.']];let k=0;
+ const B=[[20,60],[80,62],[150,130],[215,136],[300,48]];
+ g.innerHTML='<svg viewBox="0 0 360 185" role="img" aria-label="Tumor size over time"><rect x="10" y="26" width="340" height="124" rx="8" fill="var(--bg)"/><text x="10" y="17" font-size="14" font-weight="700">Tumor size over time</text><g id="tl"></g></svg><div id="q"></div>';
+ const draw=()=>{g.querySelector('#tl').innerHTML=B.slice(1,k+1).map((p,i)=>`<path d="M${B[i]}C${(B[i][0]+p[0])/2} ${B[i][1]} ${(B[i][0]+p[0])/2} ${p[1]} ${p}" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linecap="round"/>`).join('')+B.slice(0,Math.min(5,k+1)).map((p,i)=>`<circle cx="${p[0]+(i?0:6)}" cy="${p[1]}" r="8" fill="${i<k?'var(--teal)':'var(--hot)'}"/>`).join('')+(k<5?`<text x="${Math.min(Math.max(B[k][0],12),290)}" y="174" font-size="14" font-weight="700" text-anchor="${k?'middle':'start'}">${Q[k][0]}</text>`:'');
+  g.querySelector('#q').innerHTML=k<5?`<p class="card">${Q[k][1]}</p><div class="ring4">${shuf([Q[k][2],...Q[k][3]]).map(x=>`<button data-a="${x}">${x}</button>`).join('')}</div>`:''};draw();
+ g.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||won)return;if(b.dataset.a===Q[k][2]){const m=Q[k][4];k++;draw();k===5?win(m+' A new biopsy guides the next treatment. That is multi-omics at work.'):say(m)}
+  else miss(`${b.dataset.a} answers a different question: ${L.find(l=>l.n===b.dataset.a).ask.toLowerCase()}`,b)}}
+
+/* ---------- 12 evidence ---------- */
+function rings(g){const nm=['Basic research','Translational research','Clinical trials','Real-world practice'],tx=['Lab work shows that EGFR is a tyrosine kinase that tells cells to grow.','In 2004, tumors that shrank on the EGFR drug gefitinib are found to carry EGFR mutations.','In FLAURA, patients are randomly assigned to osimertinib or an older EGFR drug. Median time without progression is 18.9 versus 10.2 months.','Labs test lung cancers for EGFR at diagnosis, and registries follow patients too old or ill to have joined a trial.'],hint=['Is anyone being treated in this step, or is it about how a molecule works?','This one links a lab finding to why certain patients respond.','Look for random assignment between treatments.','This is everyday care, outside a study protocol.'],q=shuf([0,1,2,3]),done=new Set;
+ const rr=[92,69,46,23];
+ g.innerHTML='<svg viewBox="0 0 360 200" role="img" aria-label="End view of the cylinder with four rings">'+rr.map((r,i)=>`<circle data-r="${i}" cx="100" cy="100" r="${r}" fill="${col[i]}" stroke="#54777b" style="cursor:pointer" opacity=".45"/>`).join('')+nm.map((n,i)=>`<path d="M${100+rr[i]-10} ${100}L210 ${40+i*40}" stroke="var(--soft)" stroke-width="1.5"/><text x="214" y="${45+i*40}" font-size="13.5">${n.split(' ')[0]}</text>`).join('')+'<path id="sw" fill="none" stroke="#2d63b0" stroke-width="5" stroke-linecap="round" style="pointer-events:none"/></svg><div id="q"></div><div class="ring4">'+nm.map((n,i)=>`<button data-r="${i}">${n}</button>`).join('')+'</div>';
+ const card=()=>g.querySelector('#q').innerHTML=q.length?`<p class="card">${tx[q[0]]}</p>`:'';card();
+ g.onclick=e=>{const b=e.target.closest('[data-r]');if(!b||won||!q.length)return;const r=+b.dataset.r;if(done.has(r))return;
+  if(r===q[0]){done.add(r);g.querySelector(`circle[data-r="${r}"]`).setAttribute('opacity',1);g.querySelector(`button[data-r="${r}"]`).classList.add('pick');q.shift();card();
+   if(!q.length){win('The spiral is complete. A receptor studied in dishes became a test and a drug used in clinics every day.');loop(t=>{const n=calm?80:Math.min(80,t*40|0);let d='';for(let j=0;j<=n;j++){const u=j/80,a=-Math.PI/2-u*Math.PI*5,p=88-78*u;d+=(j?'L':'M')+(100+Math.cos(a)*p)+' '+(100+Math.sin(a)*p)}g.querySelector('#sw').setAttribute('d',d);if(n>=80)return false})}
+   else say(['The rim: how the molecule works.','Second ring: from molecule to patient.','Third ring: a fair comparison in people.','The core: everyday care.'][r])}
+  else miss(hint[q[0]],b)}}
+
+/* ---------- boot ---------- */
+const boot=d=>{if(d&&d.s)S=d;S.cur=Math.min(Math.max(S.cur|0,0),L.length-1);open(S.cur)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
+{% endraw %}

@@ -27,6 +27,7 @@ Most content lives in plain-text data files in `_data/`. To change one: open it 
 | Research, ODYSSEY, Join/Contact pages | `research.html`, `odyssey.html`, `join_contact.html` |
 | Learn tab: game menu | `learn.html` |
 | Learn games: intro text and page layout | `learn/cancer.html`, `learn/immune-patrol.html`, `learn/t-cell-fitness.html`, `learn/sorter.html`, `learn/lab-detective.html` |
+| Systems Biology Odyssey and Systems Biology Tech Lab | `learn/systems-biology-odyssey.html`, `learn/systems-biology-tech-lab.html` (each holds its own text, styles and code; the menu comes from `_data/nav.yml`) |
 | Learn games: questions, explanations and animation | `assets/js/game-cancer.js`, `game-immune.js`, `game-fitness.js`, `game-sorter.js` (Lab Detective's are inside `learn/lab-detective.html`) |
 | Colors, fonts, layout | `assets/css/style.css` (site), `assets/css/learn.css` (games) |
 
@@ -67,7 +68,7 @@ _includes/         small icons
 assets/css/        styles (site + games)
 assets/js/         game code
 images/            all pictures
-learn/             the five game pages
+learn/             the seven game pages
 *.html             one file per page in the menu
 ```
 

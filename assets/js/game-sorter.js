@@ -1,4 +1,4 @@
-/* Game 3 — Cell Sorter. Single-cell RNA-seq in a nutshell: measure genes in each cell, let the computer group similar cells, then name the groups with marker genes. */
+/* Game 6 — Cell Sorter. Single-cell RNA-seq in a nutshell: measure genes in each cell, let the computer group similar cells, then name the groups with marker genes. */
 (function () {
   var K = window.LearnKit;
   var canvas = document.getElementById('cvs'), overlay = document.getElementById('overlay');

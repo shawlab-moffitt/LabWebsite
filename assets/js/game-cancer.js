@@ -1,4 +1,4 @@
-/* Game 1 — What is cancer? A tissue of cells that follow the rules, until mutations break them. */
+/* Game 3 — What is cancer? A tissue of cells that follow the rules, until mutations break them. */
 (function () {
   var K = window.LearnKit;
   var canvas = document.getElementById('cvs');
