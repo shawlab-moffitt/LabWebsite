@@ -31,7 +31,7 @@ Most content lives in plain-text data files in `_data/`. To change one: open it 
 | CAR Target Discovery | `learn/car-target-discovery.html` (holds its own text, styles and code for all eight levels) |
 | Old game addresses, which forward to the matching level | `learn/cancer.html`, `learn/immune-patrol.html`, `learn/t-cell-fitness.html`, `learn/sorter.html`, `learn/lab-detective.html` |
 | Systems Biology Odyssey and Systems Biology Tech Lab | `learn/systems-biology-odyssey.html`, `learn/systems-biology-tech-lab.html` (each holds its own text, styles and code; the menu comes from `_data/nav.yml`) |
-| Large play button on the videos | `assets/js/video-play.js` |
+| Large play button on the videos, and YouTube links for phones | `assets/js/video-play.js` |
 | Colors, fonts, layout | `assets/css/style.css` (site), `assets/css/learn.css` (games) |
 
 ### Common tasks
