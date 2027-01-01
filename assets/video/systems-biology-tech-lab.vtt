@@ -1,0 +1,207 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.960
+How do scientists turn a drop of blood,
+or a sliver of tissue, into data?
+
+2
+00:00:06.300 --> 00:00:08.823
+Welcome to the Systems Biology Tech Lab,
+
+3
+00:00:08.823 --> 00:00:13.870
+where forty-four technologies and methods
+cover every level of the human system.
+
+4
+00:00:14.210 --> 00:00:15.593
+Let's walk along the bench.
+
+5
+00:00:17.383 --> 00:00:21.783
+DNA. Sequencing with short reads
+cuts DNA into small pieces,
+
+6
+00:00:21.943 --> 00:00:23.824
+copies each piece into a cluster,
+
+7
+00:00:23.984 --> 00:00:27.112
+and reads it as flashes of
+color, one letter at a time.
+
+8
+00:00:28.901 --> 00:00:32.792
+RNA. Single-cell sequencing traps
+each cell in a droplet,
+
+9
+00:00:32.952 --> 00:00:35.554
+tags all of its RNA with the same barcode,
+
+10
+00:00:35.714 --> 00:00:37.858
+and counts every gene, in every cell.
+
+11
+00:00:39.648 --> 00:00:43.535
+Proteins. Mass spectrometry chops
+proteins into peptides,
+
+12
+00:00:43.695 --> 00:00:45.436
+sends them flying, to weigh them,
+
+13
+00:00:45.596 --> 00:00:47.980
+and uses the pattern to name each protein.
+
+14
+00:00:49.770 --> 00:00:53.403
+Metabolites. A packed column
+separates the small molecules,
+
+15
+00:00:53.563 --> 00:00:55.691
+a mass spectrometer weighs what comes out,
+
+16
+00:00:55.851 --> 00:00:59.617
+and each molecule becomes a dot,
+on a map of time and mass.
+
+17
+00:01:01.407 --> 00:01:05.540
+Lineage. A CRISPR recorder leaves
+small scars in a cell's DNA.
+
+18
+00:01:05.880 --> 00:01:08.361
+Its daughters inherit them,
+and add their own.
+
+19
+00:01:08.701 --> 00:01:11.144
+So shared scars rebuild the family tree.
+
+20
+00:01:12.934 --> 00:01:17.349
+Cell differentiation. Some DNA is
+packed away, and some is open.
+
+21
+00:01:17.689 --> 00:01:20.426
+A special enzyme tags only the open parts,
+
+22
+00:01:20.586 --> 00:01:23.520
+and the tags pile up, where
+genes are ready to use.
+
+23
+00:01:25.310 --> 00:01:29.722
+Functional programs. CRISPR screens switch
+off a different gene in each cell.
+
+24
+00:01:30.062 --> 00:01:31.672
+The cells all grow together,
+
+25
+00:01:31.832 --> 00:01:34.524
+and the guides that vanish point
+to the genes they need.
+
+26
+00:01:36.314 --> 00:01:40.398
+Cell-to-cell interaction. Put T cells
+and tumor cells in one dish,
+
+27
+00:01:40.558 --> 00:01:42.212
+film what happens when they meet,
+
+28
+00:01:42.372 --> 00:01:43.865
+and time every contact.
+
+29
+00:01:45.655 --> 00:01:51.020
+Tissue structure. In spatial imaging, probes
+settle on RNA, right where it sits.
+
+30
+00:01:51.360 --> 00:01:53.363
+Each molecule blinks its own pattern,
+
+31
+00:01:53.523 --> 00:01:55.894
+so every dot gets a name, and a place.
+
+32
+00:01:57.684 --> 00:02:01.379
+Organs. A CT scanner spins
+X-rays around the body,
+
+33
+00:02:01.539 --> 00:02:03.467
+records a shadow from every angle,
+
+34
+00:02:03.627 --> 00:02:05.260
+and solves for the slice within.
+
+35
+00:02:07.050 --> 00:02:10.915
+The whole person. A wearable sensor
+shines light into the skin,
+
+36
+00:02:11.075 --> 00:02:12.914
+reads each heartbeat as a wave,
+
+37
+00:02:13.074 --> 00:02:14.870
+and builds a record of the whole day.
+
+38
+00:02:15.210 --> 00:02:19.722
+Then, to learn if a treatment truly
+works, we need more than a machine.
+
+39
+00:02:19.722 --> 00:02:22.963
+We need a statistical design:
+the randomized trial,
+
+40
+00:02:22.963 --> 00:02:25.442
+where chance makes the comparison fair.
+
+41
+00:02:27.232 --> 00:02:29.110
+No single machine sees everything.
+
+42
+00:02:29.450 --> 00:02:30.888
+So start with the question,
+
+43
+00:02:31.048 --> 00:02:32.229
+then look at the sample,
+
+44
+00:02:32.389 --> 00:02:33.957
+and only then, choose the tool.
+
+45
+00:02:35.747 --> 00:02:37.809
+Step inside, and try them yourself.
+
+46
+00:02:38.149 --> 00:02:42.664
+The Systems Biology Tech Lab, from the
+Shaw Lab at Moffitt Cancer Center.
+
