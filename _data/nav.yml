@@ -1,15 +1,15 @@
-- title: Learn
-  url: /learn/
-- title: News
-  url: /news/
-- title: People
-  url: /people/
 - title: Research
   url: /research/
+- title: People
+  url: /people/
 - title: Publications
   url: /publications/
 - title: Software
   url: /software/
+- title: News
+  url: /news/
+- title: Learn
+  url: /learn/
 - title: ODYSSEY
   url: /odyssey/
 - title: Join/Contact

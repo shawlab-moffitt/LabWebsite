@@ -1,5 +1,5 @@
 /* Shared styles for the Learn games */
-.learn-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+.learn-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
 .lh-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; color: var(--text); background: #fff; transition: box-shadow .2s, transform .2s; }
 .lh-card:hover { box-shadow: 0 6px 20px rgba(58, 65, 184, .12); transform: translateY(-2px); color: var(--text); }
 .lh-card svg { width: 100%; height: 120px; margin-bottom: .75rem; }

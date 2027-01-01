@@ -1,0 +1,318 @@
+---
+title: Introduction to Cancer Systems Immunology
+description: Ten short levels on how cancer starts, how T cells fight it, how to build better T cells, and how data reveal who is winning
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Cancer Systems Immunology | {% endraw %}{{ site.title }}{% raw %}</title>
+<meta name="description" content="Ten short levels on how cancer starts, how T cells fight it, how to build better T cells, and how data reveal who is winning">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--deep:#541c2d;--on:#fff5f5;--bg:#fff;--ink:#2e141c;--pale:#fae9ea;--main:#1f6fa8;--hot:#ff6f52;--line:#e3c3c8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:Lexend,"Trebuchet MS",sans-serif}h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance}h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--main)}.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button{font-size:16px;font-weight:500;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}button:hover{border-color:var(--main)}button:disabled{cursor:default}.ctl button:disabled{opacity:.5}
+button:focus-visible,a:focus-visible,canvas:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);border-color:var(--hot);color:#2a0b04;font-weight:700;padding:10px 20px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+{% endraw %}
+<style>
+.sh{background:#fff;color:#4a4a4a;box-shadow:0 2px 0 0 #f5f5f5;position:relative;z-index:10;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}.sh nav{max-width:1152px;margin:0 auto;padding:0 24px;display:flex;align-items:center;min-height:64px;flex-wrap:wrap}
+.sh a{color:#4a4a4a;text-decoration:none;padding:.5rem .75rem}.sh .menu a:hover,.sh .menu .active{color:#3273dc;background:#fafafa}.sh .brand{font:400 2rem Quicksand,system-ui,sans-serif;text-transform:uppercase;color:#3a41b8;letter-spacing:.02em;margin-right:1.5rem;padding:0;white-space:nowrap}
+.sh .menu{display:flex;align-items:center;flex:1;flex-wrap:wrap}.sh .burger{display:none;margin-left:auto;background:none;border:0;border-radius:0;width:44px;height:44px;padding:0}.sh .burger span{display:block;height:1px;width:18px;background:#4a4a4a;margin:4px auto}
+.sf{background:#fff;color:#7a7a7a;border-top:1px solid #ededed;padding:24px;text-align:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.sf a{color:#3273dc;text-decoration:none}.sf .gn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1152px;margin:0 auto 20px;font-size:16px;font-weight:600}
+@media(max-width:1023px){.sh .burger{display:block}.sh .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:.5rem 0 1rem}.sh .menu.open{display:flex}}
+</style>
+<div class="sh"><nav aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}">Shaw Lab</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var o=document.getElementById('site-menu').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <div class="menu" id="site-menu">{% for item in site.data.nav %}<a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} class="active"{% endif %}>{{ item.title }}</a>{% endfor %}</div>
+</nav></div>
+{% raw %}
+<style>
+#hero{background:var(--deep);color:var(--on);padding-bottom:0}
+#hero h1{max-width:24ch}#hero .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}#hero .top>div{flex:1 1 420px}
+#hero p{margin:12px 0 0;font-size:18px;color:#f6d9dc}
+#map{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}#map .stop{cursor:pointer}#map .stop:hover .ring{stroke:#fff}
+#nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:2px 0 0}
+#nav button{background:none;border:0;border-radius:10px 10px 0 0;color:#f6d9dc;padding:8px 2px 10px;font-size:14.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px}
+#nav button:hover{background:#ffffff1f}#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.5}.pips i.on{background:var(--hot);border-color:var(--hot);opacity:1}
+#tee{pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.3,1)}#tee .b{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+#tee .lid{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(max-width:900px){#nav{display:flex;overflow-x:auto;scrollbar-width:thin}#nav button{flex:0 0 96px}}
+</style>
+<header id="hero" class="band"><div class="in">
+ <div class="top"><div><h1>Introduction to Cancer Systems Immunology</h1><p>Follow Tee, a T cell, through ten levels: how cancer starts, how the immune system fights it, and how data show us who is winning.</p></div><button class="go" id="start">Start at level 1</button></div>
+ <svg id="map" viewBox="0 0 1240 236" role="img" aria-label="Ten stops along a blood vessel, from a growing tumor on the left to patient data on the right"></svg>
+ <nav id="nav" aria-label="Levels"></nav>
+</div></header>
+
+<style>
+#stage{padding-top:clamp(20px,3vw,36px)}#stage .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+#kind{color:var(--main);font-weight:700;margin:0 0 4px}#lead{font-size:18px}
+dl{margin:18px 0 0;display:grid;gap:12px}dt{font-family:Lexend,sans-serif;font-weight:700;font-size:15px;color:var(--main)}dd{margin:0}#stage dd a,#after a,#file a{font-weight:700}
+#board{background:var(--pale);border-radius:22px;padding:clamp(14px,2vw,24px)}#board.won{box-shadow:inset 0 0 0 3px var(--main)}
+#task{font-family:Lexend,sans-serif;font-weight:500;font-size:18px;line-height:1.4;margin:0 0 12px}
+#say{min-height:52px;margin:14px 0 0;display:flex;gap:10px;align-items:flex-start;max-width:none}#say svg{flex:none;width:44px;height:44px}#say span{padding-top:8px}
+#after{margin-top:12px;border-top:2px solid var(--line);padding-top:14px}#after p{max-width:none}.row{display:flex;flex-wrap:wrap;gap:10px}
+.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#g canvas{display:block;width:100%;height:auto;border-radius:14px;background:#fffdfc;touch-action:manipulation}
+.hud{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:8px;font-size:15px;font-weight:700}.hud span{background:#fff;border-radius:99px;padding:3px 12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:10px 0}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.note{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0 0;max-width:none}
+.q{font-family:Lexend,sans-serif;font-weight:500;font-size:17px;line-height:1.4;margin:14px 0 10px;max-width:none}.opts{display:grid;gap:8px}.opts button{text-align:left;font:16px/1.4 "Atkinson Hyperlegible",Verdana,sans-serif;padding:10px 14px}
+.opts .yes{background:#e3f4ea!important;border-color:#2c8a57!important;font-weight:700}.opts .no{opacity:.45;text-decoration:line-through}
+.gene{padding:6px 12px}.gene[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+#g .ch{display:block;width:100%;height:auto;background:#fff;border-radius:14px}#g .ch text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink)}
+.land{animation:land .8s both}@keyframes land{from{transform:translateY(-120px);opacity:0}}
+@media(max-width:860px){#stage .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="stage" class="band"><div class="in">
+ <section aria-labelledby="ttl"><p id="kind"></p><h2 id="ttl" tabindex="-1"></h2><p id="lead"></p><dl><div><dt>The key idea</dt><dd id="idea"></dd></div><div><dt id="lt"></dt><dd id="lab"></dd></div></dl></section>
+ <section id="board" aria-label="Activity"><p id="task"></p><div id="g"></div><p id="say" aria-live="polite"></p>
+  <div id="after" hidden><h3>What this leaves open</h3><p id="open"></p><div class="row"><button class="go" id="next"></button><button id="again">Play this level again</button></div></div></section>
+</div></main>
+
+<style>
+#file{background:var(--deep);color:var(--on)}#file p{color:#f6d9dc}#file a{color:#9fd3f5}#score{font:500 18px Lexend,sans-serif}
+#notes{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2px 28px}#notes li{border-top:1px solid #ffffff3d;padding:10px 0;color:#dfb3ba}#notes li.on{color:#fff}#notes b{font-family:Lexend,sans-serif;display:block}#notes .on b{color:#9fd3f5}
+</style>
+<section id="file" class="band"><div class="in"><h2>Your field notes</h2><p id="score"></p><ol id="notes"></ol>
+<p style="margin-top:22px;font-size:15px">These are simplified models for teaching, and the numbers are illustrative. Reprogramming macrophages by blocking ER stress, and editing BCL11B to improve T cells, are research ideas and not established treatments.</p></div></section>
+
+{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">&larr; Systems Biology Tech Lab</a><a href="{{ '/learn/' | relative_url }}">All games</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}";</script>
+{% raw %}<script>
+{
+const R_=RESEARCH_URL,S_=SOFTWARE_URL,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<640;
+const pm=(id,t)=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/">${t}</a>`;
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ga=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random()),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=u=>{u=cl(u);return u*u*(3-2*u)};
+const PC='#9b7fd9',PE='#6b4fb3',PN='#45307f',TB='#4aa3df',TE='#1f6fa8',GY='#b8bcc8',GE='#8a8f9c',PK='#f3b8c6',PKE='#d98aa0',PKN='#b25a76',OR='#e59866',ORE='#ba4a00',GR='#58d68d',GRE='#1e8449',YL='#f1c40f',RED='#c0392b';
+const teeArt=[0,1,2,3,4,5,6,7].map(i=>`<g transform="rotate(${i*45+22})"><path d="M0-20V-27M0-27L-5-33M0-27L5-33" stroke="#1f6fa8" stroke-width="3.5" stroke-linecap="round"/></g>`).join('')+'<circle r="21" fill="#4aa3df"/><path d="M-8 19A21 21 0 0 0 19-8Q14 12-8 19Z" fill="#2c80ba"/><circle cx="-9" cy="-12" r="4" fill="#b9e0f8"/><g class="lid"><ellipse cx="-6" cy="-3" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-3" rx="4.5" ry="6" fill="#fff"/><circle cx="-5" cy="-2" r="2.4" fill="#12292c"/><circle cx="9" cy="-2" r="2.4" fill="#12292c"/></g><path d="M-4 8q5 5 10 0" stroke="#12292c" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+const face=`<svg viewBox="-36 -36 72 72" aria-hidden="true">${teeArt}</svg>`;
+
+const L=[
+{n:'Cancer',k:'How cancer starts',t:'Break the rules, one mutation at a time',
+ lead:'Your body is made of trillions of cells. They divide to replace worn-out cells, then stop. Cancer starts when that control breaks down.',
+ idea:'One mutation is usually not enough. Most cancers need several, such as a stuck accelerator plus broken brakes.',
+ lt:'In our lab',lab:'A tumor is a mix of related but different cells. We study this variety in patient data, because it affects which treatments work.',
+ task:'Watch the healthy tissue, then add mutations. The blue ring marks the cell we follow.',
+ note:'Cancer cells have broken the rules for dividing and dying.',open:'A growing tumor does not go unnoticed. The immune system patrols the body, but its T cells first have to find the tumor.',g:cancer},
+{n:'Homing',k:'How T cells find a tumor',t:'Lay a scent trail for your T cells',
+ lead:'T cells can kill cancer cells, but first they have to find them. They crawl through tissue and follow chemical signals called chemokines.',
+ idea:'Without a signal, T cells wander. Tumors that give off few of these signals are called "cold", because T cells never get in.',
+ lt:'Why it matters',lab:'Immunotherapy often works better when T cells are already inside the tumor.',
+ task:'Tap or drag on the tissue to place a chemokine signal. Lead your T cells in and remove 15 cancer cells in 45 seconds.',
+ note:'T cells follow chemokines into the tumor.',open:'Your T cells got in and did their job. But tumors evolve, and some learn to switch T cells off.',g:g=>immune(g,2)},
+{n:'Checkpoint',k:'How tumors hit the brakes',t:'Release the PD-1 brake',
+ lead:'Many cancer cells carry PD-L1, shown as yellow dots. When it touches PD-1, a receptor on T cells, the T cell switches off and turns gray.',
+ idea:'This checkpoint is a brake that normally protects healthy tissue. Tumors hijack it. Anti-PD-1 drugs cover the receptor so that T cells keep working.',
+ lt:'In our lab',lab:`Checkpoint drugs help many patients, but not everyone. One reason is the tumor's surroundings. We study these interactions in patient data. See our <a href="${R_}">research</a>.`,
+ task:'Guide your T cells again. You have three doses of anti-PD-1, and each one lasts nine seconds. Remove 15 cancer cells.',
+ note:'PD-L1 switches T cells off. Anti-PD-1 releases the brake.',open:'Even with the brake released, some tumors resist. Other cells in the neighborhood may be helping them.',g:g=>immune(g,3)},
+{n:'Macrophage',k:'The tumor neighborhood',t:'Turn the tumor\'s helpers against it',
+ lead:'Large tumor-associated macrophages can help the tumor. Here they slow down and switch off nearby T cells, and they feed the tumor\'s growth. Anti-PD-1 cannot fix that.',
+ idea:'A hypothesis we are exploring: stress in the endoplasmic reticulum (ER stress) helps lock macrophages in this tumor-helping state. Blocking it might reprogram them.',
+ lt:'In our lab',lab:`Collaborators have shown that reprogramming tumor macrophages can activate anti-tumor immunity (${pm(38636522,'Immunity, 2024')}), and that removing the ER stress sensor PERK boosts anti-tumor T cell responses (${pm(36150390,'Cancer Cell, 2022')}).`,
+ task:'Use the ER stress inhibitor to switch the macrophages, and keep guiding your T cells. Remove 30 cancer cells in 45 seconds.',
+ note:'Macrophages can help or fight a tumor.',open:'T cells can be guided, unblocked and supported. But in a long fight, they wear out.',g:g=>immune(g,4)},
+{n:'Exhaustion',k:'T cell fitness',t:'Watch T cells run out of steam',
+ lead:'T cells that fight a tumor for a long time get worn out. This is called exhaustion, and it is a major reason the immune system, and therapies like CAR-T, can lose the fight.',
+ idea:'A small reserve of stem-like T cells renews itself and keeps producing fresh fighters, called effector T cells. When the reserve runs dry, the tumor comes back.',
+ lt:'Why it matters',lab:'Patients whose T cells keep more stemness often respond better to immunotherapy.',
+ task:'Run the experiment. Watch the reserve at the bottom and the tumor curve below it.',
+ note:'When the stem-like reserve runs out, so does the attack.',open:'If losing the reserve is the problem, could we build a T cell that keeps it?',g:g=>fitness(g,0)},
+{n:'Editing',k:'Engineering better T cells',t:'Delete a gene and test a fitter T cell',
+ lead:'CRISPR acts like molecular scissors guided to one exact spot in the DNA. Here you remove a gene called BCL11B from the T cells, then run a fair side-by-side test.',
+ idea:'In this model, T cells without BCL11B keep their stemness, so the reserve keeps producing fighters. Their effectors also work longer before they become exhausted.',
+ lt:'In our lab',lab:`Our lab and Dr. Dorina Avram's lab study BCL11B, which controls how T cells develop. See the related study in ${pm(37115913,'Science Immunology')}.`,
+ task:'Delete BCL11B, then compare edited and unedited T cells against the same tumor.',
+ note:'Gene editing can tune T cell fitness.',open:'These were cartoons. In a real tumor, how do we know which cells are there, and which are exhausted?',g:g=>fitness(g,1)},
+{n:'Cell map',k:'Single-cell data',t:'Turn a tumor sample into a map',
+ lead:'A biopsy holds tumor cells and many immune cells. Under a microscope many look alike. To tell them apart, we read which genes each cell is using.',
+ idea:'The result is a table of thousands of cells by about 20,000 genes. A computer places cells with similar genes close together. Marker genes then tell us what each group is.',
+ lt:'In our lab',lab:'We use this kind of analysis on patient samples to find which immune cells are present, which are switched off, and which genes might be new treatment targets.',
+ task:'Sequence the sample, cluster it, then name every group.',
+ note:'Marker genes name the cells in a tumor.',open:'Now you can see every cell type. The next step is to find something on the cancer cells that a T cell can safely attack.',g:sorter},
+{n:'Target',k:'CAR-T target discovery',t:'Pick a target that spares healthy organs',
+ lead:'CAR-T cells are a patient\'s own T cells, engineered to recognize one molecule on the surface of cancer cells and to kill any cell that carries it.',
+ idea:'A good target is high in the tumor and absent from healthy organs. Otherwise the CAR-T cells attack normal tissue too.',
+ lt:'In our lab',lab:`Tumors often splice genes differently, making pieces of protein that healthy cells skip. Searching exon by exon is how we found new candidate targets for pediatric solid and brain tumors (${pm(38702309,'read the study')}).`,
+ task:'Judge four candidates. The CAR-T cells will land wherever they find enough of the target.',
+ note:'A CAR-T target must be abundant in the tumor and absent elsewhere.',open:'A target can look perfect in the lab. Whether it matters for patients shows up only in their outcomes.',g:target},
+{n:'Survival',k:'From pathways to patients',t:'Read a survival curve',
+ lead:'Patients can be split into two groups by how active a biological pathway is in their tumor. A survival curve then shows what share of each group is still alive over time.',
+ idea:'If one curve stays higher, that group tends to live longer. This shows a link, not a cause.',
+ lt:'In our lab',lab:`Our <a href="${S_}#path-surveyor">PATH-SURVEYOR</a> app runs this kind of test across thousands of pathways to find the ones linked to patient outcome.`,
+ task:'Three pathways, three plots. Decide what each one suggests.',
+ note:'Survival curves link pathways to outcomes.',open:'Thousands of patients means data from many hospitals. Can you trust that they are comparable?',g:survival},
+{n:'Batch',k:'Trustworthy data',t:'Is it biology, or just the lab?',
+ lead:'Big studies combine samples measured in different labs, on different days or with different kits. Each group is a batch, and batches leave technical fingerprints in the data.',
+ idea:'A PCA plot squeezes thousands of genes into two axes, so similar samples sit close together. If samples group by lab and not by biology, correct that first.',
+ lt:'In our lab',lab:`Our <a href="${S_}#batchflex">BatchFLEX</a> app helps researchers find and correct batch effects.`,
+ task:'Find out what separates these samples, then fix it.',
+ note:'Check for batch effects before you trust a result.',open:`Systems immunology is this whole loop: see the cells, model the fight, test it in patient data, and ask a better question. See our <a href="${R_}">research</a> and <a href="${S_}">tools</a>.`,g:batch}];
+
+/* ---------- frame: state, scoring, hero ---------- */
+let S={cur:0,s:{}};try{const o=JSON.parse(localStorage.getItem('cancer-systems-immunology'));if(o&&o.s)S=o}catch(e){}
+let misses=0,token=0,won=false;const N=L.length;
+const save=()=>{try{localStorage.setItem('cancer-systems-immunology',JSON.stringify(S))}catch(e){}};
+const loop=f=>{const t=token;let p=performance.now();const k=n=>{if(t!==token)return;const dt=Math.min(.05,Math.max(0,(n-p)/1000));p=n;if(f(dt,n)!==false)requestAnimationFrame(k)};requestAnimationFrame(k)};
+const say=m=>$('#say').innerHTML=face+'<span>'+m+'</span>';
+const miss=(m,el)=>{if(won)return;misses++;say(m);if(el){el.classList.remove('bad');void el.getBoundingClientRect();el.classList.add('bad')}};
+const win=m=>{if(won)return;won=true;S.s[S.cur]=Math.max(S.s[S.cur]||0,Math.max(1,3-misses));save();say(m);$('#board').classList.add('won');$('#after').hidden=false;$('#next').textContent=S.cur===N-1?'See your field notes':'Next: '+L[S.cur+1].n;paint()};
+const btn=(box,t,f,go)=>{const b=document.createElement('button');b.textContent=t;if(go)b.className='go';b.onclick=f;box.append(b);return b};
+/* questions: a wrong choice costs a point and can be tried again */
+const quiz=(box,items,end)=>{let i=0;const show=()=>{const q=items[i];box.innerHTML=(q.pre||'')+`<p class="q">${items.length>1?`<small style="display:block;font-size:14px;color:var(--main)">Question ${i+1} of ${items.length}</small>`:''}${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>`;q.on?.(box)};show();
+ box.onclick=e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const q=items[i];if(+b.dataset.j!==q.a){b.disabled=true;b.classList.add('no');return miss(q.no?.[+b.dataset.j]||'Not quite. Look again and try another answer.',b)}
+  box.querySelectorAll('.opts button').forEach(x=>x.disabled=true);b.classList.add('yes');q.yes?.(box);i++;if(i<items.length){say(q.w);const c=document.createElement('div');c.className='ctl';box.append(c);btn(c,q.nx||'Next question',()=>{q.go?q.go(show):show()},1)}else end(q.w)}};
+const pips=n=>`<span class="pips" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
+const SX=i=>62+i*124,SY=i=>104+Math.sin(i*1.15)*16;
+{const c=(x,y,r,f,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="2"`:''}/>`,cel=(x,y,r,f,s,n)=>c(x,y,r,f,s)+c(x+r*.1,y,r*.42,n);
+ const art=[
+  cel(-18,-8,15,PC,PE,PN)+cel(10,-18,15,PC,PE,PN)+cel(20,10,15,PC,PE,PN)+cel(-6,16,15,PC,PE,PN)+cel(-34,14,10,PK,PKE,PKN),
+  [10,22,34].map((r,i)=>`<circle cx="14" cy="-6" r="${r}" fill="none" stroke="#9fd3f5" stroke-width="3" opacity="${1-i*.28}"/>`).join('')+c(14,-6,5,'#9fd3f5')+c(-24,16,13,TB,TE),
+  cel(18,0,22,PC,PE,PN)+c(-3,-8,4.5,YL)+c(-3,8,4.5,YL)+c(-26,0,15,GY,GE)+`<path d="M-11-8h5M-11 8h5" stroke="#1a5276" stroke-width="4"/>`,
+  `<path d="M0-36C14-38 18-24 32-20S36 4 30 16 8 34-8 32-34 20-34 2-18-34 0-36Z" fill="${OR}" stroke="${ORE}" stroke-width="3"/><ellipse cx="-4" cy="0" rx="13" ry="9" fill="${ORE}"/>`,
+  c(0,0,25,GY,GE)+`<path d="M-13-6h9M5-6h9M-8 10q8-6 16 0" stroke="#4d525e" stroke-width="3.500" fill="none" stroke-linecap="round"/><text x="22" y="-22" font-size="18" fill="#fff" font-family="Lexend">z</text><text x="33" y="-34" font-size="13" fill="#fff" font-family="Lexend">z</text>`,
+  `<path d="M-42 14Q-28-4-14 14T14 14 42 14" stroke="#9fd3f5" stroke-width="5" fill="none"/><path d="M-42 14Q-28 32-14 14T14 14 42 14" stroke="#f6d9dc" stroke-width="5" fill="none"/><path d="M-10-34L4 4M12-34L-4 4" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="-13" cy="-38" r="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="15" cy="-38" r="6" fill="none" stroke="#fff" stroke-width="4"/>`,
+  [[-24,-16,'#b9a3ec'],[22,-18,TB],[26,16,'#66d9c0'],[-20,20,OR]].map(([x,y,f])=>[0,1,2,3,4,5,6].map(i=>c(x+Math.cos(i*2.4)*Math.sqrt(i)*5,y+Math.sin(i*2.4)*Math.sqrt(i)*5,3.6,f)).join('')).join(''),
+  `<circle r="30" fill="none" stroke="#fff" stroke-width="4"/><path d="M0-40V-20M0 20V40M-40 0H-20M20 0H40" stroke="#fff" stroke-width="4"/>`+cel(0,0,14,PC,PE,PN),
+  `<path d="M-38-32V30H38" stroke="#f6d9dc" stroke-width="3" fill="none"/><path d="M-36-30H-18V-22H2V-14H22V-8H38" stroke="#9fd3f5" stroke-width="4.500" fill="none"/><path d="M-36-30H-24V-10H-8V6H12V18H38" stroke="${YL}" stroke-width="4.500" fill="none"/>`,
+  [[-26,-18],[-14,-26],[-30,-4]].map(p=>c(...p,6,'#9fd3f5')).join('')+[[-24,18],[-12,26]].map(p=>c(...p,6,YL)).join('')+[[18,-20,'#9fd3f5'],[30,-8,'#9fd3f5'],[16,16,YL],[30,24,YL]].map(([x,y,f])=>`<path d="M${x} ${y-7}l7 12h-14z" fill="${f}"/>`).join('')];
+ let d='M-60 190C100 150 200 226 330 196S560 160 690 192 900 226 1020 194 1200 170 1300 196';
+ $('#map').innerHTML=`<path d="${d}" stroke="#a63347" stroke-width="64" fill="none"/><path d="${d}" stroke="#c94b5d" stroke-width="44" fill="none"/>`+[...Array(16)].map((_,i)=>`<ellipse rx="13" ry="8" fill="#a63347"><animateMotion dur="${26}s" begin="${-i*1.625}s" repeatCount="indefinite" path="${d}"/></ellipse>`).join('')
+  +L.map((l,i)=>`<g class="stop" data-i="${i}" transform="translate(${SX(i)} ${SY(i)})"><path d="M0 50V84" stroke="#f6d9dc" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle class="disc" r="50" fill="#6d2a3c"/><circle class="ring" r="50" fill="none" stroke="#b86a7a" stroke-width="3"/>${art[i]}</g>`).join('').replaceAll('3.500','3.5').replaceAll('4.500','4.5')+`<g id="tee"><g class="b">${teeArt}</g></g>`}
+function paint(){const nv=$('#nav'),keep=document.activeElement?.dataset?.nav,sl=nv.scrollLeft;
+ nv.innerHTML=L.map((l,i)=>`<button data-nav="${i}" aria-current="${i===S.cur}" aria-label="Level ${i+1}, ${l.n}, ${S.s[i]||0} of 3 points">${l.n}${pips(S.s[i]||0)}</button>`).join('');nv.scrollLeft=sl;if(keep)$(`[data-nav="${keep}"]`).focus({preventScroll:true});
+ document.querySelectorAll('.stop').forEach((s,i)=>{s.querySelector('.disc').setAttribute('fill',S.s[i]?'#8a3a4e':'#6d2a3c');const r=s.querySelector('.ring');r.setAttribute('stroke',i===S.cur?'#4aa3df':S.s[i]?'#f6d9dc':'#b86a7a');r.setAttribute('stroke-width',i===S.cur?6:3)});
+ $('#tee').style.transform=`translate(${SX(S.cur)}px,${SY(S.cur)+84}px)`;
+ const n=Object.keys(S.s).length,p=Object.values(S.s).reduce((a,b)=>a+b,0);$('#score').textContent=n?`${n} of ${N} levels done, ${p} of ${N*3} points${n===N?(p>=26?'. You think like a systems immunologist.':'. The full story is yours.'):''}`:'Finish a level to add its lesson here.';
+ $('#notes').innerHTML=L.map((l,i)=>`<li class="${S.s[i]?'on':''}"><b>${i+1}. ${l.n}</b>${S.s[i]?l.note:'Not done yet'}</li>`).join('');$('#start').textContent=n===N?'Start again from zero':n?'Continue at '+L[S.cur].n:'Start at level 1'}
+function open(i,go){S.cur=i;token++;misses=0;won=false;save();const l=L[i];$('#kind').textContent=`Level ${i+1}: ${l.k}`;$('#ttl').textContent=l.t;$('#lead').textContent=l.lead;$('#idea').textContent=l.idea;$('#lt').textContent=l.lt;$('#lab').innerHTML=l.lab;$('#task').textContent=l.task;$('#open').innerHTML=l.open;
+ $('#after').hidden=true;$('#board').classList.remove('won');say('Three points for a clean run. Each wrong answer costs one.');const g=$('#g').cloneNode(false);$('#g').replaceWith(g);l.g(g);paint();
+ const b=$(`[data-nav="${i}"]`),nv=$('#nav');nv.scrollLeft=b.offsetLeft-nv.offsetLeft-nv.clientWidth/2+48;if(go){$('#stage').scrollIntoView({behavior:calm?'auto':'smooth'});$('#ttl').focus({preventScroll:true})}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.nav)};$('#map').onclick=e=>{const s=e.target.closest('.stop');if(s)open(+s.dataset.i)};
+$('#start').onclick=()=>{if(Object.keys(S.s).length===N){S.s={};open(0,1)}else open(S.cur,1)};$('#again').onclick=()=>open(S.cur,1);$('#next').onclick=()=>S.cur===N-1?$('#file').scrollIntoView({behavior:calm?'auto':'smooth'}):open(S.cur+1,1);
+
+/* canvas with a fixed logical size, sharp on any screen */
+const canvas=(g,w,h,label)=>{const c=document.createElement('canvas'),d=2;c.width=w*d;c.height=h*d;c.setAttribute('role','img');c.setAttribute('aria-label',label);g.append(c);const x=c.getContext('2d');x.scale(d,d);return{c,x,w,h,at:e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*w,y:(e.clientY-r.top)/r.height*h}}}};
+const dot=(x,px,py,r,f,s,w=1.3)=>{x.beginPath();x.arc(px,py,Math.max(0,r),0,7);x.fillStyle=f;x.fill();if(s){x.strokeStyle=s;x.lineWidth=w;x.stroke()}};
+const txt=(x,s,px,py,z,f,al='left',w=700)=>{x.font=`${w} ${z}px "Atkinson Hyperlegible",Verdana,sans-serif`;x.textAlign=al;x.fillStyle=f;x.fillText(s,px,py)};
+const div=(g,c,h='')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;g.append(d);return d};
+
+/* ---------- 1 cancer: a tissue that follows rules until mutations break them ---------- */
+function cancer(g){const hud=div(g,'hud'),V=canvas(g,small()?360:640,small()?350:370,'A tissue of cells'),x=V.x,note=div(g,'note'),ctl=div(g,'ctl'),qz=div(g,'');const sp=24,r0=sp*.47,C=Math.floor((V.w-sp/2)/sp),R=Math.floor((V.h-10)/(sp*.87)),ox=(V.w-(C-1)*sp-sp/2)/2,oy=(V.h-(R-1)*sp*.87)/2;
+ let grid,mu,tick,yr,acc,st=0;const mk=(t,b)=>({t,b,d:0,h:t==='m'?rnd(-12,12):0}),reset=()=>{grid=[...Array(R)].map(()=>[...Array(C)].map(()=>Math.random()<.9?mk('n',-1):null));const f=mk('m',-1);f.f=true;grid[R>>1][C>>1]=f;mu=[0,0,0];tick=0;yr=0;acc=0};
+ const nb=(c,r)=>(r%2?[[-1,0],[1,0],[0,-1],[1,-1],[0,1],[1,1]]:[[-1,0],[1,0],[-1,-1],[0,-1],[-1,1],[0,1]]).map(v=>[c+v[0],r+v[1]]).filter(p=>p[0]>=0&&p[1]>=0&&p[0]<C&&p[1]<R);
+ const step=()=>{tick++;yr+=.25;for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=grid[r][c];if(!k||k.d)continue;const q=nb(c,r),em=q.filter(p=>!grid[p[1]][p[0]]);if(k.t==='n'||(!mu[0]&&!mu[1])){if(k.t==='n'&&Math.random()<.004)k.d=tick;else if(em.length&&Math.random()<.05){const e=pick(em);grid[e[1]][e[0]]=mk(k.t,tick)}}
+   else if(Math.random()<(mu[2]?.32:.2)){const tg=em.length?em:mu[1]?q.filter(p=>{const o=grid[p[1]][p[0]];return o&&o.t==='n'&&!o.d}):[];if(tg.length){const t=pick(tg),o=grid[t[1]][t[0]],n=mk('m',tick);n.h=cl(k.h+(mu[2]?rnd(-14,14):rnd(-3,3)),-38,38);if(o){o.d=tick;o.n=n}else grid[t[1]][t[0]]=n}}}
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=grid[r][c];if(k&&k.d&&tick-k.d>2)grid[r][c]=k.n||null}};
+ reset();loop(dt=>{acc+=dt;if(acc>.14){acc=0;step()}x.clearRect(0,0,V.w,V.h);let n=0,m=0,ring;for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=grid[r][c];if(!k)continue;const px=ox+c*sp+(r%2?sp/2:0),py=oy+r*sp*.87,f=acc/.14;let s=k.b>=0?Math.min(1,(tick-k.b+f)/2.2+.25):1,a=1;if(k.d){const z=Math.min(1,(tick-k.d+f)/2.5);a=1-z;s=1-.4*z}else k.t==='n'?n++:m++;x.globalAlpha=a;const mm=k.t==='m'&&mu[0];dot(x,px,py,r0*s,mm?`hsl(${258+k.h},52%,62%)`:PK,mm?PE:PKE);dot(x,px+(mm?1:0),py,r0*s*(mm?.48:.36),mm?PN:PKN);if(k.f)ring=[px,py,r0*s+3]}if(ring){x.globalAlpha=1;x.lineWidth=3;x.strokeStyle='#1f6fa8';x.beginPath();x.arc(...ring,0,7);x.stroke()}x.globalAlpha=1;hud.innerHTML=`<span>Year ${Math.floor(yr)}</span><span>Healthy: ${n}</span><span style="color:${PE}">Mutant: ${m}</span>`});
+ const T=[['Healthy tissue keeps itself in balance.','Each pink circle is a cell. Healthy cells divide only to replace cells that are lost, and they stop when they touch their neighbors.','Mutation 1: stuck accelerator'],['The accelerator is stuck.','A mutation in a growth gene (an <b>oncogene</b>, such as <i>RAS</i>) keeps telling the cell to divide. But the purple cells still cannot push their neighbors aside.','Mutation 2: broken brakes'],['The brakes fail.','A second mutation breaks a <b>tumor suppressor</b> gene (such as <i>TP53</i>). Mutant cells now ignore crowding, squeeze out healthy neighbors and survive damage that should kill them.','Mutation 3: broken DNA repair'],['DNA repair breaks down.','New mutations pile up fast. The shades of purple show that the tumor is now a mix of slightly different cells, which helps it adapt and resist treatment. <b>This is cancer.</b>']];
+ const show=()=>{note.innerHTML=`<b>${T[st][0]}</b> ${T[st][1]}`;ctl.innerHTML='';if(st<3)btn(ctl,T[st][2],()=>{mu[st]=1;st++;show()},1);else btn(ctl,'Answer three questions',()=>{ctl.innerHTML='';quiz(qz,[
+  {q:'What makes a cell cancerous?',o:['It divides at all','It breaks the rules that control when it divides and dies','It is infected by a virus'],a:1,w:'Right. All tissues have dividing cells. Cancer cells divide without the usual controls and avoid dying.'},
+  {q:'Why did the tumor only take off after the second mutation?',o:['The first mutation was repaired','Cancer usually needs several mutations, such as a stuck accelerator plus broken brakes','The healthy cells attacked it'],a:1,w:'Yes. Most cancers need several hits. That is one reason cancer risk rises with age.'},
+  {q:'Why does a tumor end up as a mix of different cells?',o:['Broken DNA repair lets new mutations pile up in different cells','Healthy cells turn purple','All tumor cells are identical'],a:0,w:'Exactly. Tumor cells keep mutating, so one tumor holds many related but different cells.'}],win)},1);btn(ctl,'Restart the tissue',()=>{reset();st=0;qz.innerHTML='';show()})};show()}
+
+/* ---------- 2 to 4 immune patrol: chemokines, PD-1, macrophages ---------- */
+function immune(g,lv){const sm=small(),hud=div(g,'hud'),V=canvas(g,sm?360:640,sm?420:400,'Tissue with a tumor. Tap or drag to place a chemokine signal, or use the arrow keys.'),x=V.x;V.c.tabIndex=0;V.c.style.touchAction='none';V.c.style.cursor='crosshair';const GOAL=lv===4?30:15,T0=45,vy=V.h-28,rC=sm?9:10.5,rT=sm?7:8,rM=sm?15:18,cx=V.w*(sm?.5:.66),cy=V.h*.4;
+ div(g,'key',`<span style="--c:${PC}">Cancer cell</span><span style="--c:${TB}">T cell</span>${lv>2?`<span style="--c:${GY}">Switched-off T cell</span><span style="--c:${YL}">PD-L1</span>`:''}${lv>3?`<span style="--c:${OR}">Tumor-helping macrophage</span><span style="--c:${GR}">Tumor-fighting macrophage</span>`:''}`);const ctl=div(g,'ctl'),qz=div(g,'');
+ let tu,tc,ma,fx,be,tm,run=false,sp,gr,dose,pd,er,kill,off,drag=false,over=false;
+ const can=(px,py,b)=>({x:px,y:py,b,w:rnd(0,6),l:lv>2&&Math.random()<(lv===3?.7:.4)}),live=()=>tu.filter(c=>!c.d),now=()=>performance.now();
+ const grow=b=>{const a=live();if(!a.length||a.length>90)return;for(let i=0;i<12;i++){const p=pick(a),t=rnd(0,6.28),px=p.x+Math.cos(t)*rC*2.05,py=p.y+Math.sin(t)*rC*2.05;if(px<rC+4||px>V.w-rC-4||py<rC+6||py>vy-rC-6)continue;if(!a.some(o=>Math.hypot(o.x-px,o.y-py)<rC*1.9)&&!ma.some(m=>Math.hypot(m.x-px,m.y-py)<rC+rM)){tu.push(can(px,py,b));return}}};
+ const add=s=>tc.push({x:rnd(V.w*.06,V.w*(sm?.94:.5)),y:s?rnd(V.h*.55,vy-18):vy+6,s:'go',k:0,h:rnd(0,6.28)});
+ const reset=()=>{tu=[];tc=[];ma=[];fx=[];be=null;tm=T0;sp=gr=0;dose=3;pd=0;er=false;kill=off=0;over=false;tu.push(can(cx,cy,0));for(let i=0;i<26;i++)grow(0);for(let i=0;i<6;i++)add(1);if(lv===4)for(let i=0;i<4;i++){const a=i*1.571+.4,d=sm?78:100;ma.push({x:cx+Math.cos(a)*d,y:cy+Math.sin(a)*d*.85,s:'m2',k:0,e:rnd(1,2),w:rnd(0,6)})}};
+ const pop=(t,X,Y,c)=>fx.push({t:now(),x:X,y:Y,c,m:t}),sleep=(t,m,c)=>{t.s='off';off++;pop(m,t.x,t.y-10,c)};
+ const end=()=>{run=false;over=true;drag=false;const ok=kill>=GOAL;ctl.innerHTML='';say(`${ok?'Goal reached.':'Time is up.'} You removed ${kill} cancer cells, and ${off} T cells were switched off or worn out.${ok?'':' You can try again at no cost, or go on to the question.'}`);if(!ok)btn(ctl,'Try again',begin);btn(ctl,'Answer the question',ask,1)};
+ const ask=()=>{ctl.innerHTML='';quiz(qz,[{2:{q:'How do T cells find a tumor?',o:['They are fired at it like bullets','They follow chemical signals called chemokines','They are already inside every tumor'],a:1,w:'Right. T cells crawl along chemokine trails. Tumors that send few of these signals stay "cold".'},3:{q:'What happens when PD-L1 on a cancer cell binds PD-1 on a T cell?',o:['The T cell gets stronger','The T cell is switched off','The cancer cell dies'],a:1,w:'Yes. PD-1 is an immune checkpoint, a brake. Anti-PD-1 drugs block it so T cells can keep working.'},4:{q:'In this model, how could blocking ER stress help?',o:['It kills T cells','It might reprogram tumor-helping macrophages into tumor-fighting ones','It removes PD-L1 from cancer cells'],a:1,w:'Yes, and it is a hypothesis being tested. Testing ideas like this is what labs like ours do.'}}[lv]],win)};
+ const begin=()=>{reset();qz.innerHTML='';run=true;ctl.innerHTML='';say('Place your signal close to the tumor. It fades after nine seconds, so keep refreshing it.');if(lv>2)btn(ctl,'Anti-PD-1 drug (3)',e=>{if(!run||!dose||now()<pd)return;dose--;pd=now()+9000;tc.forEach(t=>{if(t.s==='off'&&Math.random()<.5){t.s='go';t.k=0;pop('Awake',t.x,t.y-10,TE)}});e.currentTarget.textContent=`Anti-PD-1 drug (${dose})`;say('The antibody covers PD-1, so PD-L1 cannot switch your T cells off for now. Some have woken up. Lead them in.')}).id='pd';if(lv>3)btn(ctl,'ER stress inhibitor',e=>{if(!run||er)return;er=true;e.currentTarget.disabled=true;ma.forEach(m=>m.s='sw');say('The macrophages are switching sides. Soon they will eat cancer cells and call in more T cells.')},1)};
+ const put=e=>{if(!run)return;const p=V.at(e);be={x:p.x,y:Math.min(p.y,vy-4),t:now()}};V.c.onpointerdown=e=>{drag=true;try{V.c.setPointerCapture(e.pointerId)}catch(_){}put(e)};V.c.onpointermove=e=>drag&&put(e);V.c.onpointerup=V.c.onpointercancel=()=>drag=false;
+ V.c.onkeydown=e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d||!run)return;e.preventDefault();be={x:cl((be?.x??V.w/2)+d[0],6,V.w-6),y:cl((be?.y??V.h/2)+d[1],6,vy-4),t:now()}};
+ const upd=(dt,n)=>{tm-=dt;const A=live();if(tm<=0||kill>=GOAL||!A.length)return end();const m2=ma.filter(m=>m.s==='m2').length,m1=ma.filter(m=>m.s==='m1').length;gr-=dt*(1+.35*m2);if(gr<=0){gr=1.25;grow(n)}sp-=dt*(1+.4*m1);if(sp<=0&&tc.filter(t=>t.s!=='off').length<18){sp=1.5;add(0)}const on=be&&n-be.t<9000,bl=n<pd,v=sm?48:60;
+  for(const t of tc){if(t.s==='off'){t.h+=rnd(-1,1)*dt;t.x+=Math.cos(t.h)*4*dt;t.y+=Math.sin(t.h)*4*dt;continue}if(t.s==='hit'){if(!t.g||t.g.d){t.s='go';continue}if(n-t.t>700){t.g.d=n;kill++;t.k++;t.s='go';fx.push({t:n,x:t.g.x,y:t.g.y,c:PE,b:1});if(t.k>=5)sleep(t,'Worn out',GE)}continue}
+   t.h+=rnd(-2.2,2.2)*dt;let ax=Math.cos(t.h),ay=Math.sin(t.h),gx=0,gy=0,pl=0;const pull=(X,Y,f)=>{const d=Math.hypot(X-t.x,Y-t.y)||1;gx+=(X-t.x)/d*f;gy+=(Y-t.y)/d*f;pl=1};if(on)pull(be.x,be.y,1.6);ma.forEach(m=>{if(m.s==='m1'&&Math.hypot(m.x-t.x,m.y-t.y)<260)pull(m.x,m.y,.6)});let ne=null,nd=1e9;for(const c of A){if(c.d)continue;const d=Math.hypot(c.x-t.x,c.y-t.y);if(d<nd){nd=d;ne=c}}if(ne&&nd<55)pull(ne.x,ne.y,1.4);if(pl){ax=ax*.6+gx;ay=ay*.6+gy}else ay+=.12;const q=Math.hypot(ax,ay)||1;let sl=1;for(const m of ma)if(m.s==='m2'&&Math.hypot(m.x-t.x,m.y-t.y)<rM*3.2){sl=.45;if(Math.random()<.35*dt){sleep(t,'Suppressed',ORE);break}}if(t.s==='off')continue;
+   t.h=Math.atan2(ay,ax);t.x=cl(t.x+ax/q*v*sl*dt,6,V.w-6);t.y=cl(t.y+ay/q*v*sl*dt,8,vy+8);if(ne&&nd<rC+rT+1){if(ne.l&&!bl)sleep(t,'Switched off',"#9a7d0a");else{t.s='hit';t.g=ne;t.t=n}}}
+  for(const m of ma){m.w+=dt;if(m.s==='sw'){m.k+=dt/2.5;if(m.k>=1)m.s='m1';continue}if(m.s!=='m1')continue;if(!m.g||m.g.d)m.g=A.filter(c=>!c.d).sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y))[0];if(!m.g)continue;const d=Math.hypot(m.g.x-m.x,m.g.y-m.y)||1;if(d>rM+rC){m.x+=(m.g.x-m.x)/d*22*dt;m.y+=(m.g.y-m.y)/d*22*dt}else if((m.e-=dt)<=0){m.e=2.2;m.g.d=n;kill++;pop('Eaten',m.g.x,m.g.y,GRE)}}
+  tc=tc.filter(t=>!(t.s==='off'&&Math.random()<.003))};
+ const hexmix=(a,b,k)=>'rgb('+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k))+')';
+ reset();btn(ctl,'Start',begin,1);
+ loop((dt,n)=>{if(run)upd(dt,n);tu=tu.filter(c=>!c.d||n-c.d<500);fx=fx.filter(f=>n-f.t<1100);x.clearRect(0,0,V.w,V.h);x.fillStyle='#f1c6cc';x.fillRect(0,vy,V.w,V.h-vy);txt(x,'Blood vessel: new T cells enter here',10,vy+19,13,'#8a3a47');if(n<pd){x.fillStyle='rgba(74,163,223,.09)';x.fillRect(0,0,V.w,vy)}
+  if(be&&n-be.t<9000){const f=1-(n-be.t)/9000,r=sm?110:145,q=x.createRadialGradient(be.x,be.y,0,be.x,be.y,r);q.addColorStop(0,`rgba(31,111,168,${.32*f})`);q.addColorStop(1,'rgba(31,111,168,0)');x.fillStyle=q;x.beginPath();x.arc(be.x,be.y,r,0,7);x.fill();for(let i=0;i<3;i++){const k=(n/1200+i/3)%1;x.strokeStyle=`rgba(31,111,168,${.5*(1-k)*f})`;x.lineWidth=2;x.beginPath();x.arc(be.x,be.y,8+k*r*.7,0,7);x.stroke()}dot(x,be.x,be.y,5,'#1f6fa8')}
+  for(const m of ma){const a=m.s==='m1'?1:m.s==='sw'?m.k:0;dot(x,m.x,m.y,rM*3.2,a<1?`rgba(229,152,102,${.13*(1-a)})`:'rgba(88,214,141,.1)');x.beginPath();for(let j=0;j<=28;j++){const t=j/28*6.283,r=rM*(1+.16*Math.sin(t*4+m.w*1.3)+.08*Math.sin(t*7-m.w));x[j?'lineTo':'moveTo'](m.x+Math.cos(t)*r,m.y+Math.sin(t)*r)}x.fillStyle=hexmix(OR,GR,a);x.fill();x.strokeStyle=hexmix(ORE,GRE,a);x.lineWidth=2;x.stroke();x.beginPath();x.ellipse(m.x-3,m.y,rM*.38,rM*.26,.5,0,7);x.fillStyle=hexmix(ORE,GRE,a);x.fill()}
+  for(const c of tu){let s=c.b?cl((n-c.b)/400):1,a=1;if(c.d){const k=cl((n-c.d)/500);a=1-k;s=1+k*.4}x.globalAlpha=a;dot(x,c.x,c.y,rC*s,PC,PE);dot(x,c.x+1,c.y,rC*s*.45,PN);if(c.l&&!c.d)for(let j=0;j<3;j++){const t=c.w+j*2.09;dot(x,c.x+Math.cos(t)*(rC+1),c.y+Math.sin(t)*(rC+1),3,n<pd?'rgba(241,196,15,.35)':YL,n<pd?null:'#9a7d0a',.8)}x.globalAlpha=1}
+  for(const t of tc){const z=t.s==='off';dot(x,t.x,t.y,rT,z?GY:TB,z?GE:TE,1.6);x.strokeStyle=z?GE:'#1a5276';x.lineWidth=1.5;for(let j=0;j<4;j++){const a=t.h+j*1.571+.78,c=Math.cos(a),s=Math.sin(a);x.beginPath();x.moveTo(t.x+c*rT,t.y+s*rT);x.lineTo(t.x+c*(rT+4.5),t.y+s*(rT+4.5));x.stroke()}if(t.s==='hit'){x.strokeStyle=RED;x.lineWidth=2;x.beginPath();x.arc(t.x,t.y,rT+4+2*Math.sin(n/60),0,7);x.stroke()}}
+  for(const f of fx){const k=(n-f.t)/1100;x.globalAlpha=1-k;if(f.b){x.strokeStyle=f.c;x.lineWidth=2.5;for(let i=0;i<8;i++){const a=i*.785;x.beginPath();x.moveTo(f.x+Math.cos(a)*(6+16*k),f.y+Math.sin(a)*(6+16*k));x.lineTo(f.x+Math.cos(a)*(10+26*k),f.y+Math.sin(a)*(10+26*k));x.stroke()}}else txt(x,f.m,f.x,f.y-18*k,14,f.c,'center');x.globalAlpha=1}
+  hud.innerHTML=`<span>${Math.ceil(Math.max(0,tm))} s left</span><span>Removed: ${kill} of ${GOAL}</span><span>Active T cells: ${tc.filter(t=>t.s!=='off').length}</span>`;const b=ctl.querySelector('#pd');if(b)b.disabled=!dose||n<pd})}
+
+/* ---------- 5 and 6 T cell fitness: exhaustion, then BCL11B editing ---------- */
+function fitness(g,ed){const sm=small(),P={wt:{n:'Unedited T cells',lo:.22,ev:2.6,ex:3,kt:.7,c:RED},ko:{n:'BCL11B-deleted T cells',lo:.004,ev:2.4,ex:9,kt:.55,c:GRE}},RUN=45,SPD=1.5;
+ const two=ed,W=sm?360:640,H=two?(sm?560:360):340,V=canvas(g,W,H,'T cells fighting a tumor'),x=V.x;div(g,'key',`<span style="--c:#85c1e9">Stem-like T cell (reserve)</span><span style="--c:#2e86c1">Effector T cell</span><span style="--c:#c3c7d1">Exhausted T cell</span><span style="--c:${PC}">Cancer cell</span>`);const Cw=canvas(g,W,120,'Tumor size over time'),q=Cw.x,ctl=div(g,'ctl'),qz=div(g,'');
+ const box=i=>!two?{x:0,y:0,w:W,h:H}:sm?{x:0,y:i*(H/2+4),w:W,h:H/2-4}:{x:i*(W/2+4),y:0,w:W/2-4,h:H},rC=two?7:8.5,rT=two?5.8:7;let A=[],t=0,run=false,ht=0,k=0,cut=false;
+ const mk=(i,key,on)=>{const b=box(i),l={b,key,p:P[key],on,tu:[{x:b.x+b.w/2,y:b.y+b.h*.32}],ce:[],hi:[],ki:0,fx:[],gr:0};for(let j=0;j<34;j++)gw(l);for(let j=0;j<6;j++)l.ce.push(tc('stem',b.x+b.w*(.2+j*.12),b.y+b.h-24));return l},tc=(s,X,Y)=>({s,x:X,y:Y,h:rnd(0,6.28),k:0,d:rnd(.5,2),b:0});
+ const gw=l=>{const a=l.tu.filter(c=>!c.d),b=l.b;if(!a.length||a.length>140)return;for(let i=0;i<10;i++){const p=pick(a),z=rnd(0,6.28),X=p.x+Math.cos(z)*rC*2.05,Y=p.y+Math.sin(z)*rC*2.05;if(X<b.x+rC+6||X>b.x+b.w-rC-6||Y<b.y+28||Y>b.y+b.h*.72)continue;if(!a.some(o=>Math.hypot(o.x-X,o.y-Y)<rC*1.9)){l.tu.push({x:X,y:Y});return}}};
+ const cnt=l=>{const o={stem:0,eff:0,exh:0};l.ce.forEach(c=>o[c.s]++);o.tu=l.tu.filter(c=>!c.d).length;return o};
+ const upd=(l,dt,n)=>{const b=l.b,p=l.p,a=l.tu.filter(c=>!c.d);if((l.gr-=dt)<=0){l.gr=.9;gw(l)}const ef=l.ce.filter(c=>c.s==='eff').length,nw=[];for(const c of l.ce){if(c.s==='stem'){if((c.d-=dt)<=0){c.d=p.ev*rnd(.8,1.2);if(ef<45)nw.push(tc('eff',c.x+rnd(-8,8),c.y-8))}if(Math.random()<p.lo*dt){c.s='eff';continue}c.h+=rnd(-1.5,1.5)*dt;c.x=cl(c.x+Math.cos(c.h)*8*dt,b.x+8,b.x+b.w-8);c.y=cl(c.y+Math.sin(c.h)*4*dt,b.y+b.h*.8,b.y+b.h-10);continue}if(c.s==='exh'){c.y+=3*dt;continue}
+   if(c.b>0){if((c.b-=dt)<=0){if(c.g&&!c.g.d){c.g.d=n;l.ki++;c.k++;if(c.k>=p.ex)c.s='exh'}c.g=null}continue}let ne=null,nd=1e9;for(const o of a){if(o.d)continue;const d=Math.hypot(o.x-c.x,o.y-c.y);if(d<nd){nd=d;ne=o}}let v=sm?36:44;if(ne){if(nd<rC+rT+1){c.b=p.kt;c.g=ne;continue}c.h=Math.atan2(ne.y-c.y,ne.x-c.x)+rnd(-.5,.5)}else{c.h+=rnd(-2,2)*dt;v*=.5}c.x+=Math.cos(c.h)*v*dt;c.y+=Math.sin(c.h)*v*dt;if(c.x<b.x+6||c.x>b.x+b.w-6){c.h=Math.PI-c.h;c.x=cl(c.x,b.x+6,b.x+b.w-6)}if(c.y<b.y+24||c.y>b.y+b.h-6){c.h=-c.h;c.y=cl(c.y,b.y+24,b.y+b.h-6)}}
+  l.ce.push(...nw);l.ce=l.ce.filter(c=>!(c.s==='exh'&&(c.y>b.y+b.h||Math.random()<.03*dt)))};
+ const lane=(l,n)=>{const b=l.b;x.fillStyle=l.key==='ko'?'#f1faf4':'#fdf5f4';x.fillRect(b.x,b.y,b.w,b.h);x.fillStyle='rgba(133,193,233,.22)';x.fillRect(b.x,b.y+b.h*.79,b.w,b.h*.21);txt(x,'T cell reserve (lymph node)',b.x+8,b.y+b.h*.79-6,13,'#4d6276');txt(x,l.p.n,b.x+10,b.y+19,15,l.p.c);if(!l.on)return;l.tu=l.tu.filter(c=>!c.d||n-c.d<450);for(const c of l.tu){x.globalAlpha=c.d?cl(1-(n-c.d)/450):1;dot(x,c.x,c.y,rC,PC,PE,1);dot(x,c.x,c.y,rC*.45,PN);x.globalAlpha=1}for(const c of l.ce){const r=rT*(c.s==='stem'?1.3:1);dot(x,c.x,c.y,r,{stem:'#85c1e9',eff:'#2e86c1',exh:'#c3c7d1'}[c.s],{stem:'#2874a6',eff:'#1b4f72',exh:GE}[c.s]);if(c.s==='stem')dot(x,c.x,c.y,r*.36,'#fff');if(c.b>0){x.strokeStyle=RED;x.lineWidth=1.6;x.beginPath();x.arc(c.x,c.y,r+3,0,7);x.stroke()}}};
+ const edit=n=>{const b=box(1),mx=b.x+b.w/2,my=b.y+b.h*.45,w=Math.min(b.w*.86,300);x.fillStyle='#fff';x.fillRect(b.x,b.y+28,b.w,b.h-28);for(let s=0;s<2;s++){x.strokeStyle=s?'#5dade2':'#c58adf';x.lineWidth=4;x.beginPath();for(let i=0;i<=w;i+=4)x[i?'lineTo':'moveTo'](mx-w/2+i,my+Math.sin(i/18+n/600+s*Math.PI)*12);x.stroke()}[['Gene A',.17],['BCL11B',.5],['Gene C',.83]].forEach(([nm,f],i)=>{const gx=mx-w/2+w*f,a=i===1?cl(1-Math.max(0,k-.45)*4):1;x.globalAlpha=a;x.fillStyle=i===1?'#f8c4bd':'#d6eaf8';x.strokeStyle=i===1?RED:'#5dade2';x.lineWidth=2;x.beginPath();x.roundRect(gx-33,my-15,66,30,6);x.fill();x.stroke();txt(x,nm,gx,my+5,14,'#23313f','center');x.globalAlpha=1;if(i===1&&k>.6)txt(x,'deleted',gx,my+38,15,RED,'center')});if(cut||k>0){const sx=mx+(1-Math.min(1,k*2))*w*.55,op=k<.5?Math.abs(Math.sin(n/120))*.5:.06;x.save();x.translate(sx,my-50);x.rotate(Math.PI/2);x.strokeStyle='#34495e';x.lineWidth=4;x.beginPath();for(const s of[1,-1]){x.moveTo(0,0);x.lineTo(Math.cos(op)*30,s*Math.sin(op)*30)}x.stroke();x.beginPath();x.arc(-9,7,7,0,7);x.stroke();x.beginPath();x.arc(-9,-7,7,0,7);x.stroke();x.restore();txt(x,'CRISPR',sx,my-76,14,'#34495e','center')}else txt(x,'Gene editing station',mx,my-46,15,'#4d6276','center')};
+ const chart=()=>{q.clearRect(0,0,W,120);q.strokeStyle='#d9c3c6';q.lineWidth=1.5;q.beginPath();q.moveTo(14,26);q.lineTo(14,98);q.lineTo(W-12,98);q.stroke();txt(q,'Tumor size over time',16,17,14,'#3b1d26');txt(q,'time',W-14,114,13,'#6b4a52','right',400);const mx=Math.max(40,...A.flatMap(l=>l.hi));for(const l of A){if(!l.on||!l.hi.length)continue;q.strokeStyle=l.p.c;q.lineWidth=3;q.beginPath();l.hi.forEach((v,i)=>q[i?'lineTo':'moveTo'](14+(W-28)*i/(RUN*4),98-70*v/mx));q.stroke()}};
+ const go=()=>{t=0;ht=0;run=true;A=two?[mk(0,'wt',1),mk(1,'ko',1)]:[mk(0,'wt',1)];ctl.innerHTML='';qz.innerHTML='';say(two?'The same tumor and the same starting T cells on each side. Watch the reserves.':'Light blue cells with a white center are the stem-like reserve. They make dark blue effectors, which do the killing.')};
+ const fin=()=>{run=false;const a=cnt(A[0]);if(!two)say(`The reserve is down to ${a.stem} stem-like cells, and ${a.tu} cancer cells remain. That is T cell exhaustion.`);else{const b=cnt(A[1]);say(`Unedited: ${a.tu} cancer cells left and ${a.stem} stem-like T cells. BCL11B-deleted: ${b.tu} cancer cells left and ${b.stem} stem-like T cells.`)}btn(ctl,two?'Answer the question':'Answer two questions',()=>{ctl.innerHTML='';quiz(qz,two?[{q:'Why did the BCL11B-deleted T cells do better?',o:['They kept their stemness and killing ability longer, so they resisted exhaustion','They shrank the tumor without killing any cells','They removed PD-L1 from the tumor cells'],a:0,w:'Yes. Keeping cells like these fit could help therapies such as CAR-T last longer. It is an active area of research.'}]:[{q:'What makes stem-like T cells valuable?',o:['They kill faster than any other cell','They renew themselves and keep producing fresh effector T cells','They turn into cancer cells'],a:1,w:'Right. They are a renewable reserve.'},{q:'What is T cell exhaustion?',o:['T cells sleeping at night','T cells losing their ability to kill after long exposure to the tumor','T cells dividing too much'],a:1,w:'Yes. Constant fighting wears T cells down. They lose function and carry brakes such as PD-1.'}],win)},1);btn(ctl,'Run again',go)};
+ A=two?[mk(0,'wt',1),mk(1,'ko',0)]:[mk(0,'wt',1)];
+ if(two)btn(ctl,'Delete BCL11B with CRISPR',e=>{cut=true;e.currentTarget.disabled=true;say('The scissors are guided to one gene only.')},1);else btn(ctl,'Start the experiment',go,1);
+ loop((dt,n)=>{if(run){const d=dt*SPD;t+=d;ht+=d;A.forEach(l=>upd(l,d,n));if(ht>=.25){ht=0;A.forEach(l=>l.hi.push(cnt(l).tu))}if(t>=RUN)fin()}if(cut&&k<1){k=Math.min(1,k+dt/2.6);if(k>=1){cut=false;ctl.innerHTML='';say('BCL11B is gone from the edited T cells. Time for a fair test.');btn(ctl,'Run side by side',()=>{k=2;go()},1)}}x.clearRect(0,0,W,H);A.forEach(l=>lane(l,n));if(two&&k<2&&!run)edit(n);chart()})}
+
+/* ---------- 7 single-cell map ---------- */
+function sorter(g){const sm=small(),V=canvas(g,sm?360:640,sm?360:380,'Map of cells from a tumor sample'),x=V.x,leg=div(g,''),ctl=div(g,'ctl'),qz=div(g,'');
+ const GN={EPCAM:'is found on many tumor cells that come from tissue linings (carcinomas).',CD3E:'is part of the T cell receptor complex, found on all T cells.',CD8A:'marks killer (cytotoxic) T cells.',MS4A1:'is also called CD20. It marks B cells, which can make antibodies.',CD68:'marks macrophages, the "big eaters".',PDCD1:'makes PD-1, the off switch from level 3. About half of the killer T cells light up. They may be exhausted.'};
+ const TY=[['tumor','Tumor cells',.23,.34,.07,70,'#8a6bd1',{EPCAM:.9}],['cd8','Killer T cells',.72,.3,.05,46,'#2e86c1',{CD3E:.85,CD8A:.85,PDCD1:-1}],['cd4','Helper T cells',.82,.64,.05,40,'#1fa68c',{CD3E:.85}],['b','B cells',.5,.8,.05,34,'#c9640f',{MS4A1:.9}],['mac','Macrophages',.19,.78,.055,40,'#a8431a',{CD68:.9}]];
+ const TK=[['tumor','Tap the <b>tumor cells</b>.','Color by EPCAM first.'],['b','Tap the <b>B cells</b>.','B cells carry MS4A1.'],['mac','Tap the <b>macrophages</b>.','Macrophages carry CD68.'],['cd8','Two groups carry CD3E, so both are T cells. Tap the <b>killer T cells</b>.','Killer T cells also carry CD8A.'],['cd4','Last one. Tap the <b>helper T cells</b>.','They have CD3E but not CD8A.']];
+ const ce=[];TY.forEach(t=>{for(let i=0;i<t[5]*(sm?.75:1);i++){const e={};for(const k in GN){const m=t[7][k]===-1?(i%2?.85:.05):t[7][k]||.04;e[k]=cl(m+ga()*.1)}ce.push({t,e,gx:t[2]+ga()*t[4],gy:t[3]+ga()*t[4]*1.1,mx:ga()*.07,my:ga()*.1,p:rnd(0,6)})}});ce.sort(()=>Math.random()-.5);
+ let st=0,an=0,gene=null,tk=0,nm={};const X=f=>18+f*(V.w-36),Y=f=>22+f*(V.h-44);
+ const genes=()=>{leg.innerHTML=`<p class="note"><b>${gene||'Color the map by a gene.'}</b> ${gene?GN[gene]:'Dark cells are using that gene. Then tap the group you are looking for.'}</p>`;ctl.innerHTML='';for(const k in GN){if(k==='PDCD1'&&tk<5)continue;const b=btn(ctl,k,()=>{gene=gene===k?null:k;genes()});b.className='gene';b.setAttribute('aria-pressed',gene===k)}if(tk>=5)btn(ctl,'Answer three questions',()=>{ctl.innerHTML='';leg.innerHTML='';gene=null;quiz(qz,[{q:'What does single-cell RNA sequencing measure?',o:['The size of each cell','Which genes each individual cell is using','How fast the tumor grows'],a:1,w:'Right. It counts RNA gene by gene, cell by cell: a fingerprint for thousands of cells at once.'},{q:'Why do we need a computer to sort the cells?',o:['The table has thousands of cells by about 20,000 genes, far too much to read by eye','Cells are invisible','Computers can see colors better'],a:0,w:'Yes. Making sense of data at that scale is what computational biologists do.'},{q:'Some killer T cells in the tumor express PD-1. What might that suggest?',o:['They are B cells','They may be exhausted, and a checkpoint inhibitor might help reactivate them','They are healthy tissue cells'],a:1,w:'Yes. Measuring them in patient samples helps researchers understand who may respond to immunotherapy.'}],win)},1)};
+ btn(ctl,'Sequence every cell',()=>{st=1;an=0;ctl.innerHTML='';say('Each cell gets its own barcode, and the machine counts its RNA messages.')},1);say('Every dot is a cell. Right now they all look the same.');
+ const mid=()=>{st=2;say('Now every cell is a long list of numbers. Let the computer place similar cells together.');btn(ctl,'Cluster the cells',()=>{st=3;an=0;ctl.innerHTML='';say('Similar cells drift together.')},1)},ready=()=>{st=4;genes();say(TK[0][1])};
+ V.c.onclick=e=>{if(st!==4||tk>4)return;const p=V.at(e),b=[...TY].sort((a,c)=>Math.hypot(X(a[2])-p.x,Y(a[3])-p.y)-Math.hypot(X(c[2])-p.x,Y(c[3])-p.y))[0];if(Math.hypot(X(b[2])-p.x,Y(b[3])-p.y)>80)return;if(nm[b[0]])return say(`That group is already named. ${TK[tk][1]}`);if(b[0]===TK[tk][0]){nm[b[0]]=1;tk++;gene=null;genes();say(tk<5?`Correct. ${TK[tk][1]}`:'You mapped the tumor\'s immune landscape. Try the bonus gene, PDCD1.')}else miss(`Not that group. ${TK[tk][2]}`,V.c)};
+ loop((dt,n)=>{an+=dt;x.clearRect(0,0,V.w,V.h);if(st<3){const w=sm?180:230,l=V.w/2-w/2,h=V.h*.84;x.fillStyle='#f8eced';x.strokeStyle='#d9b6bc';x.lineWidth=3;x.beginPath();x.moveTo(l,20);x.lineTo(l,20+h-w/2);x.arc(V.w/2,20+h-w/2,w/2,Math.PI,0,true);x.lineTo(l+w,20);x.fill();x.stroke()}
+  ce.forEach((c,i)=>{const mx=V.w/2+c.mx*V.w*(sm?1:.7)+Math.sin(n/900+c.p)*2,my=V.h*.52+c.my*V.h*1.2+Math.cos(n/1100+c.p)*2,k=st<3?0:st>3?1:ez((calm?9:an)/1.7-(i%40)/110),px=mx+(X(c.gx)-mx)*k,py=my+(Y(c.gy)-my)*k;let f=nm[c.t[0]]?c.t[6]:'#9a8f97';if(gene){const v=c.e[gene];f=`rgb(${Math.round(226-196*v)},${Math.round(218-130*v)},${Math.round(222-70*v)})`}if(st===1){const z=an*70-i;if(z>0&&z<12)f=YL;else if(z>=12)f='#7d6f78'}dot(x,px,py,sm?4:5,f)});
+  for(const t of TY)if(nm[t[0]]){const px=X(t[2]),py=Y(t[3]-t[4]*2.9);x.font='700 15px "Atkinson Hyperlegible",Verdana,sans-serif';const w=x.measureText(t[1]).width+16;x.fillStyle='rgba(255,255,255,.92)';x.fillRect(px-w/2,py-15,w,21);txt(x,t[1],px,py+1,15,t[6],'center')}
+  if(st===1&&an*70>ce.length+14)mid();if(st===3&&(calm||an>2.5))ready()})}
+
+/* ---------- 8 CAR-T targets ---------- */
+const svgc=(w,h,s,l)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`,tx=(x,y,s,z=14,an='middle',w=700)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${an}" font-weight="${w}">${s}</text>`;
+function target(g){const TS=['Tumor','Brain','Heart','Lung','Liver','Kidney','Blood'],W=360,ch=v=>svgc(W,210,[0,50,100].map(y=>`<path d="M14 ${172-y*1.3}H352" stroke="#eddcde"/>`).join('')+v.map((q,i)=>`<rect x="${18+i*48}" y="${172-q*1.3}" width="38" height="${q*1.3}" rx="4" fill="${i?'#a99aa0':PC}"/>`+tx(37+i*48,190,TS[i],13,'middle',i?400:700)).join('')+tx(14,16,'How much of the target each tissue makes',13,'start',400)+'<g class="tc"></g>',TS.map((t,i)=>t+' '+v[i]).join(', ')),car=v=>b=>{b.querySelector('.tc').innerHTML=v.map((q,i)=>q>15?`<g transform="translate(${37+i*48} ${Math.max(34,172-q*1.3-14)})"><g class="land" style="animation-delay:${i*90}ms"><circle r="12" fill="${TB}" stroke="${TE}" stroke-width="2"/><path d="M0 12v7M-5 11l-3 6M5 11l3 6" stroke="${TE}" stroke-width="2.5"/>${i?`<text y="5" text-anchor="middle" font-size="15" font-weight="700" style="fill:#fff">!</text>`:''}</g></g>`:'').join('')};
+ const Q=[[[92,8,85,20,15,10,5],'Gene A (whole gene)','Is Gene A a good CAR-T target?',['Yes, it is very high in the tumor','No, it is too risky'],1,'Gene A is also high in the <b>heart</b>, so CAR-T cells would attack heart tissue. That could be life-threatening. High in the tumor is not enough.'],
+  [[88,3,2,4,2,3,1],'Gene B, exon 7b (a tumor-specific splice variant)','Is exon 7b of Gene B a good CAR-T target?',['Yes, it is a promising target','No, it is too risky'],0,'This exon is made almost only by the tumor. Healthy tissues make Gene B too, but they skip exon 7b.'],
+  [[9,2,1,3,2,1,1],'Gene C (whole gene)','Is Gene C a good CAR-T target?',['Yes, it is safe because normal tissues do not make it','No, it is not a useful target'],1,'It is safe, but the tumor barely makes it either, so CAR-T cells have little to recognize. A target must be specific <i>and</i> abundant.'],
+  [[76,6,4,9,3,5,2],'Gene D, extra domain (alternative splicing)','Which statement is correct?',['The tumor makes a version of Gene D that most normal tissues do not','Gene D is dangerous because every tissue makes some of it','Splicing changes only RNA, so it cannot create a CAR-T target'],0,`Right. Small traces in normal tissue are weighed against the strong tumor signal. A real example is a splice variant of <b>fibronectin</b>, which our collaborators targeted with CAR-T cells (${pm(33355188,'read the study')}).`]];
+ quiz(div(g,''),Q.map(([v,n,q,o,a,w])=>({pre:`<p style="margin:0 0 6px"><b>Candidate: ${n}</b></p>${ch(v)}`,q,o,a,w,yes:car(v),nx:'Next candidate',no:{[1-a]:n[5]==='C'?'Look at the tumor bar. Is there enough for a T cell to find?':'Compare the tumor bar with every healthy organ.'}})),win)}
+
+/* ---------- 9 survival ---------- */
+function survival(g){const ch=(hi,lo)=>{const p=(v,c)=>{let d='M34 16';v.forEach((s,i)=>d+=`H${34+316*(3+i*55/v.length)/60}V${16+150*(1-s)}`);return`<path d="${d}H350" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`};return svgc(360,216,[1,.5,0].map(y=>`<path d="M34 ${166-y*150}H350" stroke="#eddcde"/>`+tx(30,171-y*150,y*100+'%',12,'end',400)).join('')+[0,12,24,36,48,60].map(m=>tx(34+316*m/60,184,m,13,'middle',400)).join('')+tx(192,206,'Months after diagnosis',14,'middle',400)+p(lo,'#1f8f7c')+p(hi,'#e08e2b'),'Survival curves for high and low pathway scores')+'<div class="key"><span style="--c:#e08e2b">High pathway score</span><span style="--c:#1f8f7c">Low pathway score</span></div>'};
+ const Q=[['Pathway 1: T cell activation',[.97,.94,.92,.9,.87,.85,.83,.8,.78],[.92,.82,.72,.63,.55,.48,.42,.37,.33],['High T cell activation is linked to longer survival','High T cell activation is linked to shorter survival','No difference between the groups'],0,'The orange curve stays well above the teal one. In many cancers, tumors with active T cells respond better, which is why immunotherapy tries to boost them.'],
+  ['Pathway 2: immune suppression',[.9,.78,.66,.56,.47,.4,.34,.29,.25],[.97,.93,.9,.86,.82,.79,.76,.73,.7],['High immune suppression is linked to longer survival','High immune suppression is linked to shorter survival','No difference between the groups'],1,'The high-score group drops faster. Finding the regulators behind this suppression is one of our lab\'s main aims.'],
+  ['Pathway 3: a housekeeping pathway',[.95,.88,.8,.73,.66,.6,.55,.51,.47],[.94,.87,.8,.74,.67,.61,.55,.5,.47],['High scores are linked to longer survival','High scores are linked to shorter survival','No clear difference between the groups'],2,'The curves overlap almost completely. Most pathways look like this, which is why we test many and correct for multiple testing before trusting a hit.']];
+ quiz(div(g,''),Q.map(([n,h,l,o,a,w])=>({pre:`<p style="margin:0 0 6px"><b>${n}</b></p>${ch(h,l)}`,q:'What does this plot suggest?',o,a,w,nx:'Next pathway',no:[0,1,2].map(()=>'Compare the orange and teal curves. Which one stays higher, and by how much?')})),win)}
+
+/* ---------- 10 batch effects ---------- */
+function batch(g){const V=canvas(g,small()?360:600,300,'PCA plot of tumor and normal samples from two labs'),x=V.x;div(g,'key',`<span style="--c:${PC}">Tumor</span><span style="--c:#e08e2b">Normal</span><b style="font-weight:700">Circle: Lab A. Triangle: Lab B.</b>`);const P=[];for(let l=0;l<2;l++)for(let t=0;t<2;t++)for(let i=0;i<9;i++)P.push({l,t,a:cl(ga()*.055,-.12,.12),b:cl(ga()*.075,-.15,.15)});let k=0,go=false,done=null;
+ loop(dt=>{if(go){k=Math.min(1,k+dt/(calm?.01:2));if(k>=1){go=false;done()}}const u=ez(k);x.clearRect(0,0,V.w,V.h);x.strokeStyle='#d9c3c6';x.lineWidth=1.5;x.strokeRect(30,12,V.w-44,V.h-44);txt(x,'PC1',V.w/2,V.h-10,14,'#6b4a52','center');x.save();x.translate(19,V.h/2-10);x.rotate(-Math.PI/2);txt(x,'PC2',0,0,14,'#6b4a52','center');x.restore();for(const p of P){const ax=(p.l?.75:.25)+p.a,ay=(p.t?.7:.3)+p.b,bx=(p.t?.74:.26)+p.a*1.3,by=.5+p.b*1.9+(p.l?.03:-.03),X=30+(V.w-44)*(ax+(bx-ax)*u),Y=12+(V.h-44)*(ay+(by-ay)*u),c=p.t?'#e08e2b':PC;if(p.l){x.beginPath();x.moveTo(X,Y-9);x.lineTo(X+8.5,Y+6.5);x.lineTo(X-8.5,Y+6.5);x.closePath();x.fillStyle=c;x.fill();x.strokeStyle='#fff';x.stroke()}else dot(x,X,Y,7.5,c,'#fff')}});
+ quiz(div(g,''),[{q:'What drives the biggest separation, left versus right?',o:['Biology: tumor versus normal','Batch: which lab measured the samples'],a:1,w:'Yes. Left and right split circles from triangles, which is the lab. Without correction, a tumor versus normal analysis could mostly pick up lab differences.',no:{0:'Look at the shapes on the left and on the right, then at the colors.'},nx:'Apply batch correction',go:sh=>{done=()=>{sh();say('The two labs have been pulled together.')};go=true}},{q:'Is the data now ready to compare tumor with normal?',o:['Yes, samples now group by biology','No, samples still group by lab'],a:0,w:'Right. Circles and triangles are mixed, and the colors sit on opposite sides. The main signal is now biological.',no:{1:'Look again. Are circles and triangles still apart, or are they mixed?'}}],win)}
+
+const lv=/^#level-(\d+)$/.exec(location.hash);if(lv)S.cur=lv[1]-1;S.cur=cl(S.cur|0,0,N-1);open(S.cur);
+}
+</script>
+</body>
+</html>
+{% endraw %}
