@@ -54,6 +54,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
 .welcome h1 { font-family: var(--display); font-weight: 400; font-size: 1.75rem; color: var(--heading); margin: 0 0 1rem; }
 .welcome .hero-img img { border-radius: 4px; }
 @media (max-width: 768px) { .welcome { grid-template-columns: 1fr; } }
+.intro-video { max-width: 860px; margin: 3rem auto 0; }
+.intro-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #0c4145; }
+.intro-video figcaption { text-align: center; font-size: .92rem; color: var(--muted); margin-top: .6rem; }
 
 /* news table (home + news page) */
 table.news { width: 100%; border-collapse: collapse; font-size: .95rem; }
