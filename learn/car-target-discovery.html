@@ -1,0 +1,260 @@
+---
+title: "CAR Target Discovery: A Multiomics Hunt"
+description: Eight short levels on finding new CAR T cell targets with RNA, exon, protein, tissue and single-cell data
+---
+{% raw %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAR Target Discovery: A Multiomics Hunt | {% endraw %}{{ site.title }}{% raw %}</title>
+<meta name="description" content="Eight short levels on finding new CAR T cell targets with RNA, exon, protein, tissue and single-cell data">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--deep:#2a2158;--on:#f7f5ff;--bg:#fff;--ink:#1f1838;--pale:#eeeafa;--main:#5a3fb0;--hot:#ff6f52;--line:#cfc6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:Lexend,"Trebuchet MS",sans-serif}h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;text-wrap:balance}h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}a{color:var(--main)}.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+button{font-size:16px;font-weight:500;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}button:hover{border-color:var(--main)}button:disabled{cursor:default}.ctl button:disabled{opacity:.5}
+button:focus-visible,a:focus-visible,canvas:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.go{background:var(--hot);border-color:var(--hot);color:#2a0b04;font-weight:700;padding:10px 20px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+{% endraw %}
+<style>
+.sh{background:#fff;color:#4a4a4a;box-shadow:0 2px 0 0 #f5f5f5;position:relative;z-index:10;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}.sh nav{max-width:1152px;margin:0 auto;padding:0 24px;display:flex;align-items:center;min-height:64px;flex-wrap:wrap}
+.sh a{color:#4a4a4a;text-decoration:none;padding:.5rem .75rem}.sh .menu a:hover,.sh .menu .active{color:#3273dc;background:#fafafa}.sh .brand{font:400 2rem Quicksand,system-ui,sans-serif;text-transform:uppercase;color:#3a41b8;letter-spacing:.02em;margin-right:1.5rem;padding:0;white-space:nowrap}
+.sh .menu{display:flex;align-items:center;flex:1;flex-wrap:wrap}.sh .burger{display:none;margin-left:auto;background:none;border:0;border-radius:0;width:44px;height:44px;padding:0}.sh .burger span{display:block;height:1px;width:18px;background:#4a4a4a;margin:4px auto}
+.sf{background:#fff;color:#7a7a7a;border-top:1px solid #ededed;padding:24px;text-align:center;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}.sf a{color:#3273dc;text-decoration:none}.sf .gn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:1152px;margin:0 auto 20px;font-size:16px;font-weight:600}
+@media(max-width:1023px){.sh .burger{display:block}.sh .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;padding:.5rem 0 1rem}.sh .menu.open{display:flex}}
+</style>
+<div class="sh"><nav aria-label="Main">
+  <a class="brand" href="{{ '/' | relative_url }}">Shaw Lab</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var o=document.getElementById('site-menu').classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <div class="menu" id="site-menu">{% for item in site.data.nav %}<a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} class="active"{% endif %}>{{ item.title }}</a>{% endfor %}</div>
+</nav></div>
+{% raw %}
+<style>
+#hero{background:var(--deep);color:var(--on);padding-bottom:0}
+#hero h1{max-width:24ch}#hero .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}#hero .top>div{flex:1 1 420px}.tv{flex:0 1 500px;margin:0}.tv video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#3c1220}.tv figcaption{font-size:15px;color:#e2dcf6;margin-top:6px;text-align:center}@media(max-width:860px){.tv{flex-basis:100%}}
+#hero p{margin:12px 0 0;font-size:18px;color:#e2dcf6}
+#map{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}#map .stop{cursor:pointer}#map .stop:hover .ring{stroke:#fff}
+#nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:2px 0 0}
+#nav button{background:none;border:0;border-radius:10px 10px 0 0;color:#e2dcf6;padding:8px 2px 10px;font-size:14.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:6px}
+#nav button:hover{background:#ffffff1f}#nav button[aria-current=true]{background:var(--bg);color:var(--ink);font-weight:700}
+.pips{display:flex;gap:3px}.pips i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.5}.pips i.on{background:var(--hot);border-color:var(--hot);opacity:1}
+#tee{pointer-events:none;transition:transform .9s cubic-bezier(.5,0,.3,1)}#tee .b{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+#tee .lid{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media(max-width:900px){#nav{display:flex;overflow-x:auto;scrollbar-width:thin}#nav button{flex:0 0 96px}}
+</style>
+<header id="hero" class="band"><div class="in">
+ <div class="top"><div><h1>CAR Target Discovery: A Multiomics Hunt</h1><p>A CAR T cell can attack only what you point it at. Start with thousands of genes, use one layer of data after another, and find a target that is safe enough to test.</p></div><button class="go" id="start">Start at level 1</button></div>
+ <svg id="map" viewBox="0 0 1240 236" role="img" aria-label="Eight stops along a narrowing funnel. Many candidates enter on the left and few leave on the right"></svg>
+ <nav id="nav" aria-label="Levels"></nav>
+</div></header>
+
+<style>
+#stage{padding-top:clamp(20px,3vw,36px)}#stage .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}
+#kind{color:var(--main);font-weight:700;margin:0 0 4px}#lead{font-size:18px}
+dl{margin:18px 0 0;display:grid;gap:12px}dt{font-family:Lexend,sans-serif;font-weight:700;font-size:15px;color:var(--main)}dd{margin:0}#stage dd a,#after a,#file a{font-weight:700}
+#board{background:var(--pale);border-radius:22px;padding:clamp(14px,2vw,24px)}#board.won{box-shadow:inset 0 0 0 3px var(--main)}
+#task{font-family:Lexend,sans-serif;font-weight:500;font-size:18px;line-height:1.4;margin:0 0 12px}
+#say{min-height:52px;margin:14px 0 0;display:flex;gap:10px;align-items:flex-start;max-width:none}#say svg{flex:none;width:44px;height:44px}#say span{padding-top:8px}
+#after{margin-top:12px;border-top:2px solid var(--line);padding-top:14px}#after p{max-width:none}.row{display:flex;flex-wrap:wrap;gap:10px}
+.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#g canvas{display:block;width:100%;height:auto;border-radius:14px;background:#fffeff;touch-action:manipulation}
+.hud{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:8px;font-size:15px;font-weight:700}.hud span{background:#fff;border-radius:99px;padding:3px 12px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:10px 0}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:-1px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.note{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0 0;max-width:none}
+.q{font-family:Lexend,sans-serif;font-weight:500;font-size:17px;line-height:1.4;margin:14px 0 10px;max-width:none}.opts{display:grid;gap:8px}.opts button{text-align:left;font:16px/1.4 "Atkinson Hyperlegible",Verdana,sans-serif;padding:10px 14px}
+.opts .yes{background:#e3f4ea!important;border-color:#2c8a57!important;font-weight:700}.opts .no{opacity:.45;text-decoration:line-through}
+.gene{padding:6px 12px}.gene[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+#g .ch{display:block;width:100%;height:auto;background:#fff;border-radius:14px}#g .ch text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif;fill:var(--ink)}
+.land{animation:land .8s both}@keyframes land{from{transform:translateY(-120px);opacity:0}}
+@media(max-width:860px){#stage .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="stage" class="band"><div class="in">
+ <section aria-labelledby="ttl"><p id="kind"></p><h2 id="ttl" tabindex="-1"></h2><p id="lead"></p><dl><div><dt>The key idea</dt><dd id="idea"></dd></div><div><dt id="lt"></dt><dd id="lab"></dd></div></dl></section>
+ <section id="board" aria-label="Activity"><p id="task"></p><div id="g"></div><p id="say" aria-live="polite"></p>
+  <div id="after" hidden><h3>What this leaves open</h3><p id="open"></p><div class="row"><button class="go" id="next"></button><button id="again">Play this level again</button></div></div></section>
+</div></main>
+
+<style>
+#file{background:var(--deep);color:var(--on)}#file p{color:#e2dcf6}#file a{color:#9fd3f5}#score{font:500 18px Lexend,sans-serif}
+#notes{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:2px 28px}#notes li{border-top:1px solid #ffffff3d;padding:10px 0;color:#b3a8dc}#notes li.on{color:#fff}#notes b{font-family:Lexend,sans-serif;display:block}#notes .on b{color:#9fd3f5}
+</style>
+<section id="file" class="band"><div class="in"><h2>Your field notes</h2><p id="score"></p><ol id="notes"></ol>
+<p style="margin-top:22px;font-size:15px">The puzzles use made-up data for teaching. The numbers under “In our study with St. Jude” come from the published paper. The targets named here are research candidates and not approved treatments.</p></div></section>
+
+<style>.gw{animation:gw .8s both;transform-box:fill-box;transform-origin:50% 100%}@keyframes gw{from{transform:scaleY(0)}}</style>
+{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/cancer-systems-immunology/' | relative_url }}">&larr; Cancer Systems Immunology</a><a href="{{ '/learn/' | relative_url }}">All games</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}",CAR_URL="{{ '/learn/car-target-discovery/' | relative_url }}";</script>
+{% raw %}<script>
+{
+const R_=RESEARCH_URL,S_=SOFTWARE_URL,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<640;
+const pm=(id,t)=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${id}/">${t}</a>`;
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],ga=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random()),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=u=>{u=cl(u);return u*u*(3-2*u)};
+const PC='#9b7fd9',PE='#6b4fb3',PN='#45307f',TB='#4aa3df',TE='#1f6fa8',GY='#b8bcc8',GE='#8a8f9c',PK='#f3b8c6',PKE='#d98aa0',PKN='#b25a76',OR='#e59866',ORE='#ba4a00',GR='#58d68d',GRE='#1e8449',YL='#f1c40f',RED='#c0392b';
+const teeArt=[0,1,2,3,4,5,6,7].map(i=>`<g transform="rotate(${i*45+22})"><path d="M0-20V-27" stroke="#1f6fa8" stroke-width="3.5"/><path d="M0-27L-5-34M0-27L5-34" stroke="#f2b632" stroke-width="3.5" stroke-linecap="round"/></g>`).join('')+'<circle r="21" fill="#4aa3df"/><path d="M-8 19A21 21 0 0 0 19-8Q14 12-8 19Z" fill="#2c80ba"/><circle cx="-9" cy="-12" r="4" fill="#b9e0f8"/><g class="lid"><ellipse cx="-6" cy="-3" rx="4.5" ry="6" fill="#fff"/><ellipse cx="8" cy="-3" rx="4.5" ry="6" fill="#fff"/><circle cx="-5" cy="-2" r="2.4" fill="#12292c"/><circle cx="9" cy="-2" r="2.4" fill="#12292c"/></g><path d="M-4 8q5 5 10 0" stroke="#12292c" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+const face=`<svg viewBox="-36 -36 72 72" aria-hidden="true">${teeArt}</svg>`;
+
+const pmc=(id,t)=>pm(id,t),ST=pmc(38702309,'Nature Communications, 2024');
+const L=[
+{n:'CAR',k:'What a CAR is',t:'Build the receptor, from the outside in',
+ lead:'A chimeric antigen receptor, or CAR, is a receptor made in the lab and added to a patient\'s own T cells. It lets a T cell recognize a target that it would normally miss.',
+ idea:'The binder sees only one target. Everything after this level is about choosing that target well.',
+ lab:`For this study, T cells were given a CAR with a binder for the protein COL11A1, a CD28 booster and a CD3-zeta signal (${ST}).`,
+ task:'Tap the four parts in order, starting outside the cell and ending inside it.',
+ note:'A CAR links one target outside to an attack signal inside.',open:'The receptor works. But what should it look for? Start with the largest data set: RNA.',g:build},
+{n:'RNA',k:'Transcriptomics',t:'Compare tumors with healthy tissue',
+ lead:'RNA sequencing counts which genes each sample is using. Put thousands of tumor and healthy samples side by side, and the tumor-specific genes stand out.',
+ idea:'A useful candidate is high in tumors and low in healthy tissue. On this plot, that is one corner.',
+ lab:`We compared 1,532 childhood tumor samples with 7,460 healthy tissue samples. That left 67,472 exons in 2,273 genes that were enriched in tumors (${ST}).`,
+ task:'Each dot is a gene. Tap the five best candidates.',
+ note:'RNA finds genes that tumors use and healthy tissue does not.',open:'Some good targets are still hidden, because looking at a whole gene averages its pieces together.',g:rna},
+{n:'Exon',k:'Alternative splicing',t:'Look inside the gene',
+ lead:'Genes are built from pieces called exons. Cells can include or skip an exon, which changes the protein. This is called alternative splicing, and tumors often do it differently.',
+ idea:'A gene can look ordinary while one of its exons appears almost only in tumors.',
+ lab:`A real example is the EDB exon of fibronectin. Most of our final candidates were whole genes (148), and 9 came from alternative splicing (${ST}).`,
+ task:'This gene is active in every tissue, so a gene-level search would throw it out. Tap the exon worth rescuing.',
+ note:'Exon-level data reveals targets that whole-gene data hides.',open:'You have a tumor-specific piece of RNA. Can a T cell even touch the protein it makes?',g:exon},
+{n:'Reach',k:'Surface and matrix proteins',t:'Keep only what a T cell can touch',
+ lead:'A standard CAR binds targets outside the cell. A protein hidden in the nucleus or the cell fluid is out of reach, however specific it is.',
+ idea:'Two places are reachable: the cell surface, and the matrix, the mesh of proteins that surrounds cells.',
+ lab:`Keeping only surface and matrix proteins cut the list from 67,472 exons to 3,964, in 249 genes (${ST}).`,
+ task:'Six proteins, drawn where they live. Decide which ones a CAR T cell could reach.',
+ note:'A CAR target must be on the surface or in the matrix.',open:'So far, all of this rests on RNA. Is the protein really there?',g:reach},
+{n:'Protein',k:'Proteomics',t:'Check that the protein is really there',
+ lead:'RNA is the message, and protein is the product. The two do not always match. Mass spectrometry measures the protein itself, in tumors and in healthy tissue.',
+ idea:'The best candidates have protein in the tumor and little or none in healthy tissue.',
+ lab:`Curation and protein data gave 157 candidate genes: 37 in Tier 1, the most tumor-specific, and 120 in Tier 2, which need more study (${ST}).`,
+ task:'Compare the RNA and the protein for each candidate, then sort it.',
+ note:'Protein data confirms, or overturns, what RNA suggests.',open:'Strong in the tumor is only half the question. What about every other organ in the body?',g:protein},
+{n:'Safety',k:'Healthy tissue atlas',t:'Scan the whole body first',
+ lead:'CAR T cells travel everywhere. If a vital organ carries even a little of the target, they may attack it.',
+ idea:'This is called on-target, off-tumor toxicity. A careful scan of healthy organs comes before any patient is treated.',
+ lab:`The risk is real. In 2010, doctors reported that a patient died after receiving CAR T cells against ERBB2. They suspected the cells had reacted to low levels of ERBB2 in the lungs (${pm(20179677,'Molecular Therapy, 2010')}).`,lt:'Why it matters',
+ task:'Tap every organ to measure the target there. Then make the call.',
+ note:'Check every vital organ, including for low levels.',open:'Your target passed the scan. But does every cancer cell carry it?',g:safety},
+{n:'Coverage',k:'Single-cell data',t:'Leave no cancer cell behind',
+ lead:'Tumors are mixtures. If some cancer cells lack the target, they survive the attack and the tumor can grow back. This is called antigen escape.',
+ idea:'Single-cell data shows which cells carry which target. Two targets together can cover what one misses.',
+ lab:`Researchers used RNA and protein data to search for target pairs in acute myeloid leukemia, because no single target looked as good as CD19 (${pm(29017060,'Cancer Cell, 2017')}).`,lt:'In the field',
+ task:'Turn on up to two targets. Cover at least 95% of the cancer cells without hitting any healthy cell.',
+ note:'Pairs of targets can stop cancer cells from escaping.',open:'On the computer, your choice looks excellent. Now it has to work on real cells.',g:cover},
+{n:'Test',k:'Validation in the lab',t:'Prove that it works, and only where it should',
+ lead:'A list of targets is a set of predictions. To believe one, you need an experiment with the right comparisons, called controls.',
+ idea:'You need to show two things: the CAR T cells kill cells that have the target, and they spare cells that do not.',
+ lab:`CAR T cells against COL11A1 and the EDB exon killed tumor cells and left healthy fibroblasts alone. In mice, COL11A1 CAR T cells extended survival, though tumors eventually came back (${ST}).`,
+ task:'You have four wells. Choose the four experiments that make a convincing test.',
+ note:'Good controls turn a prediction into evidence.',open:`This is how multiomics becomes a therapy idea: many layers of data, each removing wrong answers, then a test. You can explore the real target list at <a href="https://cseminer.stjude.org/">CSE-miner</a>.`,g:test}];
+L.forEach(l=>l.lt=l.lt||'In our study with St. Jude');
+
+/* ---------- frame: state, scoring, hero ---------- */
+let S={cur:0,s:{}};try{const o=JSON.parse(localStorage.getItem('car-target-discovery'));if(o&&o.s)S=o}catch(e){}
+let misses=0,token=0,won=false;const N=L.length;
+const save=()=>{try{localStorage.setItem('car-target-discovery',JSON.stringify(S))}catch(e){}};
+const loop=f=>{const t=token;let p=performance.now();const k=n=>{if(t!==token)return;const dt=Math.min(.05,Math.max(0,(n-p)/1000));p=n;if(f(dt,n)!==false)requestAnimationFrame(k)};requestAnimationFrame(k)};
+const say=m=>$('#say').innerHTML=face+'<span>'+m+'</span>';
+const miss=(m,el)=>{if(won)return;misses++;say(m);if(el){el.classList.remove('bad');void el.getBoundingClientRect();el.classList.add('bad')}};
+const win=m=>{if(won)return;won=true;S.s[S.cur]=Math.max(S.s[S.cur]||0,Math.max(1,3-misses));save();say(m);$('#board').classList.add('won');$('#after').hidden=false;$('#next').textContent=S.cur===N-1?'See your field notes':'Next: '+L[S.cur+1].n;paint()};
+const btn=(box,t,f,go)=>{const b=document.createElement('button');b.textContent=t;if(go)b.className='go';b.onclick=f;box.append(b);return b};
+/* questions: a wrong choice costs a point and can be tried again */
+const quiz=(box,items,end)=>{let i=0;const show=()=>{const q=items[i];box.innerHTML=(q.pre||'')+`<p class="q">${items.length>1?`<small style="display:block;font-size:14px;color:var(--main)">Question ${i+1} of ${items.length}</small>`:''}${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div>`;q.on?.(box)};show();
+ box.onclick=e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const q=items[i];if(+b.dataset.j!==q.a){b.disabled=true;b.classList.add('no');return miss(q.no?.[+b.dataset.j]||'Not quite. Look again and try another answer.',b)}
+  box.querySelectorAll('.opts button').forEach(x=>x.disabled=true);b.classList.add('yes');q.yes?.(box);i++;if(i<items.length){say(q.w);const c=document.createElement('div');c.className='ctl';box.append(c);btn(c,q.nx||'Next question',()=>{q.go?q.go(show):show()},1)}else end(q.w)}};
+const pips=n=>`<span class="pips" aria-hidden="true">${[1,2,3].map(j=>`<i class="${j<=n?'on':''}"></i>`).join('')}</span>`;
+const SX=i=>82+i*154,SY=i=>80;
+{const c=(x,y,r,f,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${s?` stroke="${s}" stroke-width="2"`:''}/>`,G='#f2b632',cel=(x,y,r)=>c(x,y,r,PC,PE)+c(x+r*.1,y,r*.42,PN);
+ const art=[`<path d="M0 0L-15-25M0 0L15-25" stroke="${G}" stroke-width="10" stroke-linecap="round"/><path d="M0 3V14" stroke="#b9a9f2" stroke-width="8"/><path d="M-34 16H34" stroke="#4aa3df" stroke-width="8"/><rect x="-10" y="23" width="20" height="14" rx="5" fill="#ff6f52"/>`,
+  `<path d="M-28-28V28H30" stroke="#e2dcf6" stroke-width="3" fill="none"/>`+[[-18,16],[-10,4],[-2,-4],[4,-14],[14,-22],[-16,-6]].map(p=>c(...p,4,'#a79fd0')).join('')+c(18,16,6,G)+c(26,8,6,G)+c(8,20,6,G),
+  [-32,-18,-4,10,24].map((x,i)=>`<rect x="${x}" y="-12" width="11" height="24" rx="3" fill="${i===3?G:'#a79fd0'}"/>`).join('')+'<path d="M-36 20H38" stroke="#e2dcf6" stroke-width="3"/><path d="M15-34v14m-6-6l6 6 6-6" stroke="#f2b632" stroke-width="3.500" fill="none"/>',
+  c(8,4,26,PC,PE)+c(14,6,11,PE)+[150,180,210].map(a=>{const r=a*Math.PI/180;return`<path d="M${8+26*Math.cos(r)} ${4-26*Math.sin(r)}L${8+36*Math.cos(r)} ${4-36*Math.sin(r)}" stroke="${G}" stroke-width="4"/>`+c(8+38*Math.cos(r),4-38*Math.sin(r),5,G)}).join(''),
+  `<path d="M-32 26H34" stroke="#e2dcf6" stroke-width="3"/>`+[[-26,6],[-16,20],[-6,10],[4,48],[14,14],[24,26]].map(([x,h])=>`<rect x="${x}" y="${26-h}" width="6" height="${h}" rx="2" fill="${h>40?G:'#a79fd0'}"/>`).join(''),
+  `<path d="M0-38L30-27V-2C30 20 14 32 0 38-14 32-30 20-30-2V-27Z" fill="#4fae86" stroke="#e2dcf6" stroke-width="3"/><path d="M-13 0l9 10 17-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+  cel(-14,-12,13)+cel(14,-14,13)+cel(0,12,13)+c(-14,-12,5,G)+c(0,12,5,G)+c(14,-14,5,'#ff6f52')+`<ellipse rx="37" ry="33" fill="none" stroke="#e2dcf6" stroke-width="3" stroke-dasharray="6 5"/>`,
+  `<path d="M-9-32V-6L-26 24Q-30 33-20 33H20Q30 33 26 24L9-6V-32Z" fill="#e2dcf6"/><path d="M-16 8H16L24 25Q26 30 20 30H-20Q-26 30-24 25Z" fill="#ff6f52"/><path d="M-14-32H14" stroke="#e2dcf6" stroke-width="6" stroke-linecap="round"/>`+c(-6,20,4,'#fff')+c(7,16,3,'#fff')];
+ const fn='M-900 132H-40C200 132 300 150 500 160S900 176 1280 180H2100V192H1280C900 196 700 206 500 212S200 240-40 240H-900Z',pw=i=>[46,40,32,24,18,14,11,9][i];
+ $('#map').innerHTML=`<path d="${fn}" fill="#4b3c8c"/><path d="${fn}" fill="none" stroke="#8879c4" stroke-width="3"/>`+[...Array(46)].map((_,i)=>{const st=i%3===0?8:1+i%7,end=Math.min(1240,82+st*154),y0=186+((i*37)%90-45),yE=186+((i*37)%90-45)/45*(st>7?4:pw(Math.min(7,st))*.8),gold=st>7,d=9+st*1.9;return`<circle r="${gold?6:5}" fill="${gold?'#f2b632':'#a79fd0'}"><animate attributeName="cx" values="-320;${end}" dur="${d}s" begin="${-(i*.77)}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y0};${yE}" dur="${d}s" begin="${-(i*.77)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;${gold?1:0}" keyTimes="0;.9;1" dur="${d}s" begin="${-(i*.77)}s" repeatCount="indefinite"/></circle>`}).join('')
+  +L.map((l,i)=>`<g class="stop" data-i="${i}" transform="translate(${SX(i)} ${SY(i)})"><circle class="disc" r="50" fill="#3f3276"/><circle class="ring" r="50" fill="none" stroke="#8879c4" stroke-width="3"/>${art[i]}</g>`).join('').replaceAll('3.500','3.5')+`<g id="tee"><g class="b">${teeArt}</g></g>`}
+function paint(){const nv=$('#nav'),keep=document.activeElement?.dataset?.nav,sl=nv.scrollLeft;
+ nv.innerHTML=L.map((l,i)=>`<button data-nav="${i}" aria-current="${i===S.cur}" aria-label="Level ${i+1}, ${l.n}, ${S.s[i]||0} of 3 points">${l.n}${pips(S.s[i]||0)}</button>`).join('');nv.scrollLeft=sl;if(keep)$(`[data-nav="${keep}"]`).focus({preventScroll:true});
+ document.querySelectorAll('.stop').forEach((s,i)=>{s.querySelector('.disc').setAttribute('fill',S.s[i]?'#5a47a0':'#3f3276');const r=s.querySelector('.ring');r.setAttribute('stroke',i===S.cur?'#f2b632':S.s[i]?'#e2dcf6':'#8879c4');r.setAttribute('stroke-width',i===S.cur?6:3)});
+ $('#tee').style.transform=`translate(${SX(S.cur)}px,${SY(S.cur)+106}px)`;
+ const n=Object.keys(S.s).length,p=Object.values(S.s).reduce((a,b)=>a+b,0);$('#score').textContent=n?`${n} of ${N} levels done, ${p} of ${N*3} points${n===N?(p>=20?'. You are ready to hunt real targets.':'. You followed the whole hunt.'):''}`:'Finish a level to add its lesson here.';
+ $('#notes').innerHTML=L.map((l,i)=>`<li class="${S.s[i]?'on':''}"><b>${i+1}. ${l.n}</b>${S.s[i]?l.note:'Not done yet'}</li>`).join('');$('#start').textContent=n===N?'Start again from zero':n?'Continue at '+L[S.cur].n:'Start at level 1'}
+function open(i,go){S.cur=i;token++;misses=0;won=false;save();const l=L[i];$('#kind').textContent=`Level ${i+1}: ${l.k}`;$('#ttl').textContent=l.t;$('#lead').textContent=l.lead;$('#idea').textContent=l.idea;$('#lt').textContent=l.lt;$('#lab').innerHTML=l.lab;$('#task').textContent=l.task;$('#open').innerHTML=l.open;
+ $('#after').hidden=true;$('#board').classList.remove('won');say('Three points for a clean run. Each wrong answer costs one.');const g=$('#g').cloneNode(false);$('#g').replaceWith(g);l.g(g);paint();
+ const b=$(`[data-nav="${i}"]`),nv=$('#nav');nv.scrollLeft=b.offsetLeft-nv.offsetLeft-nv.clientWidth/2+48;if(go){$('#stage').scrollIntoView({behavior:calm?'auto':'smooth'});$('#ttl').focus({preventScroll:true})}}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)open(+b.dataset.nav)};$('#map').onclick=e=>{const s=e.target.closest('.stop');if(s)open(+s.dataset.i)};
+$('#start').onclick=()=>{if(Object.keys(S.s).length===N){S.s={};open(0,1)}else open(S.cur,1)};$('#again').onclick=()=>open(S.cur,1);$('#next').onclick=()=>S.cur===N-1?$('#file').scrollIntoView({behavior:calm?'auto':'smooth'}):open(S.cur+1,1);
+
+/* canvas with a fixed logical size, sharp on any screen */
+const canvas=(g,w,h,label)=>{const c=document.createElement('canvas'),d=2;c.width=w*d;c.height=h*d;c.setAttribute('role','img');c.setAttribute('aria-label',label);g.append(c);const x=c.getContext('2d');x.scale(d,d);return{c,x,w,h,at:e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*w,y:(e.clientY-r.top)/r.height*h}}}};
+const dot=(x,px,py,r,f,s,w=1.3)=>{x.beginPath();x.arc(px,py,Math.max(0,r),0,7);x.fillStyle=f;x.fill();if(s){x.strokeStyle=s;x.lineWidth=w;x.stroke()}};
+const txt=(x,s,px,py,z,f,al='left',w=700)=>{x.font=`${w} ${z}px "Atkinson Hyperlegible",Verdana,sans-serif`;x.textAlign=al;x.fillStyle=f;x.fillText(s,px,py)};
+const div=(g,c,h='')=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;g.append(d);return d};
+
+const svgc=(w,h,s,l)=>`<svg class="ch" viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${s}</svg>`,tx=(x,y,s,z=14,an='middle',w=700)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${an}" font-weight="${w}">${s}</text>`;
+
+/* ---------- 1 build a CAR ---------- */
+const CLB='#4aa3df',GD='#f2b632',MEM=`<path d="M0 150H360" stroke="#bfe0f5" stroke-width="26"/><path d="M0 141H360M0 159H360" stroke="${CLB}" stroke-width="3" stroke-dasharray="3 5"/>`;
+function build(g){const P=[['Binder','Recognizes the target. It is made from part of an antibody.',`<path d="M180 70L156 34M180 70L204 34" stroke="${GD}" stroke-width="17" stroke-linecap="round"/>`],['Stalk and anchor','Holds the binder up and crosses the membrane.',`<path d="M180 76V170" stroke="#8d7bd8" stroke-width="13" stroke-linecap="round"/>`],['Booster (CD28 or 4-1BB)','Helps the T cell multiply and survive.','<rect x="160" y="178" width="40" height="28" rx="9" fill="#2c9c86"/>'],['Attack signal (CD3-zeta)','Tells the T cell to attack.',`<rect x="160" y="212" width="40" height="36" rx="9" fill="#ff6f52"/>`]];
+ const bx=div(g,''),inf=div(g,'note','The blue band is the T cell\'s membrane. Outside is above it, inside is below.'),ct=div(g,'ctl'),qz=div(g,'');let k=0;
+ const dr=f=>bx.innerHTML=svgc(360,262,`<rect y="150" width="360" height="112" fill="#e7f3fb"/>${MEM}`+tx(12,24,'Outside the cell',14,'start')+tx(12,252,'Inside the T cell',14,'start')+P.map((p,i)=>i<k?`<g class="${i===k-1?'land':''}">${p[2]}</g>`:'').join('')+(f?`<g class="land"><circle cx="180" cy="17" r="16" fill="${PC}" stroke="${PE}" stroke-width="2"/></g><path d="M214 230h46m-12-10l12 10-12 10" stroke="#ff6f52" stroke-width="5" fill="none"/>`+tx(268,235,'Attack!',16,'start'):''),'A T cell membrane with the receptor parts placed so far');dr();
+ [2,0,3,1].forEach(i=>{const b=btn(ct,P[i][0],()=>{if(b.disabled)return;if(i!==k)return miss(k?'Not yet. What comes next, moving inward?':'Start outside. Which part has to touch the target?',b);b.disabled=true;k++;dr(k===4);inf.innerHTML=`<b>${P[i][0]}.</b> ${P[i][1]}`;say(k<4?'Right. Next one in.':'Your CAR is complete.');if(k===4)quiz(qz,[{q:'Which part decides what the CAR T cell attacks?',o:['The attack signal','The binder','The booster'],a:1,w:'Yes. Change the binder and you change the target. So the big question is which target to choose.',no:{0:'That part says "attack", but not what to attack.',2:'That part keeps the T cell going. Which part touches the target?'}}],win)})})}
+
+/* ---------- 2 RNA scatter ---------- */
+function rna(g){const V=canvas(g,small()?360:600,small()?350:370,'Plot of genes: activity in tumors against activity in healthy tissue'),x=V.x,ct=div(g,'ctl'),qz=div(g,'');V.c.style.cursor='pointer';const X=v=>44+v*(V.w-60),Y=v=>V.h-42-v*(V.h-60),P=[];const good=[[.8,.07],[.9,.13],[.72,.11],[.86,.2],[.95,.05]];
+ for(let i=0;i<62;i++){const a=rnd(.05,.93),b=cl(a+ga()*.13,.03,.97);if(a>.6&&b<.34)continue;P.push({a,b})}for(let i=0;i<9;i++)P.push({a:rnd(.05,.5),b:rnd(.5,.95)});good.forEach(q=>P.push({a:q[0],b:q[1],g:1}));let t=0,n=0,done=false;P.forEach((p,i)=>p.t=i*.014);
+ loop(dt=>{t+=dt;x.clearRect(0,0,V.w,V.h);x.strokeStyle='#cfc6e6';x.lineWidth=1.5;x.beginPath();x.moveTo(40,12);x.lineTo(40,V.h-38);x.lineTo(V.w-10,V.h-38);x.stroke();txt(x,'Activity in tumors →',V.w/2,V.h-12,15,'#4a3f6b','center');x.save();x.translate(22,V.h/2);x.rotate(-Math.PI/2);txt(x,'Activity in healthy tissue →',0,0,15,'#4a3f6b','center');x.restore();if(done){x.fillStyle='rgba(242,182,50,.16)';x.fillRect(X(.64),Y(.29),X(1)-X(.64),Y(0)-Y(.29)+2)}for(const p of P){const u=calm?1:ez((t-p.t)/.5);if(!u)continue;const s=p.s?9.5:6.5;dot(x,X(p.a),Y(p.b*u),s*u,p.s?GD:'#a79fc4',p.s?'#8a6200':'#fff',p.s?2.5:1)}});
+ V.c.onclick=e=>{if(done)return;const p=V.at(e),b=[...P].sort((a,c)=>Math.hypot(X(a.a)-p.x,Y(a.b)-p.y)-Math.hypot(X(c.a)-p.x,Y(c.b)-p.y))[0];if(Math.hypot(X(b.a)-p.x,Y(b.b)-p.y)>24||b.s)return;if(!b.g)return miss(b.a<.55?'That gene is not very active in tumors, so a CAR T cell would find little to grab.':'That gene is active in healthy tissue too. CAR T cells would attack both.',V.c);b.s=1;n++;say(n<5?`Good choice. ${5-n} to go.`:'All five found: high in tumors, low in healthy tissue.');if(n===5){done=true;quiz(qz,[{q:'Why compare against so many healthy samples from many tissues?',o:['To make the plot look fuller','Because a CAR T cell can reach any tissue, so every tissue matters','Because healthy samples are easier to sequence'],a:1,w:'Right. A target that is quiet in one healthy tissue may be active in another.'}],win)}}}
+
+/* ---------- 3 exon heatmap ---------- */
+function exon(g){const T=['Tumor','Brain','Heart','Lung','Liver','Kidney'],N=10,K=6,bx=div(g,''),qz=div(g,'');const v=T.map((_,r)=>[...Array(N)].map((_,c)=>c===K?(r?.03+Math.random()*.05:.95):.5+Math.random()*.28)),col=q=>`rgb(${Math.round(240-150*q)},${Math.round(236-176*q)},${Math.round(248-82*q)})`;let sel=-1;
+ const dr=()=>{bx.innerHTML=svgc(360,262,tx(206,16,'Exons of one gene',13)+[...Array(N)].map((_,c)=>tx(76+c*28.5,34,c+1,13,'middle',sel===c?700:400)).join('')+T.map((t,r)=>tx(54,59+r*29,t,13,'end',r?400:700)+v[r].map((q,c)=>`<rect x="${63+c*28.5}" y="${41+r*29}" width="26" height="26" rx="4" fill="${col(q)}"/>`).join('')).join('')+(sel>=0?`<rect x="${61+sel*28.5}" y="38" width="30" height="177" rx="6" fill="none" stroke="#ff6f52" stroke-width="3.5"/>`:'')+tx(62,240,'Skipped',13,'start',400)+[0,.25,.5,.75,1].map((q,i)=>`<rect x="${118+i*24}" y="228" width="24" height="15" fill="${col(q)}"/>`).join('')+tx(246,240,'Very active',13,'start',400)+[...Array(N)].map((_,c)=>`<rect class="ex" data-c="${c}" tabindex="0" role="button" aria-label="Exon ${c+1}" x="${62+c*28.5}" y="20" width="28.5" height="196" fill="#fff" fill-opacity="0" style="cursor:pointer"/>`).join(''),'Heat map of ten exons in tumor and five healthy tissues')};dr();
+ const go=c=>{if(sel>=0)return;if(c!==K)return miss(`Exon ${c+1} is used in healthy tissues too. Look for a column that is dark only in the top row.`,bx);sel=c;dr();say('Exon 7 is in the tumor version of the protein and is skipped almost everywhere else.');quiz(qz,[{q:'Why would a whole-gene search miss this target?',o:['The gene is active everywhere, and averaging hides the one unusual exon','The gene is not active in the tumor','Exons cannot be measured'],a:0,w:'Exactly. That is why we search exon by exon.',no:{1:'Look at the tumor row. Most exons are active.',2:'You just looked at them. What happens when you average them?'}}],win)};
+ bx.onclick=e=>{const r=e.target.closest('.ex');if(r)go(+r.dataset.c)};bx.onkeydown=e=>{const r=e.target.closest?.('.ex');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+r.dataset.c)}}}
+
+/* ---------- 4 reach ---------- */
+function reach(g){const Q=[['GPC3','a protein anchored to the outer surface',1,'s'],['MYCN','a protein that turns genes on, in the nucleus',0,'n'],['Fibronectin (EDB)','a matrix protein that sticks around tumor cells',1,'m'],['Hexokinase 2','an enzyme that processes sugar inside the cell',0,'c'],['COL11A1','a collagen in the matrix around the tumor',1,'m'],['CD276 (B7-H3)','a protein that spans the cell surface',1,'s']];
+ const cell=(w,hit)=>{const gl=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="${GD}" stroke="#8a6200" stroke-width="2"/>`;let s=`<rect width="360" height="220" fill="#fffdfc"/>`;if(w==='m')s+=[0,1,2,3,4].map(i=>`<path d="M${150+i*9} ${16+i*4}C${120-i*8} 80 ${116-i*8} 150 ${150+i*8} ${212-i*3}" stroke="${GD}" stroke-width="3" fill="none" opacity="${.45+i*.12}"/>`).join('');
+  s+=`<circle cx="236" cy="110" r="84" fill="#d9cdf3" stroke="${PE}" stroke-width="5"/><circle cx="252" cy="112" r="36" fill="${PE}"/>`+tx(252,117,'Nucleus',13).replace('<text','<text style="fill:#fff"');if(w==='s')s+=[155,180,205].map(a=>{const r=a*Math.PI/180,c=Math.cos(r),q=-Math.sin(r);return`<path d="M${236+c*78} ${110+q*78}L${236+c*98} ${110+q*98}" stroke="#8a6200" stroke-width="4"/>`+gl(236+c*102,110+q*102)}).join('');if(w==='n')s+=gl(240,92)+gl(264,92)+gl(252,138);if(w==='c')s+=gl(184,84)+gl(186,140)+gl(214,166)+gl(212,54);
+  return svgc(360,220,s+`<g style="transform:translate(${hit===undefined?50:hit?w==='m'?92:98:112}px,110px);transition:transform .7s">${teeArt}</g>`+(hit===0?`<path d="M136 92l26 36M162 92l-26 36" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>`:''),'A tumor cell with the protein marked in gold, and a CAR T cell beside it')};
+ const qz=div(g,'');quiz(qz,Q.map(([n,d,ok,w],i)=>({pre:`<p style="margin:0 0 6px"><b>${n}</b>, ${d}</p><div class="cv">${cell(w)}</div>`,q:'Can a CAR T cell reach it?',o:['Yes, keep it','No, drop it'],a:ok?0:1,w:ok?(w==='m'?'Yes. The matrix is outside the cell, and matrix proteins made up more than half of our candidate genes.':'Yes. It sits on the outside, where the binder can touch it.'):'Right. It is inside, so a standard CAR cannot touch it. Other therapies can sometimes reach it.',no:{[ok?1:0]:ok?'Look where the gold marks are. Is anything between them and the T cell?':'Look where the gold marks are. Could the T cell touch them without getting inside?'},yes:b=>b.querySelector('.cv').innerHTML=cell(w,ok),nx:'Next protein'})),win)}
+
+/* ---------- 5 RNA against protein ---------- */
+function protein(g){const ch=(r,p)=>{const grp=(x0,t,v,f)=>tx(x0+70,22,t,15)+v.map((q,i)=>`<rect x="${x0+14+i*62}" y="${150-q*1.15}" width="48" height="${Math.max(3,q*1.15)}" rx="5" fill="${i?'#a99fb8':f}"/>`+tx(x0+38+i*62,170,['Tumor','Healthy'][i],14,'middle',i?400:700)).join('')+`<path d="M${x0+6} 150H${x0+136}" stroke="#cfc6e6" stroke-width="2"/>`;return svgc(360,184,grp(16,'RNA (message)',r,'#7fb4e8')+grp(200,'Protein (product)',p,PC)+'<path d="M166 96h22m-8-7l8 7-8 7" stroke="#8b80ab" stroke-width="3" fill="none"/>',`RNA tumor ${r[0]}, healthy ${r[1]}. Protein tumor ${p[0]}, healthy ${p[1]}.`)},O=['Top tier: take it forward','Needs more study','Set it aside for now'];
+ const Q=[['Candidate 1',[88,6],[82,2],0,'RNA and protein agree: plenty in the tumor and almost none in healthy tissue.'],['Candidate 2',[90,5],[3,2],2,'The message is there, but the protein is barely made. A CAR T cell would have nothing to grab.'],['Candidate 3',[84,7],[78,38],1,'RNA looked clean, but healthy tissue holds real amounts of the protein. That calls for careful safety studies before going on.']];
+ quiz(div(g,''),Q.map(([n,r,p,a,w])=>({pre:`<p style="margin:0 0 6px"><b>${n}</b></p>${ch(r,p)}`,q:'What should happen to this candidate?',o:O,a,w,no:[0,1,2].map(()=>'Compare the two protein bars. Is it in the tumor? Is it in healthy tissue?'),nx:'Next candidate'})),win)}
+
+/* ---------- 6 body scan ---------- */
+function safety(g){const O=[['Brain',180,34],['Lungs',180,104],['Heart',203,118],['Liver',158,142],['Kidneys',203,162],['Gut',180,184],['Bone marrow',152,250]];const art=['<ellipse rx="21" ry="17"/>','<path d="M-5-20C-26-20-32 2-28 20Q-14 18-5 10ZM5-20C26-20 32 2 28 20Q14 18 5 10Z"/>','<path d="M0 9C-15-2-8-13 0-6 8-13 15-2 0 9Z"/>','<path d="M-22-7Q0-15 20-5 10 11-16 9Z"/>','<path d="M-4-9C8-11 10 9-2 10-8 6 0 2-4-9ZM-42-9C-54-11-56 9-44 10-38 6-46 2-42-9Z"/>','<path d="M-20-9Q0-15 20-9 24 9 0 13-24 9-20-9Z"/>','<rect x="-6" y="-26" width="12" height="52" rx="6"/>'];
+ const R=[{n:'Target A',v:[0,11,2,3,1,2,1],a:1,w:'Right. The level in the lungs is low, but CAR T cells are very sensitive, and lungs are vital. Target A should not go forward without solving that.'},{n:'Target B',v:[1,0,0,2,1,1,0],a:0,w:'Yes. Every vital organ is close to zero. Target B can move on to the next test.'}];
+ const bx=div(g,''),qz=div(g,'');let r=0,sn=new Set();const dr=()=>{const q=R[r];bx.innerHTML=`<p style="margin:0 0 6px"><b>${q.n}</b>: ${sn.size} of 7 organs scanned</p>`+svgc(360,300,`<path d="M180 8a29 29 0 0 1 14 54q2 10 24 14c20 5 24 22 27 50l9 66-15 3-16-62-3 50 2 110h-27l-15-92-15 92h-27l2-110-3-50-16 62-15-3 9-66c3-28 7-45 27-50q22-4 24-14A29 29 0 0 1 180 8Z" fill="#ebe5f7" stroke="#cfc3ea" stroke-width="2"/>`+O.map((o,i)=>{const s=sn.has(i),v=q.v[i],f=!s?'#b7aacf':v>8?'#e0562f':'#4fae86',lf=i%2===0,ly=[34,92,122,142,176,206,250][i];return`<g class="or" data-i="${i}" tabindex="0" role="button" aria-label="${o[0]}${s?', level '+v:''}" style="cursor:pointer"><path d="M${lf?o[1]-(i===6?6:i===0?21:16):o[1]+(i===1?28:i===3?18:8)} ${o[2]}L${lf?104:256} ${ly}" stroke="#a99fc4" stroke-width="1.5"/><g transform="translate(${o[1]} ${o[2]})" fill="${f}" stroke="#fff" stroke-width="2">${art[i]}</g><rect x="${lf?2:258}" y="${ly-18}" width="100" height="36" rx="9" fill="#fff" stroke="${s?f:'#cfc3ea'}" stroke-width="2"/>`+tx(lf?52:308,ly+(s?-2:5),o[0],13)+(s?tx(lf?52:308,ly+13,v>8?`Level ${v}, low but real`.slice(0,8)+', alert':`Level ${v}`,12,'middle',v>8?700:400):'')+'</g>'}).join(''),'A body with seven organs to scan')};dr();
+ const scan=i=>{if(won)return;sn.add(i);dr();const v=R[r].v[i];say(v>8?`${O[i][0]}: level ${v}. That is low compared with the tumor, at 90, but it is not zero.`:`${O[i][0]}: level ${v}, close to nothing.`);if(sn.size===7&&!qz.innerHTML)quiz(qz,[{q:`The tumor level is 90. Should ${R[r].n} go forward?`,o:['Yes, healthy organs look clear','No, a vital organ carries it'],a:R[r].a,w:R[r].w,no:{[1-R[r].a]:'Look at the scan again. Is any organ marked with an alert?'}}],w=>{if(r===R.length-1)return win(w);say(w);const c=div(qz,'ctl');btn(c,'Scan the next target',()=>{r++;sn=new Set();qz.innerHTML='';qz.onclick=null;dr();say('A new target. Scan every organ again.')},1)})};
+ bx.onclick=e=>{const q=e.target.closest('.or');if(q)scan(+q.dataset.i)};bx.onkeydown=e=>{const q=e.target.closest?.('.or');if(q&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=q.dataset.i;scan(+i);bx.querySelector(`[data-i="${i}"]`).focus()}}}
+
+/* ---------- 7 single-cell coverage ---------- */
+function cover(g){const V=canvas(g,small()?360:620,small()?330:340,'Map of single cells: cancer cells in two groups, and healthy cells'),x=V.x,hud=div(g,'hud');hud.style.margin='10px 0 0';const ct=div(g,'ctl'),qz=div(g,''),C=[];const cl3=(n,cx,cy,sd,k)=>{for(let i=0;i<n;i++)C.push({x:cx+ga()*sd,y:cy+ga()*sd*1.25,k,u:i/n,d:0})};cl3(70,.27,.36,.06,0);cl3(50,.5,.7,.055,1);cl3(44,.82,.34,.05,2);
+ const T={A:c=>c.k===0&&c.u<.98,B:c=>c.k===1&&c.u<.97,C:c=>c.k===0&&c.u<.9||c.k===1&&c.u<.9||c.k===2&&c.u<.7,D:c=>c.k===0&&c.u>.4},on=new Set(),hit=c=>[...on].some(k=>T[k](c));let fire=0,t=0,locked=false;
+ loop(dt=>{t+=dt;x.clearRect(0,0,V.w,V.h);for(const[c,l,y]of[[.33,'Cancer cells',.07],[.82,'Healthy cells',.07]])txt(x,l,V.w*c,V.h*y+6,15,'#4a3f6b','center');if(fire)fire+=dt;for(const c of C){const h=hit(c);if(fire>1&&h&&!c.d)c.d=.01;if(c.d)c.d=Math.min(1,c.d+dt*(1.2+c.u));const s=1-c.d;if(s<=0)continue;const px=c.x*V.w,py=c.y*V.h+8;x.globalAlpha=s;dot(x,px,py,(small()?4.5:6)*(1+c.d*.6),c.k===2?'#8fc7a9':PC,h?'#8a6200':'#fff',h?1:1);if(h)dot(x,px,py,(small()?2.3:3),GD);x.globalAlpha=1}});
+ const st=()=>{const a=C.filter(c=>c.k<2),h=C.filter(c=>c.k===2),p=Math.round(a.filter(hit).length/a.length*100),n=h.filter(hit).length;hud.innerHTML=`<span>Cancer cells covered: ${p}%</span><span style="color:${n?RED:GRE}">Healthy cells hit: ${n}</span>`;return[p,n]};
+ const show=()=>{ct.innerHTML='';for(const k in T){const b=btn(ct,'Target '+k,()=>{if(locked)return;if(on.has(k))on.delete(k);else if(on.size>1)return say('Two at most. Turn one off first.');else on.add(k);say('Gold centers show which cells carry a target you have turned on.');show()});b.className='gene';b.setAttribute('aria-pressed',on.has(k));b.disabled=locked}const b=btn(ct,'Send the CAR T cells',()=>{const[p,n]=st();if(n)return miss('Stop. Gold centers on healthy cells mean they would be attacked too.',V.c);if(p<95)return miss(`Only ${p}% are covered. The rest would survive and grow back.`,V.c);locked=true;fire=.01;show();say('Two targets, and almost nowhere to hide.');const tk=token;setTimeout(()=>{if(tk===token)quiz(qz,[{q:'Why did two targets beat one?',o:['Two targets make each T cell twice as fast','Cancer cells that lack one target still carry the other','Two targets cost less'],a:1,w:'Right. In one of our mouse models, the tumor that came back carried less of the target, which is this same problem.'}],win)},calm?100:2600)},1);b.disabled=locked||!on.size;st()};show();say('Gold centers show which cells carry a target you have turned on.')}
+
+/* ---------- 8 controls ---------- */
+function test(g){const E=[['CAR T cells + tumor cells with the target',1,91,'killed'],['Ordinary T cells + the same tumor cells',1,7,''],['CAR T cells + tumor cells with the target gene deleted',1,6,''],['CAR T cells + healthy cells',1,4,''],['Tumor cells with the target, left alone for a month',0],['CAR T cells in an empty well',0]];const bx=div(g,''),ct=div(g,'ctl'),qz=div(g,'');ct.style.display='grid';const pk=[];
+ const well=(i,k,run)=>{const e=E[k],cx=52+i*85.5;let s=`<circle cx="${cx}" cy="58" r="37" fill="${e?'#fff':'#f1edf9'}" stroke="#b9acd9" stroke-width="3" ${e?'':'stroke-dasharray="5 5"'}/>`;if(e){const col=k===3?PK:PC,ed=k===3?PKE:PE;[[-14,-14],[8,-18],[17,2],[-3,4],[-19,9],[7,20]].forEach(([a,b],j)=>{const dead=run&&k===0&&j<5;s+=`<circle cx="${cx+a}" cy="${58+b}" r="8" fill="${col}" stroke="${ed}" stroke-width="1.5" ${dead?'opacity=".15"':''}/>`+(k===0||k===1?`<circle cx="${cx+a}" cy="${58+b}" r="3" fill="${GD}" ${dead?'opacity=".15"':''}/>`:'')});[[-25,-3],[20,-10],[-6,-24],[-5,25]].forEach(([a,b])=>s+=`<circle cx="${cx+a}" cy="${58+b}" r="5" fill="${k===1?'#9fb6c6':CLB}" stroke="${k===1?'#6e8698':TE}" stroke-width="2"/>`)}if(run)s+=`<rect x="${cx-22}" y="${214-e[2]*.78}" width="44" height="${e[2]*.78}" rx="5" fill="${k?'#a99fb8':'#ff6f52'}" class="gw" style="animation-delay:${i*.2}s"/>`+tx(cx,207-e[2]*.78,e[2]+'%',15);return s+tx(cx,112,'Well '+(i+1),13)};
+ const dr=run=>bx.innerHTML=svgc(360,run?238:124,[0,1,2,3].map(i=>well(i,pk[i],run)).join('')+(run?'<path d="M14 214H346" stroke="#b9acd9" stroke-width="2"/>'+tx(180,233,'Cells killed',14,'middle',400):''),run?'Results: 91, 7, 6 and 4 percent of cells killed, by experiment':'Four wells');dr();
+ const er=['','','','','Time alone tells you nothing about your T cells. What comparison do you need?','With no target cells in the well, there is nothing to measure. What comparison do you need?'];
+ E.map((_,i)=>i).sort((a,b)=>[3,0,5,2,4,1][a]-[3,0,5,2,4,1][b]).forEach(i=>{const b=btn(ct,E[i][0],()=>{if(b.disabled||pk.length>3)return;if(!E[i][1])return miss(er[i],b);b.disabled=true;pk.push(i);dr();say(['This is the main test: does it work?','Good control. It shows that the CAR does the work, not just any T cell.','Strong control. It shows that the killing depends on your target.','Essential. It shows that healthy cells are spared.'][i]);if(pk.length===4){ct.innerHTML='';btn(ct,'Run the experiment',()=>{ct.innerHTML='';pk.sort();dr(1);say('Only one well shows real killing: CAR T cells meeting their target.');quiz(qz,[{q:'What should come next?',o:['Treat patients right away','Test it in animal models, then run careful safety trials in people','Nothing, the work is finished'],a:1,w:'Right. Each step can still overturn the idea, and that is what keeps patients safe.',no:{0:'A dish is not a body. What has to be checked first?',2:'A dish is not a body. What has to be checked next?'}}],win)},1)}});b.style.textAlign='left'})}
+
+const lv=/^#level-(\d+)$/.exec(location.hash);if(lv)S.cur=lv[1]-1;S.cur=cl(S.cur|0,0,N-1);open(S.cur);
+}
+</script>
+</body>
+</html>
+{% endraw %}

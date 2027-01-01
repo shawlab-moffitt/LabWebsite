@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible,canvas:focus-visible,[tabindex]:focus-visib
 {% raw %}
 <style>
 #hero{background:var(--deep);color:var(--on);padding-bottom:0}
-#hero h1{max-width:24ch}#hero .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}#hero .top>div{flex:1 1 420px}
+#hero h1{max-width:24ch}#hero .top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}#hero .top>div{flex:1 1 420px}#start{margin-top:18px}#hero .top{align-items:center}.tv{flex:0 1 500px;margin:0}.tv video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#3c1220}.tv figcaption{font-size:15px;color:#f6d9dc;margin-top:6px;text-align:center}@media(max-width:860px){.tv{flex-basis:100%}}
 #hero p{margin:12px 0 0;font-size:18px;color:#f6d9dc}
 #map{display:block;width:100%;height:auto;margin-top:10px;overflow:visible}#map .stop{cursor:pointer}#map .stop:hover .ring{stroke:#fff}
 #nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:2px 0 0}
@@ -51,7 +51,8 @@ button:focus-visible,a:focus-visible,canvas:focus-visible,[tabindex]:focus-visib
 @media(max-width:900px){#nav{display:flex;overflow-x:auto;scrollbar-width:thin}#nav button{flex:0 0 96px}}
 </style>
 <header id="hero" class="band"><div class="in">
- <div class="top"><div><h1>Introduction to Cancer Systems Immunology</h1><p>Follow Tee, a T cell, through ten levels: how cancer starts, how the immune system fights it, and how data show us who is winning.</p></div><button class="go" id="start">Start at level 1</button></div>
+ <div class="top"><div><h1>Introduction to Cancer Systems Immunology</h1><p>Follow Tee, a T cell, through ten levels: how cancer starts, how the immune system fights it, and how data show us who is winning.</p><button class="go" id="start">Start at level 1</button></div><figure class="tv">{% endraw %}<video controls playsinline preload="none" width="1280" height="720" poster="{{ '/assets/video/cancer-systems-immunology-poster.jpg' | relative_url }}" aria-label="Video introduction to Cancer Systems Immunology">
+   <source src="{{ '/assets/video/cancer-systems-immunology.mp4' | relative_url }}" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{{ '/assets/video/cancer-systems-immunology.vtt' | relative_url }}"></video>{% raw %}<figcaption>Watch the introduction first (2:40), or jump straight in.</figcaption></figure></div>
  <svg id="map" viewBox="0 0 1240 236" role="img" aria-label="Ten stops along a blood vessel, from a growing tumor on the left to patient data on the right"></svg>
  <nav id="nav" aria-label="Levels"></nav>
 </div></header>
@@ -89,8 +90,8 @@ dl{margin:18px 0 0;display:grid;gap:12px}dt{font-family:Lexend,sans-serif;font-w
 <section id="file" class="band"><div class="in"><h2>Your field notes</h2><p id="score"></p><ol id="notes"></ol>
 <p style="margin-top:22px;font-size:15px">These are simplified models for teaching, and the numbers are illustrative. Reprogramming macrophages by blocking ER stress, and editing BCL11B to improve T cells, are research ideas and not established treatments.</p></div></section>
 
-{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">&larr; Systems Biology Tech Lab</a><a href="{{ '/learn/' | relative_url }}">All games</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
-<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}";</script>
+{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">&larr; Systems Biology Tech Lab</a><a href="{{ '/learn/' | relative_url }}">All games</a><a href="{{ '/learn/car-target-discovery/' | relative_url }}">Next: CAR Target Discovery &rarr;</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}",CAR_URL="{{ '/learn/car-target-discovery/' | relative_url }}";</script>
 {% raw %}<script>
 {
 const R_=RESEARCH_URL,S_=SOFTWARE_URL,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<640;
@@ -148,7 +149,7 @@ const L=[
  idea:'A good target is high in the tumor and absent from healthy organs. Otherwise the CAR-T cells attack normal tissue too.',
  lt:'In our lab',lab:`Tumors often splice genes differently, making pieces of protein that healthy cells skip. Searching exon by exon is how we found new candidate targets for pediatric solid and brain tumors (${pm(38702309,'read the study')}).`,
  task:'Judge four candidates. The CAR-T cells will land wherever they find enough of the target.',
- note:'A CAR-T target must be abundant in the tumor and absent elsewhere.',open:'A target can look perfect in the lab. Whether it matters for patients shows up only in their outcomes.',g:target},
+ note:'A CAR-T target must be abundant in the tumor and absent elsewhere.',open:`Finding that target is a hunt of its own. Try it in <a href="${CAR_URL}">CAR Target Discovery</a>, or go on to see how patients do.`,g:target},
 {n:'Survival',k:'From pathways to patients',t:'Read a survival curve',
  lead:'Patients can be split into two groups by how active a biological pathway is in their tumor. A survival curve then shows what share of each group is still alive over time.',
  idea:'If one curve stays higher, that group tends to live longer. This shows a link, not a cause.',
@@ -189,8 +190,8 @@ const SX=i=>62+i*124,SY=i=>104+Math.sin(i*1.15)*16;
   `<circle r="30" fill="none" stroke="#fff" stroke-width="4"/><path d="M0-40V-20M0 20V40M-40 0H-20M20 0H40" stroke="#fff" stroke-width="4"/>`+cel(0,0,14,PC,PE,PN),
   `<path d="M-38-32V30H38" stroke="#f6d9dc" stroke-width="3" fill="none"/><path d="M-36-30H-18V-22H2V-14H22V-8H38" stroke="#9fd3f5" stroke-width="4.500" fill="none"/><path d="M-36-30H-24V-10H-8V6H12V18H38" stroke="${YL}" stroke-width="4.500" fill="none"/>`,
   [[-26,-18],[-14,-26],[-30,-4]].map(p=>c(...p,6,'#9fd3f5')).join('')+[[-24,18],[-12,26]].map(p=>c(...p,6,YL)).join('')+[[18,-20,'#9fd3f5'],[30,-8,'#9fd3f5'],[16,16,YL],[30,24,YL]].map(([x,y,f])=>`<path d="M${x} ${y-7}l7 12h-14z" fill="${f}"/>`).join('')];
- let d='M-60 190C100 150 200 226 330 196S560 160 690 192 900 226 1020 194 1200 170 1300 196';
- $('#map').innerHTML=`<path d="${d}" stroke="#a63347" stroke-width="64" fill="none"/><path d="${d}" stroke="#c94b5d" stroke-width="44" fill="none"/>`+[...Array(16)].map((_,i)=>`<ellipse rx="13" ry="8" fill="#a63347"><animateMotion dur="${26}s" begin="${-i*1.625}s" repeatCount="indefinite" path="${d}"/></ellipse>`).join('')
+ let d='M-900 190H-60C100 150 200 226 330 196S560 160 690 192 900 226 1020 194 1200 170 1300 196H2100';
+ $('#map').innerHTML=`<path d="${d}" stroke="#a63347" stroke-width="64" fill="none"/><path d="${d}" stroke="#c94b5d" stroke-width="44" fill="none"/>`+[...Array(35)].map((_,i)=>`<ellipse rx="13" ry="8" fill="#a63347"><animateMotion dur="57s" begin="${-i*1.625}s" repeatCount="indefinite" path="${d}"/></ellipse>`).join('')
   +L.map((l,i)=>`<g class="stop" data-i="${i}" transform="translate(${SX(i)} ${SY(i)})"><path d="M0 50V84" stroke="#f6d9dc" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle class="disc" r="50" fill="#6d2a3c"/><circle class="ring" r="50" fill="none" stroke="#b86a7a" stroke-width="3"/>${art[i]}</g>`).join('').replaceAll('3.500','3.5').replaceAll('4.500','4.5')+`<g id="tee"><g class="b">${teeArt}</g></g>`}
 function paint(){const nv=$('#nav'),keep=document.activeElement?.dataset?.nav,sl=nv.scrollLeft;
  nv.innerHTML=L.map((l,i)=>`<button data-nav="${i}" aria-current="${i===S.cur}" aria-label="Level ${i+1}, ${l.n}, ${S.s[i]||0} of 3 points">${l.n}${pips(S.s[i]||0)}</button>`).join('');nv.scrollLeft=sl;if(keep)$(`[data-nav="${keep}"]`).focus({preventScroll:true});

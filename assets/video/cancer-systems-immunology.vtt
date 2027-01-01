@@ -1,0 +1,186 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:04.062
+Inside every tumor, a battle is going on.
+
+2
+00:00:04.402 --> 00:00:08.373
+Cancer cells are trying to grow. Immune
+cells are trying to stop them.
+
+3
+00:00:08.713 --> 00:00:11.003
+Who is winning, and can we change the
+outcome?
+
+4
+00:00:11.343 --> 00:00:14.680
+That is what we study, in cancer systems
+immunology.
+
+5
+00:00:16.470 --> 00:00:20.579
+It starts with a single cell. One mutation
+jams the accelerator.
+
+6
+00:00:20.919 --> 00:00:22.284
+Another breaks the brakes.
+
+7
+00:00:22.624 --> 00:00:26.054
+And when DNA repair fails, the cells grow
+out of control.
+
+8
+00:00:27.845 --> 00:00:31.689
+T cells can kill cancer cells, but first,
+they have to find them.
+
+9
+00:00:32.029 --> 00:00:34.268
+They follow a trail of chemical signals,
+
+10
+00:00:34.428 --> 00:00:35.657
+straight into the tumor.
+
+11
+00:00:37.447 --> 00:00:40.553
+But tumors fight back. They press a brake
+on the T cell,
+
+12
+00:00:40.713 --> 00:00:41.712
+and switch it off.
+
+13
+00:00:42.052 --> 00:00:45.714
+Checkpoint drugs cover that brake, so the
+T cell can attack again.
+
+14
+00:00:47.504 --> 00:00:50.606
+A tumor is also a neighborhood. Some
+immune cells,
+
+15
+00:00:50.606 --> 00:00:53.212
+called macrophages, can even help it grow.
+
+16
+00:00:53.552 --> 00:00:57.032
+We are asking whether they can be
+reprogrammed, to fight it instead.
+
+17
+00:00:58.822 --> 00:01:00.795
+And long battles wear T cells out.
+
+18
+00:01:01.135 --> 00:01:05.113
+A small reserve of stem-like T cells keeps
+making fresh fighters.
+
+19
+00:01:05.453 --> 00:01:08.287
+Gene editing may help that reserve last
+longer.
+
+20
+00:01:10.077 --> 00:01:13.389
+To see all of this in a patient's tumor,
+we turn to data.
+
+21
+00:01:13.729 --> 00:01:17.123
+Single-cell sequencing reads the genes in
+every cell,
+
+22
+00:01:17.283 --> 00:01:20.082
+and sorts them into a map, so we can see
+who is there.
+
+23
+00:01:21.872 --> 00:01:24.867
+Now, the big question. What should a T
+cell attack?
+
+24
+00:01:25.207 --> 00:01:28.781
+A CAR T cell is engineered to recognize
+one target.
+
+25
+00:01:29.121 --> 00:01:32.970
+But if healthy cells carry that target
+too, they will be attacked as well.
+
+26
+00:01:34.760 --> 00:01:37.601
+So we hunt for better targets, with
+multiomics.
+
+27
+00:01:37.941 --> 00:01:41.961
+RNA data compares thousands of tumor and
+healthy samples,
+
+28
+00:01:42.121 --> 00:01:45.903
+right down to the exons, the small pieces
+that make up each gene.
+
+29
+00:01:47.693 --> 00:01:52.204
+Next, we keep only what a CAR T cell can
+reach, on the outside of the cell.
+
+30
+00:01:52.544 --> 00:01:55.563
+Protein data shows whether the target is
+really there.
+
+31
+00:01:55.903 --> 00:01:59.941
+And healthy tissue data warns us about
+danger to other organs.
+
+32
+00:02:01.731 --> 00:02:06.879
+In our 2024 study, with St. Jude, more
+than 67,000 exons
+
+33
+00:02:07.219 --> 00:02:12.712
+narrowed to 157 candidate genes, and 37
+top-tier targets.
+
+34
+00:02:13.052 --> 00:02:17.092
+CAR T cells built against two of them
+killed tumor cells in the lab.
+
+35
+00:02:18.882 --> 00:02:22.922
+This is systems immunology. Measure the
+cells. Model the fight.
+
+36
+00:02:23.262 --> 00:02:25.040
+Find the target. Test it.
+
+37
+00:02:25.380 --> 00:02:26.998
+Then, ask a better question.
+
+38
+00:02:28.788 --> 00:02:31.114
+Step inside, and lead the immune attack.
+
+39
+00:02:31.454 --> 00:02:35.890
+Cancer Systems Immunology, with the Shaw
+Lab at Moffitt Cancer Center.
