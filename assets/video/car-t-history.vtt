@@ -1,116 +1,172 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:05.716
-A T cell can kill a cancer cell. It has been
-able to do that for as long as there have been
-T cells.
+00:00:01.400 --> 00:00:03.394
+This T cell was built to hunt cancer.
 
 2
-00:00:07.066 --> 00:00:11.962
-The problem was never the killing. The problem
-was getting the T cell to recognise the right
-target.
+00:00:03.814 --> 00:00:07.845
+It is called a CAR T cell, and it took
+more than 50 years to get here.
 
 3
-00:00:13.312 --> 00:00:22.128
-In 1961, nobody knew which organ made those
-cells. Remove the thymus from a newborn mouse,
-and it never rejects foreign skin.
+00:00:08.265 --> 00:00:11.224
+This is the story of how CAR T cells came
+to work.
 
 4
-00:00:23.478 --> 00:00:27.558
-One organ, one job. It makes the cells that
-tell self from foreign.
+00:00:13.844 --> 00:00:17.373
+In 1961, no one knew what the thymus was
+for.
 
 5
-00:00:28.908 --> 00:00:35.676
-But a T cell does not see a protein. It sees a
-fragment, held in a groove, and the groove
-differs from person to person.
+00:00:17.793 --> 00:00:21.066
+Newborn mice that lost it could not reject
+foreign skin.
 
 6
-00:00:37.026 --> 00:00:39.986
-A receptor built for one patient is useless in
-the next.
+00:00:21.486 --> 00:00:24.373
+The reason? The thymus is where T cells
+grow up.
 
 7
-00:00:41.336 --> 00:00:47.256
-So borrow a different eye. An antibody binds a
-whole protein on the surface, with no groove
-involved.
+00:00:26.393 --> 00:00:30.040
+But T cells are picky. They see only small
+pieces of protein,
 
 8
-00:00:48.606 --> 00:00:54.222
-Join the front of an antibody to the inside of
-a T-cell receptor, and you have a chimeric
-antigen receptor.
+00:00:30.200 --> 00:00:32.355
+held up in a holder on the cell's surface.
 
 9
-00:00:55.572 --> 00:01:01.572
-By 1993 it was a single gene. Binder, hinge,
-anchor, signalling tail.
+00:00:32.775 --> 00:00:35.377
+And holders differ from person to person.
 
 10
-00:01:02.922 --> 00:01:08.890
-The first receptors reached patients and did
-almost nothing. The cells were safe, and they
-vanished within days.
+00:00:35.377 --> 00:00:39.249
+So a receptor that works in one patient
+may fail in the next.
 
 11
-00:01:10.240 --> 00:01:13.536
-They had been given one signal, where a T cell
-needs two.
+00:00:41.268 --> 00:00:45.913
+Antibodies work another way. They grab a
+whole protein, right on the surface.
 
 12
-00:01:14.886 --> 00:01:23.254
-Add a costimulatory domain. Choose CD19, on
-every B-cell tumour and on a tissue you can
-live without. Clear space with chemotherapy
-first.
+00:00:46.333 --> 00:00:47.482
+No holder needed.
 
 13
-00:01:24.604 --> 00:01:31.788
-In 2010 a lymphoma regressed for thirty-two
-weeks. In 2011, fourteen million cells cleared
-kilograms of leukaemia.
+00:00:47.902 --> 00:00:53.552
+And in 1975, scientists learned to make
+endless copies of a single antibody.
 
 14
-00:01:33.138 --> 00:01:39.538
-It was not free. A cytokine storm nearly
-killed a child, until a measured panel showed
-interleukin-6.
+00:00:55.573 --> 00:00:58.809
+Then came a bold idea. Take the front of
+an antibody,
 
 15
-00:01:40.888 --> 00:01:45.816
-An arthritis drug already on the shelf stopped
-it within hours, and did not stop the therapy.
+00:00:58.969 --> 00:01:02.285
+and join it to the signaling end of a T
+cell receptor.
 
 16
-00:01:47.166 --> 00:01:52.318
-Eight products are approved now. Five against
-CD19, three against BCMA.
+00:01:02.705 --> 00:01:05.899
+The result is a chimeric antigen receptor,
+or CAR.
 
 17
-00:01:53.668 --> 00:02:02.532
-The frontier is elsewhere. Lupus in drug-free
-remission. The first randomised win in a solid
-tumour. Cells made inside the body, with no
-factory at all.
+00:01:07.919 --> 00:01:10.810
+By 1993, it fit in a single gene.
 
 18
-00:02:03.882 --> 00:02:09.114
-And the receptor itself is becoming a design
-problem. Signal strength measured across the
-whole cell.
+00:01:11.230 --> 00:01:14.190
+A binder, a hinge, an anchor, and a
+signaling tail.
 
 19
-00:02:10.464 --> 00:02:17.296
-Libraries of a hundred thousand designs,
-scored at once. Binders drawn from a target
-structure, rather than raised in an animal.
+00:01:14.610 --> 00:01:17.924
+Put that gene into a T cell, and it can
+see a new target.
 
 20
-00:02:18.646 --> 00:02:22.678
-A history of CAR T. Shaw Lab, Moffitt Cancer
-Center.
+00:01:19.944 --> 00:01:25.219
+But early CAR T cells faded fast. They had
+one signal, and a T cell needs two.
+
+21
+00:01:25.639 --> 00:01:27.854
+So scientists built in a second signal.
+
+22
+00:01:28.274 --> 00:01:30.570
+Now the cells multiplied, and lasted.
+
+23
+00:01:32.590 --> 00:01:35.989
+In 2010, CAR T cells shrank a patient's
+lymphoma.
+
+24
+00:01:36.409 --> 00:01:41.559
+A year later, in another patient, just 14
+million cells cleared pounds of leukemia.
+
+25
+00:01:43.580 --> 00:01:47.727
+But the treatment could also set off a
+dangerous storm of immune signals.
+
+26
+00:01:48.147 --> 00:01:52.226
+In one child, tests showed that a signal
+called IL-6 was soaring.
+
+27
+00:01:52.646 --> 00:01:54.398
+An arthritis drug blocked it.
+
+28
+00:01:54.398 --> 00:01:57.961
+The fever broke within hours, and the
+therapy kept working.
+
+29
+00:01:59.981 --> 00:02:04.797
+In 2017, the first CAR T therapy was
+approved in the United States.
+
+30
+00:02:05.217 --> 00:02:09.537
+But some cancers hide the target, and come
+back. And T cells can wear out.
+
+31
+00:02:09.957 --> 00:02:15.788
+Solid tumors are harder still. The first
+approval there came in 2026, in China.
+
+32
+00:02:17.807 --> 00:02:22.892
+Today, CAR T cells are being tested
+against autoimmune diseases, like lupus.
+
+33
+00:02:23.312 --> 00:02:25.323
+Some are made right inside the body.
+
+34
+00:02:25.743 --> 00:02:29.631
+And new binders are designed on a
+computer, then tested in the lab.
+
+35
+00:02:31.651 --> 00:02:35.552
+Ten levels. One living drug. Step in, and
+build it yourself.
+
+36
+00:02:35.972 --> 00:02:40.300
+How CAR T Cells Came to Work, with the
+Shaw Lab at Moffitt Cancer Center.
