@@ -90,8 +90,8 @@ dl{margin:18px 0 0;display:grid;gap:12px}dt{font-family:Lexend,sans-serif;font-w
 <section id="file" class="band"><div class="in"><h2>Your field notes</h2><p id="score"></p><ol id="notes"></ol>
 <p style="margin-top:22px;font-size:15px">These are simplified models for teaching, and the numbers are illustrative. Reprogramming macrophages by blocking ER stress, and editing BCL11B to improve T cells, are research ideas and not established treatments.</p></div></section>
 
-{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">&larr; Systems Biology Tech Lab</a><a href="{{ '/learn/' | relative_url }}">All games</a><a href="{{ '/learn/car-target-discovery/' | relative_url }}">Next: CAR Target Discovery &rarr;</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
-<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}",CAR_URL="{{ '/learn/car-target-discovery/' | relative_url }}";</script>
+{% endraw %}<div class="sf"><div class="gn"><a href="{{ '/learn/systems-biology-tech-lab/' | relative_url }}">&larr; Systems Biology Tech Lab</a><a href="{{ '/learn/' | relative_url }}">All games</a><a href="{{ '/learn/car-t-history/' | relative_url }}">Next: How CAR T Cells Came to Work &rarr;</a></div>Shaw Lab &middot; Department of Biostatistics and Bioinformatics &middot; Moffitt Cancer Center, Tampa, FL &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+<script>const RESEARCH_URL="{{ '/research/' | relative_url }}",SOFTWARE_URL="{{ '/software/' | relative_url }}";</script>
 {% raw %}<script>
 {
 const R_=RESEARCH_URL,S_=SOFTWARE_URL,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<640;
@@ -149,7 +149,7 @@ const L=[
  idea:'A good target is high in the tumor and absent from healthy organs. Otherwise the CAR-T cells attack normal tissue too.',
  lt:'In our lab',lab:`Tumors often splice genes differently, making pieces of protein that healthy cells skip. Searching exon by exon is how we found new candidate targets for pediatric solid and brain tumors (${pm(38702309,'read the study')}).`,
  task:'Judge four candidates. The CAR-T cells will land wherever they find enough of the target.',
- note:'A CAR-T target must be abundant in the tumor and absent elsewhere.',open:`Finding that target is a hunt of its own. Try it in <a href="${CAR_URL}">CAR Target Discovery</a>, or go on to see how patients do.`,g:target},
+ note:'A CAR-T target must be abundant in the tumor and absent elsewhere.',open:'A target can look perfect in the lab. Whether it matters for patients shows up only in their outcomes.',g:target},
 {n:'Survival',k:'From pathways to patients',t:'Read a survival curve',
  lead:'Patients can be split into two groups by how active a biological pathway is in their tumor. A survival curve then shows what share of each group is still alive over time.',
  idea:'If one curve stays higher, that group tends to live longer. This shows a link, not a cause.',

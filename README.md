@@ -26,9 +26,10 @@ Most content lives in plain-text data files in `_data/`. To change one: open it 
 | Software and tools | `software.html` |
 | Research, ODYSSEY, Join/Contact pages | `research.html`, `odyssey.html`, `join_contact.html` |
 | Learn tab: game menu | `learn.html` |
-| Videos (home page, Systems Biology Odyssey, Systems Biology Tech Lab, Cancer Systems Immunology), cover pictures and captions | `assets/video/` |
+| Videos (home page, Systems Biology Odyssey, Systems Biology Tech Lab, Cancer Systems Immunology, How CAR T Cells Came to Work), cover pictures and captions | `assets/video/` |
 | Introduction to Cancer Systems Immunology | `learn/cancer-systems-immunology.html` (holds its own text, styles and code for all ten levels) |
-| CAR Target Discovery | `learn/car-target-discovery.html` (holds its own text, styles and code for all eight levels) |
+| How CAR T Cells Came to Work | `learn/car-t-history.html` (holds its own text, styles and code for all ten levels) |
+| CAR Target Discovery (hidden: nothing on the site links to it) | `learn/car-target-discovery.html` (holds its own text, styles and code for all eight levels) |
 | Old game addresses, which forward to the matching level | `learn/cancer.html`, `learn/immune-patrol.html`, `learn/t-cell-fitness.html`, `learn/sorter.html`, `learn/lab-detective.html` |
 | Systems Biology Odyssey and Systems Biology Tech Lab | `learn/systems-biology-odyssey.html`, `learn/systems-biology-tech-lab.html` (each holds its own text, styles and code; the menu comes from `_data/nav.yml`) |
 | Large play button on the videos, and YouTube links for phones | `assets/js/video-play.js` |
@@ -72,7 +73,7 @@ assets/css/        styles (site + games)
 assets/js/         video play button, and code of the older games (no longer used)
 assets/video/      videos, cover pictures, captions
 images/            all pictures
-learn/             the four game pages, plus forwarding pages for old addresses
+learn/             the four game pages, one hidden game, plus forwarding pages for old addresses
 *.html             one file per page in the menu
 ```
 

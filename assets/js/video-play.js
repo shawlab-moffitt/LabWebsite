@@ -6,7 +6,8 @@
 var YOUTUBE = {
   'systems-biology-odyssey': '',
   'systems-biology-tech-lab': '',
-  'cancer-systems-immunology': ''
+  'cancer-systems-immunology': '',
+  'car-t-history': ''
 };
 
 document.querySelectorAll('.tv video, .intro-video video').forEach(function (v) {
